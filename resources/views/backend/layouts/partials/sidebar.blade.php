@@ -1,0 +1,200 @@
+@php
+    $userGuard = Auth::guard('admin')->user();
+@endphp
+<div class="main-nav">
+    <!-- Sidebar Logo -->
+    <div class="logo-box">
+        {{--        <a href="{{ route('admin.home') }}" class="logo-dark">--}}
+        {{--            <img src="{{ asset('frontend-office/assets/images/logo.png') }}" class="logo-sm" alt="logo sm">--}}
+        {{--            <img src="{{ asset('frontend-office/assets/images/logo.png') }}" class="logo-lg" alt="logo dark">--}}
+        {{--        </a>--}}
+
+        <a href="{{ route('admin.home') }}" class="logo-light">
+            <img style="max-width: 170px;" src="{{ asset('backend.old/assets/images/logo.png') }}" class="logo-sm"
+                 alt="logo sm">
+            {{--            <img style="max-width: 200px;" src="{{ asset('frontend-office/assets/images/logo.png') }}" class="logo-lg" alt="logo light">--}}
+        </a>
+    </div>
+
+    <!-- Menu Toggle Button (sm-hover) -->
+    <button type="button" class="button-sm-hover" aria-label="Show Full Sidebar">
+        <iconify-icon icon="solar:hamburger-menu-broken" class="button-sm-hover-icon"></iconify-icon>
+    </button>
+
+    <div class="scrollbar" data-simplebar>
+
+        <ul class="navbar-nav" id="navbar-nav">
+
+            <li class="menu-title">Menu</li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.home') }}">
+                                   <span class="nav-icon">
+                                        <iconify-icon icon="solar:home-2-broken"></iconify-icon>
+                                   </span>
+                    <span class="nav-text"> Dashboard </span>
+                </a>
+            </li>
+                <li class="nav-item {{ Route::is('admin.settings.edit',auth()->id()) ? 'active' : '' }}">
+                    <a class="nav-link" href="{{ route('admin.settings.edit',auth()->id()) }}">
+                                   <span class="nav-icon">
+                <i class="fas fa-user-edit"></i> </span>
+                        <span class="nav-text"> Setting </span>
+                    </a>
+                </li>
+
+            <li class="menu-title">Components</li>
+            {{--   Role's   --}}
+            @if ( $userGuard->can('roles.index') || $userGuard->can('roles.create') || $userGuard->can('roles.edit') || $userGuard->can('roles.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.roles.create') || Route::is('admin.roles.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarRole" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarRole">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> Role's </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.roles.create') || Route::is('admin.roles.index') ? 'active' : 'collapse' }}"
+                        id="sidebarRole">
+                        <ul class="nav sub-navbar-nav">
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.roles.create') }}">Create</a>
+                            </li>
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.roles.index') }}">List</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
+ {{--   Admin's   --}}
+            @if ( $userGuard->can('admins.index') || $userGuard->can('admins.create') || $userGuard->can('admins.edit') || $userGuard->can('admins.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.admins.create') || Route::is('admin.admins.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarAdmin" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarAdmin">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> Admin's </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.admins.create') || Route::is('admin.admins.index') ? 'active' : 'collapse' }}"
+                        id="sidebarAdmin">
+                        <ul class="nav sub-navbar-nav">
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.admins.create') }}">Create</a>
+                            </li>
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.admins.index') }}">List</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
+ {{--   User's   --}}
+            @if ( $userGuard->can('users.index') || $userGuard->can('users.create') || $userGuard->can('users.edit') || $userGuard->can('users.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.users.create') || Route::is('admin.users.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarUser" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarUser">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> User's </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.users.create') || Route::is('admin.users.index') ? 'active' : 'collapse' }}"
+                        id="sidebarUser">
+                        <ul class="nav sub-navbar-nav">
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.users.create') }}">Create</a>
+                            </li>
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.users.index') }}">List</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
+       {{--   Product's   --}}
+            @if ( $userGuard->can('products.index') || $userGuard->can('products.create') || $userGuard->can('products.edit') || $userGuard->can('products.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.products.create') || Route::is('admin.products.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarProduct" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarProduct">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> Product's </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.products.create') || Route::is('admin.products.index') ? 'active' : 'collapse' }}"
+                        id="sidebarProduct">
+                        <ul class="nav sub-navbar-nav">
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.products.create') }}">Create</a>
+                            </li>
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.products.index') }}">List</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
+              {{--   Invoice's   --}}
+            @if ( $userGuard->can('invoices.index') || $userGuard->can('invoices.create') || $userGuard->can('invoices.edit') || $userGuard->can('invoices.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.invoices.create') || Route::is('admin.invoices.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarInvoice" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarInvoice">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> Invoice's </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.invoices.create') || Route::is('admin.invoices.index') ? 'active' : 'collapse' }}"
+                        id="sidebarInvoice">
+                        <ul class="nav sub-navbar-nav">
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.invoices.create') }}">Create</a>
+                            </li>
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.invoices.index') }}">List</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
+        {{--   Reefer's   --}}
+            @if ( $userGuard->can('reefers.index') || $userGuard->can('reefers.create') || $userGuard->can('reefers.edit') || $userGuard->can('reefers.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.reefers.create') || Route::is('admin.reefers.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarReefer" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarReefer">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> Reefer's </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.reefers.create') || Route::is('admin.reefers.index') ? 'active' : 'collapse' }}"
+                        id="sidebarReefer">
+                        <ul class="nav sub-navbar-nav">
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.reefers.create') }}">Create</a>
+                            </li>
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.reefers.index') }}">List</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+        </ul>
+    </div>
+</div>

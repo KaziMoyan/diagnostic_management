@@ -1,0 +1,90 @@
+<?php
+
+use App\Http\Controllers\Backend\AccountController;
+use App\Http\Controllers\Backend\AdminController;
+use App\Http\Controllers\Backend\ApiController;
+use App\Http\Controllers\Backend\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Backend\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Backend\CrudGeneratorController;
+use App\Http\Controllers\Backend\DashboardController;
+use App\Http\Controllers\Backend\InvoiceController;
+use App\Http\Controllers\Backend\InvoiceListController;
+use App\Http\Controllers\Backend\ProductController;
+use App\Http\Controllers\Backend\ReeferController;
+use App\Http\Controllers\Backend\RolesController;
+use App\Http\Controllers\Backend\UserController;
+use App\Http\Controllers\Backend\SettingController;
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::group(['as' => 'admin.', 'prefix' => 'admin'], function () {
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/login/submit', [AuthenticatedSessionController::class, 'store'])->name('login.submit');
+    Route::get('/logout/submit', [AuthenticatedSessionController::class, 'destroy'])->name('logout.submit');
+
+    Route::get('/password/reset', [PasswordResetLinkController::class, 'create'])->name('password');
+    Route::post('/password/reset/submit', [PasswordResetLinkController::class, 'destroy'])->name('password.submit');
+});
+
+// Backend Start
+Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin'], function () {
+
+    Route::get('/', [DashboardController::class, 'index'])->name('home');
+//    Roles
+    Route::resource('roles', RolesController::class, ['names' => 'roles']);
+//    Admins
+    Route::resource('admins', AdminController::class, ['names' => 'admins']);
+//    Users
+    Route::resource('users', UserController::class, ['names' => 'users']);
+
+//    CrudGenerator
+//    Profile Edit
+    Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/settings,{id}', [SettingController::class, 'update'])->name('settings.update');
+    Route::delete('/settings', [SettingController::class, 'destroy'])->name('settings.destroy');
+
+    //    Accounts
+    Route::resource('accounts', AccountController::class, ['names' => 'accounts']);
+    Route::resource('products', ProductController::class, ['names' => 'products']);
+    Route::resource('invoices', InvoiceController::class, ['names' => 'invoices']);
+    Route::resource('invoice_lists', InvoiceListController::class, ['names' => 'invoice_lists']);
+    Route::resource('reefers', ReeferController::class, ['names' => 'reefers']);
+
+//
+
+
+
+//    API FOR AJAX
+
+    Route::get('/get-products',[ApiController::class,'getProducts']);
+    Route::get('/get-doctors',[ApiController::class,'getReefs']);
+    Route::get('/get-referrals',[ApiController::class,'getReefs']);
+});
+
+
+require __DIR__ . '/auth.php';

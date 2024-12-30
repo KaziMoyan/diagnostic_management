@@ -1,0 +1,144 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
+
+class RolePermissionSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        // Create Roles
+        $roleSuperAdmin = Role::create(['name' => 'Super Admin', 'guard_name' => 'admin']);
+
+
+        // Permission List as array
+        $permissions = [
+
+            [
+                'group_name' => 'dashboards',
+                'permissions' => [
+                    'dashboards.view',
+                ]
+            ],
+                    // admins Permissions
+            [
+                'group_name' => 'admins',
+                'permissions' => [
+                    'admins.create',
+                    'admins.index',
+                    'admins.edit',
+                    'admins.delete',
+                ]
+            ],
+                    // users Permissions
+            [
+                'group_name' => 'users',
+                'permissions' => [
+                    'users.create',
+                    'users.index',
+                    'users.edit',
+                    'users.delete',
+                ]
+            ],
+
+                    // roles Permissions
+            [
+                'group_name' => 'roles',
+                'permissions' => [
+                    'roles.create',
+                    'roles.index',
+                    'roles.edit',
+                    'roles.delete',
+                ]
+            ],
+            // settings Permissions
+            [
+                'group_name' => 'settings',
+                'permissions' => [
+                    'settings.edit',
+                ]
+            ],
+            // accounts Permissions
+            [
+                'group_name' => 'accounts',
+                'permissions' => [
+                    'accounts.create',
+                    'accounts.index',
+                    'accounts.edit',
+                    'accounts.delete',
+                ]
+            ],
+
+
+
+
+//            products permissions
+            [
+                'group_name' => 'products',
+                'permissions' => [
+                    'products.index',
+                    'products.create',
+                    'products.edit',
+                    'products.delete',
+                ]
+            ],
+
+//            invoices permissions
+            [
+                'group_name' => 'invoices',
+                'permissions' => [
+                    'invoices.index',
+                    'invoices.create',
+                    'invoices.edit',
+                    'invoices.delete',
+                ]
+            ],
+
+//            reefers permissions
+            [
+                'group_name' => 'reefers',
+                'permissions' => [
+                    'reefers.index',
+                    'reefers.create',
+                    'reefers.edit',
+                    'reefers.delete',
+                ]
+            ],
+
+        ];
+
+
+        // Create and Assign Permissions
+        for ($i = 0; $i < count($permissions); $i++) {
+            $permissionGroup = $permissions[$i]['group_name'];
+            for ($j = 0; $j < count($permissions[$i]['permissions']); $j++) {
+                // Create Permission
+                $permission = Permission::create([
+                    'name' => $permissions[$i]['permissions'][$j], 'group_name' => $permissionGroup,
+                    'guard_name' => 'admin'
+                ]);
+                $roleSuperAdmin->givePermissionTo($permission);
+                $permission->assignRole($roleSuperAdmin);
+            }
+        }
+
+        //to register super admin at model has roles table
+        //here role_id =superadmin model_id=customer_id
+        DB::table('model_has_roles')->insert([
+            'role_id' => 1,
+            'model_type' => 'App\Models\Admin',
+            'model_id' => 1
+
+        ]);
+    }
+}

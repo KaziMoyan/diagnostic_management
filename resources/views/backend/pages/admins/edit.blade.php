@@ -1,0 +1,81 @@
+@extends('backend.layouts.master')
+@section('title')
+    Manage Admin
+@endsection
+@push('styles')
+
+@endpush
+@section('admin-content')
+    <!-- partial -->
+    <div class="main-panel">
+        <div class="content-wrapper">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Modify  <strong>{{ $edited->name }}'s</strong> Information</h4>
+                            @include('backend.layouts.partials.message')
+                            <form class="cmxform" method="post" action="{{ route($pageHeader['update_route'], $edited->id) }}">
+                                @method('PUT')
+                                @csrf
+                                <fieldset>
+                                    <div class="form-group">
+                                        <label for="name">Name <strong class="text-danger">*</strong></label>
+                                        <input id="name" class="form-control @error('name') is-invalid @enderror" name="name" type="text" value="{{ old('name',$edited->name) }}">
+                                        @error('name')
+                                        <strong class="text-danger">{{ $errors->first('name') }}</strong>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="username">Username <strong class="text-danger">*</strong></label>
+                                        <input id="username" class="form-control @error('username') is-invalid @enderror" name="username" type="text" value="{{ old('username',$edited->username) }}">
+                                        @error('username')
+                                        <strong class="text-danger">{{ $errors->first('username') }}</strong>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email">Email <strong class="text-danger">*</strong></label>
+                                        <input id="email" class="form-control @error('email') is-invalid @enderror" name="email" type="email" value="{{ old('email',$edited->email) }}">
+                                        @error('email')
+                                        <strong class="text-danger">{{ $errors->first('email') }}</strong>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Assign Role's<strong class="text-danger">*</strong></label>
+                                        <select class="js-example-basic-multiple" name="roles[]" multiple="multiple" style="width:100%">
+                                            @foreach ($roles as $role)
+                                                <option value="{{ $role->name }}" {{ $edited->hasRole($role->name) ? 'selected' : '' }}>{{ $role->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="password">Password <strong class="text-danger">*</strong></label>
+                                        <input class="form-control @error('password') is-invalid @enderror" name="password" type="password">
+                                        @error('password')
+                                        <strong class="text-danger">{{ $errors->first('password') }}</strong>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="password_confirmation">Confirm password <strong class="text-danger">*</strong></label>
+                                        <input class="form-control @error('password_confirmation') is-invalid @enderror" name="password_confirmation" type="password">
+                                        @error('password_confirmation')
+                                        <strong class="text-danger">{{ $errors->first('password_confirmation') }}</strong>
+                                        @enderror
+                                    </div>
+                                    <x-default.button class="mt-2 float-end btn-success">Update</x-default.button>
+                                </fieldset>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- content-wrapper ends -->
+        @include('backend.layouts.partials.footer');
+        <!-- partial -->
+    </div>
+@endsection
+
+@push('scripts')
+
+@endpush

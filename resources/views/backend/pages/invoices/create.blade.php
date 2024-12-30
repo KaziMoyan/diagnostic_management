@@ -1,0 +1,420 @@
+@extends('backend.layouts.master')
+@section('title')
+    Create New Account
+@endsection
+@push('styles')
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+
+    <style>#ordered-products tfoot td {
+            vertical-align: middle;
+        }
+
+        #ordered-products tfoot td input,
+        #ordered-products tfoot td span {
+            width: 100%;
+        }
+
+        #ordered-products tfoot td:nth-child(1),
+        #ordered-products tfoot td:nth-child(2) {
+            width: 30%; /* Left column (inputs) */
+        }
+
+        #ordered-products tfoot td:nth-child(3),
+        #ordered-products tfoot td:nth-child(4) {
+            width: 70%; /* Right column (summary) */
+        }
+
+        #ordered-products tfoot td input {
+            width: 100%;
+            padding: 10px;
+        }
+
+        #ordered-products tfoot {
+            text-align: left;
+        }
+
+        #discount-percent-row,
+        #discount-taka-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #discount-percent-row input,
+        #discount-taka-row input {
+            width: 60%;
+            margin-right: 10px;
+        }
+    </style>
+@endpush
+@section('admin-content')
+    <!-- partial -->
+    <div class="main-panel">
+        <div class="content-wrapper">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Create New {{ $pageHeader['title'] }}</h4>
+                            @include('backend.layouts.partials.message')
+{{--                            <form class="cmxform" method="post" action="{{ route($pageHeader['store_route']) }}">--}}
+{{--                                @csrf--}}
+                                <fieldset>
+                                    <h4 class="card-title bg-info p-1">Test's</h4>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="name">Name</x-default.label>
+                                                <x-default.input name="name" class="form-control" id="name" type="text"></x-default.input>
+                                                <x-default.input-error name="name"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="price">Price</x-default.label>
+                                                <x-default.input name="price" class="form-control" id="price" type="number" ></x-default.input>
+                                                <x-default.input-error name="price"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="reefer_fee">Refer Fee</x-default.label>
+                                                <x-default.input name="reefer_fee" class="form-control" id="reefer_fee" type="number" ></x-default.input>
+                                                <x-default.input-error name="reefer_fee"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <x-default.button class="float-end mt-2 btn-success" id="add-product">Add</x-default.button>
+                                        </div>
+                                    </div>
+                                     <h4 class="card-title bg-info p-1">Patient's Details</h4>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="patient_name">Patient Name</x-default.label>
+                                                <x-default.input name="patient_name" class="form-control" id="patient_name" type="text"></x-default.input>
+                                                <x-default.input-error name="patient_name"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="patient_age">Age</x-default.label>
+                                                <x-default.input name="patient_age" class="form-control" id="patient_age" type="text" ></x-default.input>
+                                                <x-default.input-error name="patient_age"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="patient_phone">Phone</x-default.label>
+                                                <x-default.input name="patient_phone" class="form-control" id="patient_phone" type="text" ></x-default.input>
+                                                <x-default.input-error name="patient_phone"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="patient_blood_group">Blood Group</x-default.label>
+                                                <x-default.input name="patient_blood_group" class="form-control" id="patient_blood_group" type="text" ></x-default.input>
+                                                <x-default.input-error name="patient_blood_group"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="address">Address</x-default.label>
+                                                <x-default.input name="address" class="form-control" id="address" type="text" ></x-default.input>
+                                                <x-default.input-error name="address"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="gender">Gender</x-default.label>
+                                                <select class="form-control" name="customer_gender" id="customer_gender">
+                                                    <option value="Male">Male</option>
+                                                    <option value="Female">Female</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                                <x-default.input-error name="gender"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="dr_refer_id">Dr Name</x-default.label>
+                                                <x-default.input name="dr_refer_id" class="form-control" id="dr_refer_id" type="text" ></x-default.input>
+                                                <x-default.input-error name="dr_refer_id"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="refer_id">Reffered By</x-default.label>
+                                                <x-default.input name="refer_id" class="form-control" id="refer_id" type="text" ></x-default.input>
+                                                <x-default.input-error name="refer_id"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <x-default.button class="float-end mt-2 btn-success" id="add-product">Add</x-default.button>
+                                        </div>
+                                    </div>
+
+                                    <table id="ordered-products" class="table table-bordered">
+                                        <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Product Name</th>
+                                            <th>Price</th>
+                                            <th>Refer Fee</th>
+                                            <th>Action</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <!-- Rows will be dynamically added here -->
+                                        </tbody>
+                                        <tfoot>
+                                        <tr>
+                                            <td colspan="2"><strong>Subtotal</strong></td>
+                                            <td id="subtotal" colspan="3">0</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td colspan="2"><strong>Refer Fee Total</strong></td>
+                                            <td id="refer-fee-total" colspan="3">0</td>
+                                        </tr>
+
+                                        <!-- Discount Choose section -->
+                                        <tr>
+                                            <td colspan="2"><strong>Discount Choose</strong></td>
+                                            <td colspan="3">
+                                                <label><input type="radio" id="discount-choose" name="discount-type" value="percent"> Percent</label>
+                                                <label><input type="radio" id="discount-choose" name="discount-type" value="taka"> Taka</label>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Discount Percentage Section -->
+                                        <tr id="discount-percent-row">
+                                            <td colspan="2"><strong>Discount (%)</strong></td>
+                                            <td><input type="number" id="discount-percent" class="form-control" value="0"></td>
+                                            <td colspan="2"><strong>Discount Amount:</strong> <span id="discount-amount">0</span></td>
+                                        </tr>
+
+                                        <!-- Discount Taka Section -->
+                                        <tr id="discount-taka-row" style="display: none;">
+                                            <td colspan="2"><strong>Discount (TK)</strong></td>
+                                            <td><input type="number" id="discount-taka" class="form-control" value="0"></td>
+                                            <td colspan="2"><strong>Discount Amount:</strong> <span id="discount-amount-taka">0</span></td>
+                                        </tr>
+
+                                        <!-- Discount By Section -->
+                                        <tr>
+                                            <td colspan="2"><strong>Discount By:</strong></td>
+                                            <td colspan="3"><input type="text" id="discount-by" class="form-control"></td>
+                                        </tr>
+
+                                        <!-- Paid Amount Section -->
+                                        <tr>
+                                            <td colspan="2"><strong>Paid</strong></td>
+                                            <td colspan="3"><input type="number" id="paid-amount" class="form-control"></td>
+                                        </tr>
+
+                                        <!-- Due Amount Section -->
+                                        <tr>
+                                            <td colspan="2"><strong>Due</strong></td>
+                                            <td id="due-amount" colspan="3">0</td>
+                                        </tr>
+
+                                        <!-- Final Amount Section -->
+                                        <tr>
+                                            <td colspan="2"><strong>Final Amount</strong></td>
+                                            <td id="final-amount" colspan="3">0</td>
+                                        </tr>
+                                        </tfoot>
+                                    </table>
+
+
+
+                                    <x-default.button class="float-end mt-2 btn-success">Create</x-default.button>
+
+                                </fieldset>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- content-wrapper ends -->
+        @include('backend.layouts.partials.footer');
+        <!-- partial -->
+    </div>
+@endsection
+
+@push('scripts')
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            let selectedProducts = [];
+
+            function configureAutocomplete(fieldId, sourceUrl, onSelectCallback) {
+                $(`#${fieldId}`).autocomplete({
+                    source: function (request, response) {
+                        if (request.term.trim() === "") {
+                            response([]);
+                            return;
+                        }
+                        $.ajax({
+                            url: sourceUrl,
+                            type: "GET",
+                            data: { query: request.term },
+                            success: function (data) {
+                                response(data.map(item => ({
+                                    label: item.name,
+                                    value: item.id,
+                                    ...item
+                                })));
+                            },
+                            error: function () {
+                                alert("Error fetching data.");
+                            }
+                        });
+                    },
+                    select: function (event, ui) {
+                        onSelectCallback(ui.item);
+                    },
+                    minLength: 1
+                });
+            }
+
+            configureAutocomplete("name", "/admin/get-products", function (item) {
+                $("#price").val(item.price);
+                $("#reefer_fee").val(item.reefer_fee);
+            });
+
+            // Handle radio button change for discount type (percent or taka)
+            $("input[name='discount-type']").on("change", function () {
+                const selectedDiscountType = $("input[name='discount-type']:checked").val();
+                if (selectedDiscountType === "percent") {
+                    $("#discount-percent-row").show();
+                    $("#discount-taka-row").hide();
+                } else if (selectedDiscountType === "taka") {
+                    $("#discount-percent-row").hide();
+                    $("#discount-taka-row").show();
+                }
+                updateSummary();  // Update summary after selecting discount type
+            });
+
+            // Add product to the table on "Add" button click
+            $("#add-product").click(function (e) {
+                e.preventDefault();
+
+                const name = $("#name").val().trim();
+                const price = parseFloat($("#price").val().trim());
+                const reeferFee = parseFloat($("#reefer_fee").val().trim());
+
+                if (!name || isNaN(price) || isNaN(reeferFee)) {
+                    alert("All fields are required.");
+                    return;
+                }
+
+                // Check for duplicate product names
+                const isDuplicate = selectedProducts.some(product => product.name === name);
+                if (isDuplicate) {
+                    alert("This product is already added.");
+                    return;
+                }
+
+                // Add product to the array
+                selectedProducts.push({
+                    name: name,
+                    price: price,
+                    reefer_fee: reeferFee,
+                });
+
+                // Update the table and reset the form
+                updateTable();
+                $("#name").val("");
+                $("#price").val("");
+                $("#reefer_fee").val("");
+            });
+
+            // Function to update the table with selected products
+            function updateTable() {
+                let tableBody = $("#ordered-products tbody");
+                tableBody.empty();
+
+                selectedProducts.forEach((product, index) => {
+                    let row = `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${product.name}</td>
+                    <td>${product.price}</td>
+                    <td>${product.reefer_fee}</td>
+                    <td>
+                        <button type="button" class="btn btn-danger btn-sm remove-product" data-index="${index}">
+                            Close
+                        </button>
+                    </td>
+                </tr>`;
+                    tableBody.append(row);
+                });
+
+                // Update summary calculations
+                updateSummary();
+            }
+
+            // Function to update the summary (subtotal, refer fee total, discount, final amount)
+            function updateSummary() {
+                let subtotal = 0;
+                let referFeeTotal = 0;
+
+                selectedProducts.forEach(product => {
+                    subtotal += product.price;
+                    referFeeTotal += product.reefer_fee;
+                });
+
+                // Update Subtotal and Refer Fee Total
+                $("#subtotal").text(subtotal.toFixed(2));
+                $("#refer-fee-total").text(referFeeTotal.toFixed(2));
+
+                // Get discount values (percent or taka)
+                const discountPercent = parseFloat($("#discount-percent").val()) || 0;
+                const discountTaka = parseFloat($("#discount-taka").val()) || 0;
+                let discountAmount = 0;
+
+                if (discountPercent > 0) {
+                    discountAmount = (subtotal * discountPercent) / 100;
+                } else if (discountTaka > 0) {
+                    discountAmount = discountTaka;
+                }
+
+                // Update discount amount in the table
+                $("#discount-amount").text(discountAmount.toFixed(2));
+
+                // Get Paid Amount
+                const paidAmount = parseFloat($("#paid-amount").val()) || 0;
+                const dueAmount = subtotal + referFeeTotal - discountAmount - paidAmount;
+
+                const finalAmount = subtotal + referFeeTotal - discountAmount;
+
+                // Update Due and Final Amount
+                $("#due-amount").text(dueAmount.toFixed(2));
+                $("#final-amount").text(finalAmount.toFixed(2));
+            }
+
+            // Handle removal of product from the table
+            $(document).on("click", ".remove-product", function () {
+                const productIndex = $(this).data("index");
+                selectedProducts.splice(productIndex, 1); // Remove product
+
+                // Update table after removal
+                updateTable();
+            });
+
+            // Handle input changes for discount and paid amount
+            $("#discount-percent, #discount-taka, #paid-amount").on("input", function () {
+                updateSummary();
+            });
+        });
+
+    </script>
+@endpush
