@@ -36,7 +36,7 @@
 
         #discount-percent-row,
         #discount-taka-row {
-            display: flex;
+            display: contents;
             justify-content: space-between;
             align-items: center;
         }
@@ -45,6 +45,9 @@
         #discount-taka-row input {
             width: 60%;
             margin-right: 10px;
+        }
+        #ordered-products tr th,td{
+           padding: 5px !important;
         }
     </style>
 @endpush
@@ -170,13 +173,12 @@
                                         </tbody>
                                         <tfoot>
                                         <tr>
-                                            <td colspan="2"><strong>Subtotal</strong></td>
-                                            <td id="subtotal" colspan="3">0</td>
-                                        </tr>
+                                            <td><strong></strong></td>
+                                            <td><strong>Subtotal</strong></td>
+                                            <td id="subtotal" >0</td>
+                                            <td id="refer-fee-total" >0</td>
+                                            <td></td>
 
-                                        <tr>
-                                            <td colspan="2"><strong>Refer Fee Total</strong></td>
-                                            <td id="refer-fee-total" colspan="3">0</td>
                                         </tr>
 
                                         <!-- Discount Choose section -->
@@ -223,7 +225,10 @@
                                         <!-- Final Amount Section -->
                                         <tr>
                                             <td colspan="2"><strong>Final Amount</strong></td>
-                                            <td id="final-amount" colspan="3">0</td>
+                                            <td colspan="3">
+                                                <span id="final-amount" >0</span>
+                                                (<span id="final-refer">0</span>)
+                                                </td>
                                         </tr>
                                         </tfoot>
                                     </table>
@@ -285,9 +290,20 @@
                 });
             }
 
+            // Configure product autocomplete
             configureAutocomplete("name", "/admin/get-products", function (item) {
                 $("#price").val(item.price);
                 $("#reefer_fee").val(item.reefer_fee);
+            });
+
+            // Configure doctors autocomplete
+            configureAutocomplete("dr_refer_id", "/admin/get-doctors", function (item) {
+                $("#dr_refer_id").val(item.name);
+            });
+
+            // Configure referrals autocomplete
+            configureAutocomplete("refer_id", "/admin/get-referrals", function (item) {
+                $("#refer_id").val(item.name);
             });
 
             // Handle radio button change for discount type (percent or taka)
@@ -300,7 +316,7 @@
                     $("#discount-percent-row").hide();
                     $("#discount-taka-row").show();
                 }
-                updateSummary();  // Update summary after selecting discount type
+                updateSummary(); // Update summary after selecting discount type
             });
 
             // Add product to the table on "Add" button click
@@ -392,13 +408,14 @@
 
                 // Get Paid Amount
                 const paidAmount = parseFloat($("#paid-amount").val()) || 0;
-                const dueAmount = subtotal + referFeeTotal - discountAmount - paidAmount;
+                const dueAmount = subtotal  - discountAmount - paidAmount;
 
-                const finalAmount = subtotal + referFeeTotal - discountAmount;
+                const finalAmount = subtotal - discountAmount;
 
                 // Update Due and Final Amount
                 $("#due-amount").text(dueAmount.toFixed(2));
                 $("#final-amount").text(finalAmount.toFixed(2));
+                $("#final-refer").text(referFeeTotal.toFixed(2));
             }
 
             // Handle removal of product from the table
