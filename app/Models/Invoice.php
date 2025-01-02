@@ -11,12 +11,47 @@ class Invoice extends Model
 
     protected $table = 'invoices';
     protected $fillable = [
-        'customer_id',
+        'dr_refer_id',
+        'refer_id',
         'invoice_number',
-        'discount_percent',
+        'total_amount',
+        'due_amount',
+        'paid_amount',
+        'discount_amount',
+        'refer_fee_total',
+        'refer_fee_total_agent',
+//        'discount_percent',
+        'delivery_at',
         'payment_type',
-        'Cash',
+        'patient_name',
+        'patient_age_year',
+        'patient_phone',
+        'patient_email',
+        'patient_gender',
+        'patient_blood_group',
+        'patient_address',
     ];
 
     public static $paymentArray = ['Cash'];
+    public static $deliveryStatusArray = ['Pending','Complete', 'Rejected'];
+
+    public function reeferDr()
+    {
+        return $this->belongsTo(Reefer::class, 'dr_refer_id', 'id');
+    }
+    public function reeferBy()
+    {
+        return $this->belongsTo(Reefer::class, 'refer_id', 'id');
+    }
+
+    public function invoiceList()
+    {
+        return $this->hasMany(InvoiceList::class, 'invoice_id', 'id');
+    }
+
+    public function isFullyProcessed()
+    {
+        return $this->invoiceList()->where('status', 'pending')->doesntExist();
+    }
+
 }

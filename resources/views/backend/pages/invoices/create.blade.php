@@ -64,7 +64,7 @@
 {{--                            <form class="cmxform" method="post" action="{{ route($pageHeader['store_route']) }}">--}}
 {{--                                @csrf--}}
                                 <fieldset>
-                                    <h4 class="card-title bg-info p-1">Test's</h4>
+                                    <h4 class="card-title bg-info p-1 mt-3 mb-3">Test's</h4>
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="form-group">
@@ -72,6 +72,7 @@
                                                 <x-default.input name="name" class="form-control" id="name" type="text"></x-default.input>
                                                 <x-default.input-error name="name"></x-default.input-error>
                                             </div>
+                                            <input type="hidden" name="product_id" id="product_id" >
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
@@ -91,8 +92,15 @@
                                             <x-default.button class="float-end mt-2 btn-success" id="add-product">Add</x-default.button>
                                         </div>
                                     </div>
-                                     <h4 class="card-title bg-info p-1">Patient's Details</h4>
+                                     <h4 class="card-title bg-info p-1 mt-3 mb-3">Patient Details</h4>
                                     <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="invoice_number">Invoice No</x-default.label>
+                                                <x-default.input readonly="readonly" name="invoice_number" value="{{ $invoice_number }}" class="form-control" id="invoice_number" type="text"></x-default.input>
+                                                <x-default.input-error name="invoice_number"></x-default.input-error>
+                                            </div>
+                                        </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <x-default.label required="true" for="patient_name">Patient Name</x-default.label>
@@ -102,9 +110,9 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <x-default.label required="true" for="patient_age">Age</x-default.label>
-                                                <x-default.input name="patient_age" class="form-control" id="patient_age" type="text" ></x-default.input>
-                                                <x-default.input-error name="patient_age"></x-default.input-error>
+                                                <x-default.label required="true" for="patient_age_year">Age</x-default.label>
+                                                <x-default.input name="patient_age_year" class="form-control" id="patient_age_year" type="text" ></x-default.input>
+                                                <x-default.input-error name="patient_age_year"></x-default.input-error>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -123,39 +131,40 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <x-default.label required="true" for="address">Address</x-default.label>
-                                                <x-default.input name="address" class="form-control" id="address" type="text" ></x-default.input>
-                                                <x-default.input-error name="address"></x-default.input-error>
+                                                <x-default.label required="true" for="patient_address">Address</x-default.label>
+                                                <x-default.input name="patient_address" class="form-control" id="patient_address" type="text" ></x-default.input>
+                                                <x-default.input-error name="patient_address"></x-default.input-error>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <x-default.label required="true" for="gender">Gender</x-default.label>
-                                                <select class="form-control" name="customer_gender" id="customer_gender">
+                                                <x-default.label required="true" for="patient_gender">Gender</x-default.label>
+                                                <select class="form-control" name="patient_gender" id="patient_gender">
                                                     <option value="Male">Male</option>
                                                     <option value="Female">Female</option>
                                                     <option value="Other">Other</option>
                                                 </select>
-                                                <x-default.input-error name="gender"></x-default.input-error>
+                                                <x-default.input-error name="patient_gender"></x-default.input-error>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <x-default.label required="true" for="dr_refer_id">Dr Name</x-default.label>
-                                                <x-default.input name="dr_refer_id" class="form-control" id="dr_refer_id" type="text" ></x-default.input>
-                                                <x-default.input-error name="dr_refer_id"></x-default.input-error>
+                                                <x-default.label required="true" for="dr_refer_name">Dr Name</x-default.label>
+                                                <x-default.input name="dr_refer_name" class="form-control" id="dr_refer_name" type="text" ></x-default.input>
+                                                <x-default.input-error name="dr_refer_name"></x-default.input-error>
+                                                <input type="hidden" name="dr_refer_id" id="dr_refer_id">
+
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <x-default.label required="true" for="refer_id">Reffered By</x-default.label>
-                                                <x-default.input name="refer_id" class="form-control" id="refer_id" type="text" ></x-default.input>
-                                                <x-default.input-error name="refer_id"></x-default.input-error>
+                                                <x-default.label required="true" for="refer_name">Reffered By</x-default.label>
+                                                <x-default.input name="refer_name" class="form-control" id="refer_name" type="text" ></x-default.input>
+                                                <x-default.input-error name="refer_name"></x-default.input-error>
+                                                <input type="hidden" name="refer_id" id="refer_id">
                                             </div>
                                         </div>
-                                        <div class="col-md-12">
-                                            <x-default.button class="float-end mt-2 btn-success" id="add-product">Add</x-default.button>
-                                        </div>
+                                        <h4 class="card-title bg-info p-1 mt-3 mb-3">Invoice Details</h4>
                                     </div>
 
                                     <table id="ordered-products" class="table table-bordered">
@@ -235,7 +244,7 @@
 
 
 
-                                    <x-default.button class="float-end mt-2 btn-success">Create</x-default.button>
+                                    <x-default.button class="float-end mt-2 btn-success btn-store-data">Create</x-default.button>
 
                                 </fieldset>
 
@@ -258,6 +267,12 @@
 
     <script>
         $(document).ready(function () {
+
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
             let selectedProducts = [];
 
             function configureAutocomplete(fieldId, sourceUrl, onSelectCallback) {
@@ -294,25 +309,30 @@
             configureAutocomplete("name", "/admin/get-products", function (item) {
                 $("#price").val(item.price);
                 $("#reefer_fee").val(item.reefer_fee);
+                $("#product_id").val(item.productID);
             });
 
             // Configure doctors autocomplete
-            configureAutocomplete("dr_refer_id", "/admin/get-doctors", function (item) {
-                $("#dr_refer_id").val(item.name);
+            configureAutocomplete("dr_refer_name", "/admin/get-doctors", function (item) {
+                $("#dr_refer_id").val(item.referID);
+                $("#dr_refer_name").val(item.name);
             });
 
             // Configure referrals autocomplete
-            configureAutocomplete("refer_id", "/admin/get-referrals", function (item) {
-                $("#refer_id").val(item.name);
+            configureAutocomplete("refer_name", "/admin/get-referrals", function (item) {
+                $("#refer_id").val(item.referID);
+                $("#refer_name").val(item.name);
             });
 
             // Handle radio button change for discount type (percent or taka)
             $("input[name='discount-type']").on("change", function () {
                 const selectedDiscountType = $("input[name='discount-type']:checked").val();
                 if (selectedDiscountType === "percent") {
+                    $("#discount-taka").val(0);
                     $("#discount-percent-row").show();
                     $("#discount-taka-row").hide();
                 } else if (selectedDiscountType === "taka") {
+                    $("#discount-percent").val(0);
                     $("#discount-percent-row").hide();
                     $("#discount-taka-row").show();
                 }
@@ -323,11 +343,12 @@
             $("#add-product").click(function (e) {
                 e.preventDefault();
 
+                const product_id = $("#product_id").val().trim();
                 const name = $("#name").val().trim();
                 const price = parseFloat($("#price").val().trim());
                 const reeferFee = parseFloat($("#reefer_fee").val().trim());
 
-                if (!name || isNaN(price) || isNaN(reeferFee)) {
+                if (!name || isNaN(price) || isNaN(reeferFee)|| isNaN(product_id)) {
                     alert("All fields are required.");
                     return;
                 }
@@ -341,6 +362,7 @@
 
                 // Add product to the array
                 selectedProducts.push({
+                    product_id: product_id,
                     name: name,
                     price: price,
                     reefer_fee: reeferFee,
@@ -348,6 +370,7 @@
 
                 // Update the table and reset the form
                 updateTable();
+                $("#product_id").val("");
                 $("#name").val("");
                 $("#price").val("");
                 $("#reefer_fee").val("");
@@ -431,6 +454,68 @@
             $("#discount-percent, #discount-taka, #paid-amount").on("input", function () {
                 updateSummary();
             });
+
+            $(document).on("click", ".btn-store-data", function (e) {
+                e.preventDefault();
+                const $button = $(this); // Reference the clicked button
+                $button.prop("disabled", true);
+                // Collect data
+                const products = selectedProducts.map(product => ({
+                    product_id: product.product_id, // Assuming `value` holds the product ID
+                    price: product.price,
+                    ref_amount: product.reefer_fee
+                }));
+
+                const customerDetails = {
+                    invoice_number: $("#invoice_number").val(),
+                    patient_name: $("#patient_name").val(),
+                    patient_age_year: $("#patient_age_year").val(),
+                    patient_phone: $("#patient_phone").val(),
+                    patient_blood_group: $("#patient_blood_group").val(),
+                    patient_address: $("#patient_address").val(),
+                    patient_gender: $("#patient_gender").val(),
+                    dr_refer_id: $("#dr_refer_id").val(),
+                    refer_id: $("#refer_id").val(),
+                };
+
+                // const refs = {
+                //     dr_name: $("#dr_refer_id").val(),
+                //     referred_by: $("#refer_id").val(),
+                // };
+
+                const paymentDetails = {
+                    paid_amount: parseFloat($("#paid-amount").val()) || 0,
+                    discount_amount: parseFloat($("#discount-amount").text()) || 0,
+                    total_amount: parseFloat($("#final-amount").text()) || 0,
+                    refer_fee_total: parseFloat($("#final-refer").text()) || 0,
+                };
+
+                // Validate before submission
+                if (!products.length || !customerDetails.patient_name|| !customerDetails.patient_phone) {
+                    alert("Please ensure all required fields are filled out.");
+                    return;
+                }
+
+                // Submit data via AJAX
+                $.ajax({
+                    url: "{{ route('admin.invoices.store') }}",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        products,
+                        customerDetails,
+                        paymentDetails,
+                    }),
+                    success: function (response) {
+                        alert("Order saved successfully!");
+                        location.reload();
+                    },
+                    error: function (error) {
+                        alert("Failed to save the order. Please try again.");
+                    }
+                });
+            });
+
         });
 
     </script>

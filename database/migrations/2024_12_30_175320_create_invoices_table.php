@@ -14,17 +14,27 @@ return new class extends Migration
     {
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('customer_id');
+
+            $table->unsignedBigInteger('dr_refer_id')->nullable();
+            $table->unsignedBigInteger('refer_id')->nullable();
             $table->string('invoice_number');
             $table->decimal('total_amount', 15, 2)->nullable();
             $table->decimal('due_amount', 15, 2)->nullable();
             $table->decimal('paid_amount', 15, 2)->nullable();
             $table->decimal('discount_amount', 15, 2)->default(0.00);
-            $table->decimal('refer_fee_total_dr', 15, 2)->default(0.00);
+            $table->decimal('refer_fee_total', 15, 2)->default(0.00);
             $table->decimal('refer_fee_total_agent', 15, 2)->default(0.00);
-            $table->integer('discount_percent')->default(0);
+//            $table->integer('discount_percent')->default(0);
             $table->string('delivery_at')->nullable();
             $table->string('payment_type')->default(Invoice::$paymentArray[0]);
+            $table->string('patient_name')->nullable();
+            $table->string('patient_age_year')->nullable();
+            $table->string('patient_phone')->nullable();
+            $table->string('patient_email')->nullable();
+            $table->string('patient_gender')->nullable();
+            $table->string('patient_blood_group')->nullable();
+            $table->string('patient_address')->nullable();
+            $table->string('status')->default(Invoice::$deliveryStatusArray[0]);
             $table->timestamps();
         });
     }
