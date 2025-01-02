@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Invoice;
 use App\Models\InvoiceList;
 use App\Models\Patient;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -258,8 +259,7 @@ class InvoiceController extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public
-    function destroy($id)
+    public function destroy($id)
     {
         $this->checkOwnPermission('invoices.delete');
         $deleteData = Invoice::find($id);
@@ -271,5 +271,11 @@ class InvoiceController extends Controller
                 return response()->json(['status' => 422]);
             }
         }
+    }
+
+    public function pdfPreview($id)
+    {
+        $data['invoice'] = Invoice::find($id);
+        return Pdf::loadView('backend.pages.invoices.invoice-pdf', $data)->stream('preview.pdf');
     }
 }

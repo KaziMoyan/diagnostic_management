@@ -52,7 +52,7 @@
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
                                                    class="badge bg-info"><i class="fas fa-pen"></i></a>
-                                                <a href="{{ route('admin.invoices.show',$item->id) }}"
+                                                <a href="{{ route('admin.invoices.pdf-preview',$item->id) }}"
                                                    class="badge bg-danger"><i class="fas fa-file-pdf"></i></a>
                                                 <a href="{{ route('admin.invoices.show',$item->id) }}"
                                                    class="badge bg-success"><i class="fas fa-eye"></i></a>

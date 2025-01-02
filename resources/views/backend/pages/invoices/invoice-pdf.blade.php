@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Receipt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            margin: 20px;
+            position: relative;
+        }
+        .watermark {
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg); /* Centered and rotated */
+            font-size: 150px; /* Increased size */
+            color: rgba(0, 0, 0, 0.15); /* Adjusted transparency for a softer look */
+            font-weight: bold;
+            z-index: 11;
+            pointer-events: none; /* Make it non-interactive */
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid black;
+            padding-bottom: 10px;
+        }
+        .header img {
+            height: 80px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+        }
+        .header p {
+            margin: 0;
+            font-size: 12px;
+        }
+        .title {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .details, .tests {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .details th, .details td, .tests th, .tests td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+            font-size: 12px;
+        }
+        .details th, .tests th {
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+        .tests th {
+            font-size: 14px;
+        }
+        .financial-summary {
+            text-align: right;
+            font-size: 14px;
+            margin-right: 20px;
+        }
+        .financial-summary span {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="watermark">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</div>
+<div class="header">
+    <img src="{{ public_path('backend/assets/images/logo-sm.png') }}" alt="Logo">
+    <h1>BORHANUDDIN DIAGNOSTIC CENTER</h1>
+    <p>Borhanuddin Hospital road ,Bhola , Bangladesh.</p>
+    <p>Mobile: +88 01632315608, +88 01632315608, Email: contact@dreammake-soft.com</p>
+</div>
+<div class="title">Money Receipt</div>
+<table class="details">
+    <tr>
+        <th>Patient ID</th>
+        <td>{{ $invoice->id }}</td>
+        <th>Date</th>
+        <td>{{ $invoice->created_at }}</td>
+    </tr>
+    <tr>
+        <th>Bill No</th>
+        <td>{{ $invoice->invoice_number }}</td>
+        <th>Operator</th>
+        <td>admin</td>
+    </tr>
+    <tr>
+        <th>Patient's Name</th>
+        <td>{{ $invoice->patient_name }}</td>
+        <th>Mobile</th>
+        <td>{{ $invoice->created_at }}</td>
+    </tr>
+    <tr>
+        <th>Age</th>
+        <td>{{ $invoice->patient_age_year }} Year's</td>
+        <th>B.Group</th>
+        <td>{{ $invoice->patient_blood_group }}</td>
+    </tr>
+    <tr>
+        <th>Gender</th>
+        <td>{{ $invoice->patient_gender }}</td>
+        <th>Address</th>
+        <td>{{ $invoice->patient_address }}</td>
+    </tr>
+    <tr>
+        <th>Doctor name</th>
+        <td colspan="3">{{ $invoice->reeferDr->name ?? 'NA' }}</td>
+    </tr>
+</table>
+<table class="tests">
+    <thead>
+    <tr>
+        <th>SL</th>
+        <th>Test Name</th>
+        <th>Amount (tk)</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach($invoice->invoiceList as $key=>$item)
+    <tr>
+        <td>{{ $key+1 }}</td>
+        <td>{{ $item->product->name }}</td>
+        <td>{{ $item->price }}</td>
+    </tr>
+    @endforeach
+    </tbody>
+    <tfoot>
+    <tr>
+        <th colspan="2" style="text-align: right;">Total Amount</th>
+        <th>{{ $invoice->total_amount+$invoice->discount_amount }}</th>
+    </tr>
+    <tr>
+        <th colspan="2" style="text-align: right;">Discount [-]</th>
+        <th>{{ $invoice->discount_amount }}</th>
+    </tr>
+    <tr>
+        <th colspan="2" style="text-align: right;">Due</th>
+        <th>{{ $invoice->due_amount }}</th>
+    </tr>
+    </tfoot>
+</table>
+</body>
+</html>
