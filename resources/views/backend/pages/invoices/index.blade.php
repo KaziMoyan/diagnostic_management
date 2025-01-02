@@ -17,8 +17,26 @@
                             <h4 class="card-title">{{ $pageHeader['title'] }}'s List</h4>
                             <p class="card-description">
                                 @include('backend.layouts.partials.message')
+                            <form action="{{ route('admin.invoices.index') }}" method="GET" class="mb-4">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label for="start_date">Start Date:</label>
+                                        <input type="date" name="start_date" id="start_date" class="form-control" value="{{ request('start_date') }}">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label for="end_date">End Date:</label>
+                                        <input type="date" name="end_date" id="end_date" class="form-control" value="{{ request('end_date') }}">
+                                    </div>
+                                    <div class="col-md-3 d-flex align-items-end">
+                                        <button type="submit" class="btn btn-primary">Filter</button>
+                                        <a href="{{ route('admin.invoices.index') }}" class="btn btn-secondary ms-2">Reset</a>
+                                    </div>
+                                </div>
+                            </form>
+
                             </p>
                             <div class="table-responsive">
+                                <p class="text-end"><span class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection+$discount_amount }} </span></span> | <span class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span></p>
                                 <table class="table table-striped">
                                     <thead>
                                     <tr>

@@ -46,11 +46,31 @@ class InvoiceController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
         $this->checkOwnPermission('invoices.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = Invoice::orderBy('id', 'DESC')->paginate(10);
+        $query = Invoice::query();
+
+        // Filter by date range
+        if ($request->filled('start_date') && $request->filled('end_date')) {
+            $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
+        } elseif ($request->filled('start_date')) {
+            $query->where('created_at', '>=', $request->start_date);
+        } elseif ($request->filled('end_date')) {
+            $query->where('created_at', '<=', $request->end_date);
+        }
+        $totalCollection = $query->sum('total_amount'); // assuming 'total_amount' is the field for collection
+        $discountAmount = $query->sum('discount_amount'); // assuming 'total_amount' is the field for collection
+        $totalDue = $query->sum('due_amount'); // assuming 'due_amount' is the field for due
+
+// Paginate results
+        $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
+
+// Add the totals to the response
+        $data['total_collection'] = $totalCollection;
+        $data['total_due'] = $totalDue;
+        $data['discount_amount'] = $discountAmount;
         return view('backend.pages.invoices.index', $data);
     }
 
