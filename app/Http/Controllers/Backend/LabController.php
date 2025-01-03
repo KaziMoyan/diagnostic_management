@@ -44,11 +44,20 @@ class LabController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
         $this->checkOwnPermission('labs.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = InvoiceList::with('invoice')->orderBy('id', 'desc')->paginate(10);
+        $query = InvoiceList::with('invoice');
+        if ($request->query('status')){
+            $query =  $query->where('status',$request->get('status'));
+
+        }else{
+            $query =  $query->where('status', '!=', InvoiceList::$statusArray[2]);
+
+        }
+        $data['datas'] =   $query->orderBy('id', 'desc')
+            ->paginate(10);
         return view('backend.pages.labs.index', $data);
     }
 

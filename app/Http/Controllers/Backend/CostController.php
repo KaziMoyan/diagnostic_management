@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Backend;
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Cost;
+use App\Models\Invoice;
+use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -23,7 +25,7 @@ class CostController extends Controller
         $this->checkGuard();
         Paginator::useBootstrapFive();
         $this->pageHeader = [
-            'title' => "Categories",
+            'title' => "Costs",
             'sub_title' => "",
             'plural_name' => "costs",
             'singular_name' => "Cost",
@@ -42,11 +44,26 @@ class CostController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
         $this->checkOwnPermission('costs.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = Cost::orderBy('id', 'DESC')->paginate(10);
+        $nowDhaka = Carbon::now('Asia/Dhaka');
+        $query = Cost::query();
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            $query->whereDate('created_at', $nowDhaka->toDateString());
+        } else {
+            // Filter by date range if provided
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $query->where('created_at', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $query->where('created_at', '<=', $request->end_date);
+            }
+        }
+        $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
+        $data['totalAmount'] = $query->sum('amount');
         return view('backend.pages.costs.index', $data);
     }
 

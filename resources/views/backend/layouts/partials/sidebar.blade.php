@@ -294,12 +294,42 @@
                         class="{{ Route::is('admin.labs.create') || Route::is('admin.labs.index') ? 'active' : 'collapse' }}"
                         id="sidebarLab">
                         <ul class="nav sub-navbar-nav">
-                            <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.labs.create') }}">Create</a>
-                            </li>
+{{--                            <li class="sub-nav-item">--}}
+{{--                                <a class="sub-nav-link" href="{{ route('admin.labs.create') }}">Create</a>--}}
+{{--                            </li>--}}
                             <li class="sub-nav-item">
                                 <a class="sub-nav-link" href="{{ route('admin.labs.index') }}">List</a>
                             </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+
+            {{--   Report's   --}}
+            @if ( $userGuard->can('admins.index') || $userGuard->can('admins.create') || $userGuard->can('admins.edit') || $userGuard->can('admins.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.reports.collections') || Route::is('admin.reports.references') ? 'active' : 'collapsed' }}"
+                       href="#sidebarReport" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarReport">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> Report's </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.reports.collections') || Route::is('admin.reports.references') ? 'active' : 'collapse' }}"
+                        id="sidebarReport">
+                        <ul class="nav sub-navbar-nav">
+
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.reports.collections') }}">Collections</a>
+                            </li>
+
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.reports.references') }}">References</a>
+                            </li>
+
                         </ul>
                     </div>
                 </li>

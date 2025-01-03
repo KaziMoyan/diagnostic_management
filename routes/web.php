@@ -15,6 +15,7 @@ use App\Http\Controllers\Backend\InvoiceListController;
 use App\Http\Controllers\Backend\LabController;
 use App\Http\Controllers\Backend\ProductController;
 use App\Http\Controllers\Backend\ReeferController;
+use App\Http\Controllers\Backend\ReportController;
 use App\Http\Controllers\Backend\RolesController;
 use App\Http\Controllers\Backend\UserController;
 use App\Http\Controllers\Backend\SettingController;
@@ -86,6 +87,9 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('costs', CostController::class, ['names' => 'costs']);
     Route::resource('labs', LabController::class, ['names' => 'labs']);
     Route::get('/labs/status/{id}', [LabController::class, 'labTestStatus'])->name('lab.test.status');
+//    Reports
+    Route::get('/reports/collections', [ReportController::class, 'collections'])->name('reports.collections');
+    Route::get('/reports/references', [ReportController::class, 'references'])->name('reports.references');
 
 //
 

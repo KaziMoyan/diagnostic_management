@@ -15,6 +15,24 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="card-title">{{ $pageHeader['title'] }}'s List</h4>
+                            <form action="" method="GET" class="mb-4">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label for="start_date">Status:</label>
+                                        <select class="form-control" name="status" id="">
+                                            <option value="">Choose</option>
+                                            @foreach(\App\Models\InvoiceList::$statusArray as $item)
+                                            <option value="{{ $item }}">{{ $item }}</option>
+                                            @endforeach
+                                        </select>
+
+                                    </div>
+                                    <div class="col-md-3 d-flex align-items-end">
+                                        <button type="submit" class="btn btn-primary">Filter</button>
+                                        <a href="{{ route('admin.costs.index') }}" class="btn btn-secondary ms-2">Reset</a>
+                                    </div>
+                                </div>
+                            </form>
                             <p class="card-description">
                                 @include('backend.layouts.partials.message')
                             </p>
