@@ -78,6 +78,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('products', ProductController::class, ['names' => 'products']);
     Route::resource('invoices', InvoiceController::class, ['names' => 'invoices']);
     Route::get('/invoices/pdf-preview/{id}', [InvoiceController::class, 'pdfPreview'])->name('invoices.pdf-preview');
+    Route::get('/report/pdf-preview/{id}', [InvoiceController::class, 'reportPdfPreview'])->name('lab.report.pdf-preview');
 
     Route::resource('invoice_lists', InvoiceListController::class, ['names' => 'invoice_lists']);
     Route::resource('reefers', ReeferController::class, ['names' => 'reefers']);

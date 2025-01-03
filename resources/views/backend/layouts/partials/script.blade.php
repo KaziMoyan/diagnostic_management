@@ -192,42 +192,5 @@ function activeData(id, url_base_name) {
 
 }
 
-$('#summernote_en').summernote({
-    tabsize: 2,
-    height: 120,
-})
-$('#summernote_it').summernote({
-    tabsize: 2,
-    height: 120,
-})
-$('#summernote_ge').summernote({
-    tabsize: 2,
-    height: 120,
-})
-$('#summernote_sl').summernote({
-    tabsize: 2,
-    height: 120,
-})
 
-$('#mxsign_email_body').summernote({
-    tabsize: 2,
-    height: 120,
-})
-$('#registro_email_body').summernote({
-    tabsize: 2,
-    height: 120,
-})
-$('#booking_email_body').summernote({
-    tabsize: 2,
-    height: 120,
-})
-$('#virtual_card_email_body').summernote({
-    tabsize: 2,
-    height: 120,
-})
-
-$('#renew_email_body').summernote({
-    tabsize: 2,
-    height: 120,
-})
 </script>

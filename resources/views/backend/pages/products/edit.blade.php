@@ -51,9 +51,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="description">Description</label>
-                                        <input id="description"
-                                               class="form-control"
-                                               name="description" type="text" value="{{ old('description',$edited->description) }}">
+                                        <textarea name="description" id="description" cols="30" rows="10">{{ old('description',$edited->description) }}</textarea>
                                         @error('description')
                                         <strong class="text-danger">{{ $errors->first('description') }}</strong>
                                         @enderror
@@ -74,5 +72,10 @@
 @endsection
 
 @push('scripts')
-
+    <script>
+        $('#description').summernote({
+            tabsize: 2,
+            height: 120,
+        })
+    </script>
 @endpush

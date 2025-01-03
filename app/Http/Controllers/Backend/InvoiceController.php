@@ -298,4 +298,9 @@ class InvoiceController extends Controller
         $data['invoice'] = Invoice::find($id);
         return Pdf::loadView('backend.pages.invoices.invoice-pdf', $data)->stream('preview.pdf');
     }
+    public function reportPdfPreview($id)
+    {
+        $data['invoice'] = InvoiceList::with('invoice')->find($id);
+        return Pdf::loadView('backend.pages.invoices.report-pdf', $data)->stream('preview.pdf');
+    }
 }

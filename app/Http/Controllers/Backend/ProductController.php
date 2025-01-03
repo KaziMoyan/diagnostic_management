@@ -79,7 +79,7 @@ class ProductController extends Controller
             'name' => 'required|max:200',
             'price' => 'required|numeric|min:0',
             'reefer_fee' => 'required|numeric|min:0',
-            'description' => 'nullable|max:250',
+            'description' => 'nullable',
         ];
         $request->validate($rules);
         try {
@@ -143,17 +143,17 @@ class ProductController extends Controller
     {
         $this->checkOwnPermission('products.edit');
 
-        if ($user = Product::find($id)) {
             $request->validate([
-                'category_id' => 'required',
+//                'category_id' => 'required',
                 'name' => 'required|max:200',
                 'price' => 'required|numeric|min:0',
-                'description' => 'nullable|max:250',
+                'description' => 'nullable',
             ]);
             try {
+//               return $request;
                 if($row = Product::find($id)){
 
-                    $row->category_id = $request->category_id;
+//                    $row->category_id = $request->category_id;
                 $row->name = $request->name;
                 $row->price = $request->price;
                 $row->description = $request->description;
@@ -173,7 +173,6 @@ class ProductController extends Controller
                 return $e;
                 return RedirectHelper::backWithInputFromException();
             }
-        }
     }
 
     /**

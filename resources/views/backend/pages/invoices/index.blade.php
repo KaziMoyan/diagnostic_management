@@ -16,16 +16,18 @@
                         <div class="card-body">
                             <h4 class="card-title">{{ $pageHeader['title'] }}'s List</h4>
                             <p class="card-description">
-                                @include('backend.layouts.partials.message')
+                            @include('backend.layouts.partials.message')
                             <form action="{{ route('admin.invoices.index') }}" method="GET" class="mb-4">
                                 <div class="row">
                                     <div class="col-md-3">
                                         <label for="start_date">Start Date:</label>
-                                        <input type="date" name="start_date" id="start_date" class="form-control" value="{{ request('start_date') }}">
+                                        <input type="date" name="start_date" id="start_date" class="form-control"
+                                               value="{{ request('start_date') }}">
                                     </div>
                                     <div class="col-md-3">
                                         <label for="end_date">End Date:</label>
-                                        <input type="date" name="end_date" id="end_date" class="form-control" value="{{ request('end_date') }}">
+                                        <input type="date" name="end_date" id="end_date" class="form-control"
+                                               value="{{ request('end_date') }}">
                                     </div>
                                     <div class="col-md-3 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
@@ -36,7 +38,11 @@
 
                             </p>
                             <div class="table-responsive">
-                                <p class="text-end"><span class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection+$discount_amount }} </span></span> | <span class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span></p>
+                                <p class="text-end"><span
+                                        class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection+$discount_amount }} </span></span>
+                                    | <span
+                                        class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span>
+                                </p>
                                 <table class="table table-striped">
                                     <thead>
                                     <tr>
@@ -62,10 +68,15 @@
                                             <td>{{ $item->total_amount }}</td>
                                             <td>{{ $item->due_amount }}</td>
                                             <td>
-                                                <strong class="badge  {{ $item->isFullyProcessed() ? 'bg-success' : 'bg-warning' }}">{{ $item->isFullyProcessed() ? 'Complete' : 'Pending' }}</strong>
+                                                <strong
+                                                    class="badge  {{ $item->isFullyProcessed() ? 'bg-success' : 'bg-warning' }}">{{ $item->isFullyProcessed() ? 'Complete' : 'Pending' }}</strong>
                                             </td>
                                             <td>
-                                                <span class="badge bg-{{ $item->status==\App\Models\Invoice::$deliveryStatusArray[0] ? 'danger' : 'success' }}">{{ $item->status }}</span>
+                                                <span
+                                                    class="badge bg-{{ $item->status==\App\Models\Invoice::$deliveryStatusArray[0] ? 'danger' : 'success' }}">
+                                                    {{ $item->status }}
+
+                                                </span>
                                             </td>
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
@@ -76,7 +87,7 @@
                                                    class="badge bg-success"><i class="fas fa-eye"></i></a>
                                                 <a class="badge bg-danger" href="javascript:void(0)"
                                                    onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')"><i
-                                                            class="fas fa-trash"></i></a></a>
+                                                        class="fas fa-trash"></i></a>
                                             </td>
                                         </tr>
                                     @empty

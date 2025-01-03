@@ -27,7 +27,7 @@
                                     </ul>
                                     <div class="form-group">
                                         <label for="description">Report Edit <strong class="text-danger">*</strong></label>
-                                        <textarea name="description" id="" cols="30" rows="10">{!! $edited->test_report ?? $edited->product->description   !!} </textarea>
+                                        <textarea name="description" id="description" cols="30" rows="10">{!! $edited->test_report ?? $edited->product->description   !!} </textarea>
                                     </div>
                                     <x-default.button class="float-end mt-2 btn-success">Update</x-default.button>
                                 </fieldset>
@@ -44,5 +44,10 @@
 @endsection
 
 @push('scripts')
-
+    <script>
+        $('#description').summernote({
+            tabsize: 2,
+            height: 120,
+        })
+    </script>
 @endpush

@@ -68,7 +68,11 @@
                                                 @endif
                                                 ">
                                                     {{ $item->status }}
+
                                                 </span>
+                                                @if($item->status==\App\Models\InvoiceList::$statusArray[2])
+                                                    <a class="badge bg-danger" href="{{ route('admin.lab.report.pdf-preview',$item->id) }}"><i class="fas fa-file-pdf"></i></a>
+                                                @endif
                                             </td>
                                         </tr>
                                     @endforeach
