@@ -32,7 +32,8 @@
                                         @error('designation')
                                         <strong class="text-danger">{{ $errors->first('designation') }}</strong>
                                         @enderror
-                                    </div>    <div class="form-group">
+                                    </div>
+                                    <div class="form-group">
                                         <label for="phone">Phone</label>
                                         <input id="phone"
                                                class="form-control"

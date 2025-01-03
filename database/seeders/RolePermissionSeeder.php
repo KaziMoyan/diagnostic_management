@@ -104,7 +104,7 @@ class RolePermissionSeeder extends Seeder
                 ]
             ],
 
-//            reefers permissions
+//            reefers
             [
                 'group_name' => 'reefers',
                 'permissions' => [
@@ -112,6 +112,60 @@ class RolePermissionSeeder extends Seeder
                     'reefers.create',
                     'reefers.edit',
                     'reefers.delete',
+                ]
+            ],
+
+            //             categories
+            [
+                'group_name' => 'categories',
+                'permissions' => [
+                    'categories.index',
+                    'categories.create',
+                    'categories.edit',
+                    'categories.delete',
+                ]
+            ],  //             employees
+            [
+                'group_name' => 'employees',
+                'permissions' => [
+                    'employees.index',
+                    'employees.create',
+                    'employees.edit',
+                    'employees.delete',
+                ]
+            ],
+
+            //            employee_salaries
+            [
+                'group_name' => 'employee_salaries',
+                'permissions' => [
+                    'employee_salaries.index',
+                    'employee_salaries.create',
+                    'employee_salaries.edit',
+                    'employee_salaries.delete',
+                ]
+            ],
+
+
+            //            costs
+            [
+                'group_name' => 'costs',
+                'permissions' => [
+                    'costs.index',
+                    'costs.create',
+                    'costs.edit',
+                    'costs.delete',
+                ]
+            ],
+
+            //            labs
+            [
+                'group_name' => 'labs',
+                'permissions' => [
+                    'labs.index',
+                    'labs.create',
+                    'labs.edit',
+                    'labs.delete',
                 ]
             ],
 

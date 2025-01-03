@@ -14,11 +14,17 @@ class InvoiceList extends Model
         'invoice_id',
         'product_id',
         'price',
-        'refer_fee'
+        'refer_fee',
+        'test_report',
+        'status',
     ];
     public static $statusArray = ['Pending', 'Processing', 'Complete', 'Rejected'];
     public function product()
     {
         return $this->belongsTo(Product::class, 'product_id', 'id');
+    }
+    public function invoice()
+    {
+        return $this->belongsTo(Invoice::class, 'invoice_id', 'id');
     }
 }

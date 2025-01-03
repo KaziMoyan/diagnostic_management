@@ -167,7 +167,7 @@ function activeData(id, url_base_name) {
         }
     })
     $.ajax({
-        url: url_base_name + "/is_active/" + id,
+        url: url_base_name + "/status/" + id,
         type: "GET",
         data: {
             _token: $("input[name=_token]").val()
@@ -178,7 +178,7 @@ function activeData(id, url_base_name) {
                 icon: 'success',
                 title: 'Successo !'
             })
-
+            location.reload();
         },
         error: function (response) {
             Toast.fire({
@@ -186,6 +186,7 @@ function activeData(id, url_base_name) {
                 title: 'Opps! Qualcosa non ha funzionato.'
             })
         },
+
     });
 
 

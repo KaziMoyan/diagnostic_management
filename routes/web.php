@@ -5,10 +5,14 @@ use App\Http\Controllers\Backend\AdminController;
 use App\Http\Controllers\Backend\ApiController;
 use App\Http\Controllers\Backend\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Backend\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Backend\CategoryController;
+use App\Http\Controllers\Backend\CostController;
 use App\Http\Controllers\Backend\CrudGeneratorController;
 use App\Http\Controllers\Backend\DashboardController;
+use App\Http\Controllers\Backend\EmployeeController;
 use App\Http\Controllers\Backend\InvoiceController;
 use App\Http\Controllers\Backend\InvoiceListController;
+use App\Http\Controllers\Backend\LabController;
 use App\Http\Controllers\Backend\ProductController;
 use App\Http\Controllers\Backend\ReeferController;
 use App\Http\Controllers\Backend\RolesController;
@@ -70,12 +74,17 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
 
     //    Accounts
     Route::resource('accounts', AccountController::class, ['names' => 'accounts']);
+    Route::resource('categories', CategoryController::class, ['names' => 'categories']);
     Route::resource('products', ProductController::class, ['names' => 'products']);
     Route::resource('invoices', InvoiceController::class, ['names' => 'invoices']);
     Route::get('/invoices/pdf-preview/{id}', [InvoiceController::class, 'pdfPreview'])->name('invoices.pdf-preview');
 
     Route::resource('invoice_lists', InvoiceListController::class, ['names' => 'invoice_lists']);
     Route::resource('reefers', ReeferController::class, ['names' => 'reefers']);
+    Route::resource('employees', EmployeeController::class, ['names' => 'employees']);
+    Route::resource('costs', CostController::class, ['names' => 'costs']);
+    Route::resource('labs', LabController::class, ['names' => 'labs']);
+    Route::get('/labs/status/{id}', [LabController::class, 'labTestStatus'])->name('lab.test.status');
 
 //
 

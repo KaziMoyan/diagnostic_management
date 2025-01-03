@@ -24,9 +24,8 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Name</th>
-                                        <th>Opening Balance</th>
-                                        <th>Account Number</th>
-                                        <th>Description</th>
+                                        <th>Phone</th>
+                                        <th>Designation</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -35,13 +34,12 @@
                                         <tr id="table-data{{ $item->id }}">
                                             <td>{{ $loop->index + 1 }}</td>
                                             <td>{{ $item->name }}</td>
-                                            <td>{{ $item->opening_balance }}</td>
-                                            <td>{{ $item->account_number }}</td>
-                                            <td>{{ $item->description }}</td>
+                                            <td>{{ $item->phone }}</td>
+                                            <td>{{ $item->designation }}</td>
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
-                                                   class="badge badge-info">Edit</a>
-                                                <a class="badge badge-danger" href="javascript:void(0)"
+                                                   class="badge bg-info">Edit</a>
+                                                <a class="badge bg-danger" href="javascript:void(0)"
                                                    onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')">Delete</a>
                                             </td>
                                         </tr>
@@ -50,7 +48,7 @@
                                             <td></td>
                                             <td></td>
                                             <td>No record Found <a href="{{ route($pageHeader['create_route']) }}"
-                                                                   class="badge btn-info">Create</a></td>
+                                                                   class="btn btn-info">Create</a></td>
                                         </tr>
                                     @endforelse
 

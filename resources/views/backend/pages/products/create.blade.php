@@ -18,6 +18,16 @@
                             <form class="cmxform" method="post" action="{{ route($pageHeader['store_route']) }}">
                                 @csrf
                                 <fieldset>
+                                        <div class="form-group">
+                                            <x-default.label required="true" for="category_id">Gender</x-default.label>
+                                            <select class="form-control" name="category_id" id="category_id">
+                                                <option value="">--Choose--</option>
+                                                @foreach($categories as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                @endforeach
+                                            </select>
+                                            <x-default.input-error name="category_id"></x-default.input-error>
+                                        </div>
                                     <div class="form-group">
                                         <x-default.label required="true" for="name">Name</x-default.label>
                                         <x-default.input name="name" class="form-control" id="name" type="text"></x-default.input>

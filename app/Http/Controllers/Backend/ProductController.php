@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -59,6 +60,7 @@ class ProductController extends Controller
     {
         $this->checkOwnPermission('products.create');
         $data['pageHeader'] = $this->pageHeader;
+        $data['categories'] = Category::get(['id', 'name']);
         return view('backend.pages.products.create', $data);
     }
 
@@ -73,6 +75,7 @@ class ProductController extends Controller
 //        return $request;
         $this->checkOwnPermission('products.create');
         $rules = [
+            'category_id' => 'required',
             'name' => 'required|max:200',
             'price' => 'required|numeric|min:0',
             'reefer_fee' => 'required|numeric|min:0',
@@ -81,6 +84,7 @@ class ProductController extends Controller
         $request->validate($rules);
         try {
             $row = new Product();
+            $row->category_id = $request->category_id;
             $row->name = $request->name;
             $row->price = $request->price;
             $row->description = $request->description;
@@ -141,6 +145,7 @@ class ProductController extends Controller
 
         if ($user = Product::find($id)) {
             $request->validate([
+                'category_id' => 'required',
                 'name' => 'required|max:200',
                 'price' => 'required|numeric|min:0',
                 'description' => 'nullable|max:250',
@@ -148,7 +153,7 @@ class ProductController extends Controller
             try {
                 if($row = Product::find($id)){
 
-
+                    $row->category_id = $request->category_id;
                 $row->name = $request->name;
                 $row->price = $request->price;
                 $row->description = $request->description;

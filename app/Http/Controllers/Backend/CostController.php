@@ -1,0 +1,186 @@
+<?php
+
+namespace App\Http\Controllers\Backend;
+
+use App\Helper\RedirectHelper;
+use App\Http\Controllers\Controller;
+use App\Models\Cost;
+use Illuminate\Database\QueryException;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
+
+class CostController extends Controller
+{
+    public $pageHeader;
+    public $index_route = "admin.costs.index";
+    public $create_route = "admin.costs.create";
+    public $store_route = "admin.costs.store";
+    public $edit_route = "admin.costs.edit";
+    public $update_route = "admin.costs.update";
+
+    public function __construct()
+    {
+        $this->checkGuard();
+        Paginator::useBootstrapFive();
+        $this->pageHeader = [
+            'title' => "Categories",
+            'sub_title' => "",
+            'plural_name' => "costs",
+            'singular_name' => "Cost",
+            'index_route' => $this->index_route,
+            'create_route' => $this->create_route,
+            'store_route' => $this->store_route,
+            'edit_route' => $this->edit_route,
+            'update_route' => $this->update_route,
+            'base_url' => url('admin/costs'),
+
+        ];
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $this->checkOwnPermission('costs.index');
+        $data['pageHeader'] = $this->pageHeader;
+        $data['datas'] = Cost::orderBy('id', 'DESC')->paginate(10);
+        return view('backend.pages.costs.index', $data);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        $this->checkOwnPermission('costs.create');
+        $data['pageHeader'] = $this->pageHeader;
+        return view('backend.pages.costs.create', $data);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+//        return $request;
+        $this->checkOwnPermission('costs.create');
+        $rules = [
+            'amount' => 'required',
+        ];
+        $request->validate($rules);
+        try {
+            $row = new Cost();
+            $row->name = $request->name;
+            $row->reason = $request->reason;
+            $row->amount = $request->amount;
+
+            if ($row->save()) {
+                return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Cost Created Successfully');
+
+            } else {
+                return RedirectHelper::backWithInput();
+            }
+        } catch (QueryException $e) {
+            return $e;
+            return RedirectHelper::backWithInputFromException();
+        }
+
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        $this->checkOwnPermission('costs.edit');
+        $data['pageHeader'] = $this->pageHeader;
+        if($data['edited'] = Cost::find($id)) {
+        return view('backend.pages.costs.edit', $data);
+        }else{
+            return RedirectHelper::backWithInputFromException();
+        }
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @param int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $this->checkOwnPermission('costs.edit');
+
+        if ($user = Cost::find($id)) {
+            $request->validate([
+                'name' => 'required',
+            ]);
+            try {
+                if($row = Cost::find($id)){
+
+                    $row->name = $request->name;
+                    $row->reason = $request->reason;
+                    $row->amount = $request->amount;
+
+                if ($row->save()) {
+                    return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Cost Created Successfully');
+
+                } else {
+                    return RedirectHelper::backWithInput();
+                }
+                }else{
+                    return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
+
+                }
+            } catch (QueryException $e) {
+                return $e;
+                return RedirectHelper::backWithInputFromException();
+            }
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param int $id
+     * @return \Illuminate\Http\Response
+     */
+    public
+    function destroy($id)
+    {
+        $this->checkOwnPermission('costs.delete');
+        $deleteData = Cost::find($id);
+
+        if (!is_null($deleteData)) {
+            if ($deleteData->delete()) {
+                return response()->json(['status' => 200]);
+            } else {
+                return response()->json(['status' => 422]);
+            }
+        }
+    }
+}

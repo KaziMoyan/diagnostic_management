@@ -55,7 +55,21 @@
                                         <tr>
                                             <td>{{ $item->product->name }}</td>
                                             <td>{{ $item->price }}</td>
-                                            <td><span class="badge bg-{{ $item->status==\App\Models\InvoiceList::$statusArray[0] ? 'danger' : 'info' }}">{{ $item->status }}</span></td>
+                                            <td>
+                                                <span class="badge
+                                                 @if($item->status==\App\Models\InvoiceList::$statusArray[0])
+                                                 bg-danger
+                                                 @elseif($item->status==\App\Models\InvoiceList::$statusArray[1])
+                                                bg-warning
+                                                 @elseif($item->status==\App\Models\InvoiceList::$statusArray[2])
+                                                 bg-info
+                                                 @else
+                                                 bg-dark
+                                                @endif
+                                                ">
+                                                    {{ $item->status }}
+                                                </span>
+                                            </td>
                                         </tr>
                                     @endforeach
                                     </tbody>
