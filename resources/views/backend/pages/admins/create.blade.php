@@ -3,6 +3,7 @@
     Create New Admin
 @endsection
 @push('styles')
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
 
 @endpush
 @section('admin-content')
@@ -85,7 +86,6 @@
         <!-- partial -->
     </div>
 @endsection
-<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
 
 
 @push('scripts')

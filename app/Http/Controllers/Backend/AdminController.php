@@ -146,7 +146,10 @@ class AdminController extends Controller
         $data['pageHeader'] = $this->pageHeader;
         if($data['edited'] = Admin::find($id)) {
         $data['roles'] = Role::all();
-        return view('backend.pages.admins.edit', $data);
+            $data['isLabCategory'] = \App\Models\Lab::where('admin_id', auth()->id())->pluck('category_id')->toArray();
+            $data['categories'] = Category::orderBy('id', 'DESC')->get();
+
+            return view('backend.pages.admins.edit', $data);
         }else{
             return RedirectHelper::backWithInputFromException();
         }
@@ -181,7 +184,20 @@ class AdminController extends Controller
                 if ($request->roles) {
                     $user->assignRole($request->roles);
                 }
+                foreach ($request->category_ids as $key) {
+                    // Check if the record already exists
+                    $existingLab = Lab::where('admin_id', $user->id)
+                        ->where('category_id', $key)
+                        ->first();
 
+                    // If the record does not exist, create a new entry
+                    if (!$existingLab) {
+                        $lab = new Lab();
+                        $lab->admin_id = $user->id;
+                        $lab->category_id = $key;
+                        $lab->save();
+                    }
+                }
                 if ($user->save()) {
                     return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Admin Created Successfully');
 

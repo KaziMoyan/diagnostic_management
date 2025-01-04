@@ -3,6 +3,7 @@
     Manage Admin
 @endsection
 @push('styles')
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
 
 @endpush
 @section('admin-content')
@@ -42,12 +43,28 @@
                                     </div>
                                     <div class="form-group">
                                         <label>Assign Role's<strong class="text-danger">*</strong></label>
-                                        <select class="js-example-basic-multiple" name="roles[]" multiple="multiple" style="width:100%">
+                                        <select class="form-control select3" name="roles[]" multiple="multiple" style="width:100%">
                                             @foreach ($roles as $role)
                                                 <option value="{{ $role->name }}" {{ $edited->hasRole($role->name) ? 'selected' : '' }}>{{ $role->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
+                                    <div class="form-group">
+                                        <label>Category<strong class="text-danger"></strong></label>
+                                        <select class="form-control select4" id="categories" multiple name="category_ids[]">
+                                            <option value="">Choose Category</option>
+                                            @foreach ($categories as $item)
+                                                <option value="{{ $item->id }}"
+                                                        @selected(in_array($item->id, $isLabCategory))
+                                                       >
+                                                    {{ $item->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+
+
                                     <div class="form-group">
                                         <label for="password">Password <strong class="text-danger">*</strong></label>
                                         <input class="form-control @error('password') is-invalid @enderror" name="password" type="password">
@@ -76,6 +93,21 @@
     </div>
 @endsection
 
-@push('scripts')
 
+@push('scripts')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Initialize Select2 on the elements
+            $('.select4').select2({
+                placeholder: "Select an option",
+                allowClear: true // Allow clearing the selection
+            });
+            $('.select3').select2({
+                placeholder: "Select an option",
+                allowClear: true // Allow clearing the selection
+            });
+        });
+
+    </script>
 @endpush

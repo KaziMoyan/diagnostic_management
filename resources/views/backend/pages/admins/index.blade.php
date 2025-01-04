@@ -41,8 +41,8 @@
                                         </td>
                                         <td>{{ $item->email }}</td>
                                         <td>
-                                            <a href="{{ route($pageHeader['edit_route'],$item->id) }}" class="badge badge-info">Edit</a>
-                                            <a href="" class="badge badge-danger">Delete</a>
+                                            <a href="{{ route($pageHeader['edit_route'],$item->id) }}" class="badge bg-info">Edit</a>
+                                            <a href="" class="badge bg-danger">Delete</a>
                                         </td>
                                     </tr>
                                     @empty
