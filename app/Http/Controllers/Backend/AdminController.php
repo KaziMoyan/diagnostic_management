@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Backend;
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
+use App\Models\Category;
+use App\Models\Lab;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -62,6 +64,7 @@ class AdminController extends Controller
         $this->checkOwnPermission('admins.create');
         $data['pageHeader'] = $this->pageHeader;
         $data['roles'] = Role::all();
+        $data['categories'] = Category::orderBy('id', 'DESC')->get();
         return view('backend.pages.admins.create', $data);
     }
 
@@ -93,6 +96,21 @@ class AdminController extends Controller
                 if ($request->roles) {
                     $user->assignRole($request->roles);
                 }
+                foreach ($request->category_ids as $key) {
+                    // Check if the record already exists
+                    $existingLab = Lab::where('admin_id', $user->id)
+                        ->where('category_id', $key)
+                        ->first();
+
+                    // If the record does not exist, create a new entry
+                    if (!$existingLab) {
+                        $lab = new Lab();
+                        $lab->admin_id = $user->id;
+                        $lab->category_id = $key;
+                        $lab->save();
+                    }
+                }
+
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Admin Created Successfully');
 
             } else {

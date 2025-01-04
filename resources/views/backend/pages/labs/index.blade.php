@@ -22,7 +22,7 @@
                                         <select class="form-control" name="status" id="">
                                             <option value="">Choose</option>
                                             @foreach(\App\Models\InvoiceList::$statusArray as $item)
-                                            <option value="{{ $item }}">{{ $item }}</option>
+                                            <option @selected($item == request('status')) value="{{ $item }}">{{ $item }}</option>
                                             @endforeach
                                         </select>
 

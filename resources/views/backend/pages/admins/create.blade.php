@@ -42,10 +42,19 @@
                                     </div>
                                     <div class="form-group">
                                         <label>Assign Role's<strong class="text-danger">*</strong></label>
-                                        <select class="form-control" id="choices-multiple-default" data-choices name="choices-multiple-default" multiple name="roles[]" >
+                                        <select class="form-control select3" id="roles" multiple name="roles[]" >
                                             <option value="">Choose Role</option>
                                             @foreach ($roles as $role)
                                                 <option value="{{ $role->name }}">{{ $role->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Category<strong class="text-danger"></strong></label>
+                                        <select class="form-control select4" id="categories" multiple name="category_ids[]" >
+                                            <option value="">Choose Role</option>
+                                            @foreach ($categories as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -76,7 +85,23 @@
         <!-- partial -->
     </div>
 @endsection
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+
 
 @push('scripts')
-    <script src="{{ asset('backend.old/assets/js/select2.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Initialize Select2 on the elements
+            $('.select4').select2({
+                placeholder: "Select an option",
+                allowClear: true // Allow clearing the selection
+            });
+            $('.select3').select2({
+                placeholder: "Select an option",
+                allowClear: true // Allow clearing the selection
+            });
+        });
+
+    </script>
 @endpush

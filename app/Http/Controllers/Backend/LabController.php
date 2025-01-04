@@ -48,16 +48,23 @@ class LabController extends Controller
     {
         $this->checkOwnPermission('labs.index');
         $data['pageHeader'] = $this->pageHeader;
-        $query = InvoiceList::with('invoice');
-        if ($request->query('status')){
-            $query =  $query->where('status',$request->get('status'));
 
-        }else{
-            $query =  $query->where('status', '!=', InvoiceList::$statusArray[2]);
+        $query = InvoiceList::with('product'); // Load related product for each invoice
 
+        if ($request->query('status')) {
+            $query = $query->where('status', $request->get('status'));
+        } else {
+            $query = $query->where('status', '!=', InvoiceList::$statusArray[2]);
         }
-        $data['datas'] =   $query->orderBy('id', 'desc')
-            ->paginate(10);
+
+        $categoryIds = Lab::where('admin_id', auth()->id())->pluck('category_id');
+
+        $query = $query->whereHas('product', function ($query) use ($categoryIds) {
+            $query->whereIn('category_id', $categoryIds);  // Match the product's category_id with Lab's category_ids
+        });
+
+        $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
+
         return view('backend.pages.labs.index', $data);
     }
 
@@ -151,6 +158,7 @@ class LabController extends Controller
                 if ($row = InvoiceList::find($id)) {
                     $row->test_report = $request->description;
                     $row->status = InvoiceList::$statusArray[2];
+                    $row->admin_id = auth()->id();
                     if ($row->save()) {
                         return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Lab Created Successfully');
 
@@ -193,6 +201,7 @@ class LabController extends Controller
         $row = InvoiceList::find($id);
         if (InvoiceList::$statusArray[0] == $row->status){
         $row->status = InvoiceList::$statusArray[1];
+            $row->admin_id = auth()->id();
         }
         if (($row->save())) {
                 return response()->json(['status' => 200]);

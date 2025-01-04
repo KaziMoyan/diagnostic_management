@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create('invoice_lists', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('invoice_id');
+            $table->unsignedBigInteger('admin_id');
             $table->foreign('invoice_id')->references('id')->on('invoices');
             $table->unsignedBigInteger('product_id');
             $table->decimal('price', 15, 2)->nullable();
