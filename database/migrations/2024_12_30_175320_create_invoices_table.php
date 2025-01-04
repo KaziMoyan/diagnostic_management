@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
 
+            $table->unsignedBigInteger('parent_id')->nullable();
             $table->unsignedBigInteger('dr_refer_id')->nullable();
             $table->unsignedBigInteger('refer_id')->nullable();
             $table->string('invoice_number')->nullable();

@@ -8,4 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Employee extends Model
 {
     use HasFactory;
+    public function employeeSalaries()
+    {
+        return $this->hasMany(EmployeeSalary::class, 'employee_id', 'id');
+    }
 }

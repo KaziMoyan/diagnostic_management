@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('designation')->nullable();
             $table->string('phone')->nullable();
             $table->decimal('salary', 15, 2)->nullable();
+            $table->string('status')->default('Active');
             $table->timestamps();
         });
     }

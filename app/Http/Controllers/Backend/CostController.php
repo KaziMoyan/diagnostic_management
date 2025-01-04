@@ -90,7 +90,7 @@ class CostController extends Controller
 //        return $request;
         $this->checkOwnPermission('costs.create');
         $rules = [
-            'amount' => 'required',
+            'amount' => 'required|numeric|min:1',
         ];
         $request->validate($rules);
         try {
@@ -98,9 +98,15 @@ class CostController extends Controller
             $row->name = $request->name;
             $row->reason = $request->reason;
             $row->amount = $request->amount;
+            $row->invoice_id = $request->invoice_id ?? null;
+            $row->refer_id = $request->refer_id ?? null;
+            $row->account_details = $request->account_details ?? null;
+            $row->account_type = $request->account_type ?? null;
+            $row->payment_type = $request->payment_type;
+            $row->created_at = Carbon::now('Asia/Dhaka');
 
             if ($row->save()) {
-                return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Cost Created Successfully');
+                return RedirectHelper::back('<strong>Congratulations!!!</strong> Cost Created Successfully');
 
             } else {
                 return RedirectHelper::backWithInput();

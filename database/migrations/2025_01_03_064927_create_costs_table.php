@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Invoice;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -14,10 +15,13 @@ return new class extends Migration
         Schema::create('costs', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('invoice_id')->nullable();
-            $table->unsignedBigInteger('reefer_id')->nullable();
+            $table->unsignedBigInteger('refer_id')->nullable();
             $table->string('name')->nullable();
             $table->string('reason')->nullable();
             $table->decimal('amount', 15, 2);
+            $table->string('account_details')->nullable();
+            $table->string('account_type')->nullable();
+            $table->decimal('payment_type')->default(Invoice::$paymentArray[0]);
             $table->timestamps();
         });
     }

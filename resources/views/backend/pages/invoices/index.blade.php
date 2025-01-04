@@ -64,7 +64,7 @@
                                             <td>{{ $item->invoice_number }}</td>
                                             <td>{{ $item->patient_name ?? 'NA'}}</td>
                                             <td>{{ $item->reeferDr->name ?? 'NA' }}</td>
-                                            <td>{{ $item->reeferBy->name ?? 'NA' }} ({{ $item->refer_fee_total }})</td>
+                                            <td>{{ $item->reeferBy->name ?? 'NA' }} ({{ $item->refer_fee_total - ($item->costs->sum('amount')) }})</td>
                                             <td>{{ $item->total_amount }}</td>
                                             <td>{{ $item->due_amount }}</td>
                                             <td>

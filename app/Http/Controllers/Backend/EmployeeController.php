@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Backend;
 
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
+use App\Models\Cost;
 use App\Models\Employee;
+use App\Models\EmployeeSalary;
+use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -106,8 +109,9 @@ class EmployeeController extends Controller
      */
     public function show($id)
     {
-        //
-
+        $data['pageHeader'] = $this->pageHeader;
+            $data['singleData'] = Employee::with('employeeSalaries')->find($id);
+            return view('backend.pages.employees.show',$data);
     }
 
     /**
@@ -185,5 +189,53 @@ class EmployeeController extends Controller
                 return response()->json(['status' => 422]);
             }
         }
+    }
+
+    public function salary(Request $request,$id)
+    {
+        $this->checkOwnPermission('employees.edit');
+        try {
+            $existingSalary = EmployeeSalary::where('employee_id', $id)
+                ->where('month', $request->month)
+                ->where('year', $request->year)
+                ->first();
+
+            // If an existing record is found, return a message
+            if ($existingSalary) {
+                return RedirectHelper::backWithInput('<strong>Error: Salary record for this employee in '.$request->month.'-'.$request->year.' already exists.</strong>');
+            }
+            \DB::beginTransaction();
+
+            // Create EmployeeSalary record
+            $row = new EmployeeSalary();
+            $row->employee_id = $id;
+            $row->month = $request->month;
+            $row->year = $request->year;
+            $row->salary = $request->salary;
+
+            if ($row->save()) {
+                // Create Cost record
+                $cost = new Cost();
+                $cost->name = 'Salary';
+                $cost->reason = 'Salary - '.$request->month.'-'.$request->year;
+                $cost->amount = $request->salary;
+                $cost->payment_type = $request->payment_type;
+                $cost->created_at = Carbon::now('Asia/Dhaka');
+
+                // Save Cost record
+                $cost->save();
+
+                \DB::commit();
+                return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Employee Created Successfully');
+            } else {
+                DB::rollBack();
+                return RedirectHelper::backWithInput();            }
+        } catch (\Exception $e) {
+            dd($e);
+            \DB::rollBack();
+            return RedirectHelper::backWithInput();        }
+
+
+
     }
 }

@@ -1,12 +1,13 @@
 @extends('backend.layouts.master')
 @section('title')
-    Create New Account
+    Create New {{ $pageHeader['title'] }}
 @endsection
 @push('styles')
 
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 
-    <style>#ordered-products tfoot td {
+    <style>
+        #ordered-products tfoot td {
             vertical-align: middle;
         }
 

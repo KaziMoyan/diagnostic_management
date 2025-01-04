@@ -80,10 +80,12 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('invoices', InvoiceController::class, ['names' => 'invoices']);
     Route::get('/invoices/pdf-preview/{id}', [InvoiceController::class, 'pdfPreview'])->name('invoices.pdf-preview');
     Route::get('/report/pdf-preview/{id}', [InvoiceController::class, 'reportPdfPreview'])->name('lab.report.pdf-preview');
+    Route::get('/invoices/status/{id}', [InvoiceController::class, 'invoiceStatus'])->name('lab.test.status');
 
     Route::resource('invoice_lists', InvoiceListController::class, ['names' => 'invoice_lists']);
     Route::resource('reefers', ReeferController::class, ['names' => 'reefers']);
     Route::resource('employees', EmployeeController::class, ['names' => 'employees']);
+    Route::post('admin/employees/salary/{id}',[EmployeeController::class,'salary'])->name('employees.salary');
     Route::resource('costs', CostController::class, ['names' => 'costs']);
     Route::resource('labs', LabController::class, ['names' => 'labs']);
     Route::get('/labs/status/{id}', [LabController::class, 'labTestStatus'])->name('lab.test.status');

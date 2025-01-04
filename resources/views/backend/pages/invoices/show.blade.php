@@ -15,6 +15,110 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="card-title">{{ $pageHeader['title'] }}'s Details</h4>
+                            <div class="row">
+                                @if($singleData->refer_fee_total - ($singleData->costs->sum('amount'))>0)
+                                    <div class="col-md-2">
+                                        <a class="btn btn-info" data-bs-toggle="modal"
+                                           data-bs-target="#referPaymentModal">Refer
+                                            Payment</a>
+                                    </div>
+
+                                    <!-- Bootstrap Modal -->
+                                    <div class="modal fade" id="referPaymentModal" tabindex="-1"
+                                         aria-labelledby="referPaymentModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <!-- Modal Header -->
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="referPaymentModalLabel">Refer
+                                                        Payment</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
+                                                </div>
+                                                <!-- Modal Body -->
+                                                <form method="post" action="{{ route('admin.costs.store') }}">
+                                                    @csrf
+                                                    <div class="modal-body">
+
+
+                                                        <div class="mb-3">
+                                                            <label for="referName" class="form-label">Refer Name</label>
+                                                            <input type="text" readonly
+                                                                   value="{{ $singleData->reeferBy->name }}"
+                                                                   class="form-control" name="reefer_name"
+                                                                   id="reefer_name"
+                                                                   required>
+                                                            <input type="hidden" class="form-control" name="reefer_id"
+                                                                   id="reefer_id"
+                                                                   value="{{ $singleData->refer_id }}" required>
+                                                            <input type="hidden" class="form-control" name="invoice_id"
+                                                                   id="invoice_id"
+                                                                   value="{{ $singleData->id }}" required>
+                                                            <input type="hidden" class="form-control" name="name"
+                                                                   id="name"
+                                                                   value="Agent Payment" required>
+                                                            <input type="hidden" class="form-control" name="reason"
+                                                                   id="reason"
+                                                                   value=" Agent Payment" required>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label for="amount" class="form-label">Amount</label>
+                                                            <input type="number" class="form-control" name="amount"
+                                                                   id="amount"
+                                                                   value="{{ $singleData->refer_fee_total - ($singleData->costs->sum('amount')) }}"
+                                                                   required>
+                                                            @if ($errors->has('amount'))
+                                                                <div class="alert alert-danger">
+                                                                    {{ $errors->first('amount') }}
+                                                                </div>
+                                                            @endif
+                                                        </div>
+                                                        {{--                                                    <div class="mb-3">--}}
+                                                        {{--                                                        <label for="created_at" class="form-label">Payment Date</label>--}}
+                                                        {{--                                                        <input type="date" class="form-control" id="created_at"--}}
+                                                        {{--                                                               name="created_at"--}}
+                                                        {{--                                                               required>--}}
+                                                        {{--                                                    </div>--}}
+                                                        <div class="mb-3">
+                                                            <label for="paymentMethod" class="form-label">Payment
+                                                                Method</label>
+                                                            <select class="form-select" name="payment_type"
+                                                                    id="payment_type" required>
+                                                                <option value="" disabled selected>Select a method
+                                                                </option>
+                                                                @foreach(\App\Models\Invoice::$paymentArray as $item)
+                                                                    <option value="{{ $item }}">{{ $item }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+
+                                                    </div>
+                                                    <!-- Modal Footer -->
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary"
+                                                                data-bs-dismiss="modal">
+                                                            Close
+                                                        </button>
+                                                        <button type="submit" class="btn btn-primary">
+                                                            Pay
+                                                        </button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                @endif
+                                <div class="col-md-3">
+                                        <p class="bg-danger text-white text-center">Delivery Complete Status  </p>
+                                    <div class="form-check form-switch float-end">
+                                        <input onclick="activeData({{ $singleData->id }},'/admin/invoices')"
+                                               {{ $singleData->status==\App\Models\Invoice::$deliveryStatusArray[1] ? 'checked' : '' }}
+                                               class="form-check-input" name="" type="checkbox"
+                                               id="status_switch{{ $singleData->id }}">
+                                    </div>
+                                </div>
+                            </div>
                             <p class="card-description">
                                 @include('backend.layouts.partials.message')
                             </p>
@@ -71,7 +175,9 @@
 
                                                 </span>
                                                 @if($item->status==\App\Models\InvoiceList::$statusArray[2])
-                                                    <a class="badge bg-danger" href="{{ route('admin.lab.report.pdf-preview',$item->id) }}"><i class="fas fa-file-pdf"></i></a>
+                                                    <a class="badge bg-danger"
+                                                       href="{{ route('admin.lab.report.pdf-preview',$item->id) }}"><i
+                                                            class="fas fa-file-pdf"></i></a>
                                                 @endif
                                             </td>
                                         </tr>

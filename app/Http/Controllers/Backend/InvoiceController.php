@@ -228,6 +228,17 @@ class InvoiceController extends Controller
         $this->checkOwnPermission('invoices.edit');
         $data['pageHeader'] = $this->pageHeader;
         if ($data['edited'] = Invoice::find($id)) {
+           $data['products'] = InvoiceList::where('invoice_id', $id)
+                ->get()
+                ->map(function ($product) {
+                    return [
+                        'id' => $product->id,
+                        'product_id' => $product->product_id,
+                        'product_name' => $product->product->name, // Assuming 'product_name' is a column
+                        'price' => $product->price,
+                        'reefer_fee' => $product->refer_fee,
+                    ];
+                });
             return view('backend.pages.invoices.edit', $data);
         } else {
             return RedirectHelper::backWithInputFromException();
@@ -245,34 +256,63 @@ class InvoiceController extends Controller
     {
         $this->checkOwnPermission('invoices.edit');
 
-        if ($user = Invoice::find($id)) {
-            $request->validate([
-                'name' => 'required|max:200',
-                'price' => 'required|numeric|min:0',
-                'description' => 'nullable|max:250',
-            ]);
-            try {
-                if ($row = Invoice::find($id)) {
+        try {
+            $rules = [
+                'products' => 'required|array',
+                'products.*.product_id' => 'required|integer',
+                'products.*.price' => 'required|numeric',
+                'products.*.ref_amount' => 'required|numeric',
+            ];
+            $request->validate($rules);
+            \DB::transaction(function () use ($rules, $request,$id) {
 
-
-                    $row->name = $request->name;
-                    $row->price = $request->price;
-                    $row->description = $request->description;
-
-                    if ($row->save()) {
-                        return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Invoice Created Successfully');
-
-                    } else {
-                        return RedirectHelper::backWithInput();
-                    }
-                } else {
-                    return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
-
+                $row = Invoice::findOrFail($id);
+                $row->dr_refer_id = $request['customerDetails']['dr_refer_id'];
+                $row->refer_id = $request['customerDetails']['refer_id'];
+                $row->invoice_number = $request['customerDetails']['invoice_number'];
+                $row->total_amount = $request['paymentDetails']['total_amount'];
+                $row->due_amount = $request['paymentDetails']['total_amount'] - $request['paymentDetails']['paid_amount'];
+                $row->paid_amount = $request['paymentDetails']['paid_amount'];
+                $row->discount_amount = $request['paymentDetails']['discount_amount'];
+                $row->refer_fee_total = $request['paymentDetails']['refer_fee_total'];
+                $row->refer_fee_total_agent = $request->refer_fee_total_agent ?? 0.00;
+//                $row->discount_percent = $request->discount_percent;
+                $row->delivery_at = $request->delivery_at ?? date('Y-m-d');
+                $row->payment_type = $request['paymentDetails']['payment_type'] ?? 'Cash';
+                $row->patient_name = $request['customerDetails']['patient_name'];
+                $row->patient_age_year = $request['customerDetails']['patient_age_year'];
+                $row->patient_phone = $request['customerDetails']['patient_phone'];
+                $row->patient_email = $request['customerDetails']['patient_email'] ?? null;
+                $row->patient_gender = $request['customerDetails']['patient_gender'];
+                $row->patient_blood_group = $request['customerDetails']['patient_blood_group'];
+                $row->patient_address = $request['customerDetails']['patient_address'];
+                $row->save();
+//                return $row;
+                // Save products
+                foreach ($request['products'] as $product) {
+                    InvoiceList::updateOrCreate(
+                        [
+                            'invoice_id' => $row->id,
+                            'product_id' => $product['product_id'], // Match condition
+                        ],
+                        [
+                            'price' => $product['price'],         // Fields to update or insert
+                            'refer_fee' => $product['ref_amount'],
+                        ]
+                    );
                 }
-            } catch (QueryException $e) {
-                return $e;
-                return RedirectHelper::backWithInputFromException();
-            }
+
+            });
+
+
+            return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Invoice Created Successfully');
+
+
+            return RedirectHelper::backWithInput();
+
+        } catch (QueryException $e) {
+            return $e;
+            return RedirectHelper::backWithInputFromException();
         }
     }
 
@@ -305,5 +345,20 @@ class InvoiceController extends Controller
     {
         $data['invoice'] = InvoiceList::with('invoice')->find($id);
         return Pdf::loadView('backend.pages.invoices.report-pdf', $data)->stream('preview.pdf');
+    }
+
+    public function invoiceStatus($id)
+    {
+        $this->checkOwnPermission('labs.delete');
+        $row = Invoice::find($id);
+        if (Invoice::$deliveryStatusArray[0] == $row->status){
+            $row->status = Invoice::$deliveryStatusArray[1];
+        }
+        if (($row->save())) {
+            return response()->json(['status' => 200]);
+        } else {
+            return response()->json(['status' => 422]);
+
+        }
     }
 }

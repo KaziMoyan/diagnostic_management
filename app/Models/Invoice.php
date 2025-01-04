@@ -33,7 +33,7 @@ class Invoice extends Model
     ];
 
     public static $paymentArray = ['Cash'];
-    public static $deliveryStatusArray = ['Pending','Complete', 'Rejected'];
+    public static $deliveryStatusArray = ['Pending','Complete'];
 
     public function reeferDr()
     {
@@ -42,6 +42,10 @@ class Invoice extends Model
     public function reeferBy()
     {
         return $this->belongsTo(Reefer::class, 'refer_id', 'id');
+    }
+    public function costs()
+    {
+        return $this->hasMany(Cost::class, 'invoice_id', 'id');
     }
 
     public function invoiceList()
