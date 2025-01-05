@@ -49,7 +49,7 @@
                                     <tbody>
                                     @foreach($datas as $item)
                                         <tr>
-                                            <td>{{ $item->product->name }}</td>
+                                            <td>{{ $item->product->name ?? 'N/A }}</td>
                                             <td>{{ $item->invoice->id }} | {{ $item->invoice->invoice_number }}</td>
                                             <td>{{ $item->invoice->patient_name }}</td>
                                             <td>

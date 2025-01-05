@@ -18,21 +18,36 @@
                             <form action="" method="GET" class="mb-4">
                                 <div class="row">
                                     <div class="col-md-3">
-                                        <label for="start_date">Status:</label>
+                                        <label for="start_date">Start Date:</label>
+                                        <input type="date" name="start_date" id="start_date" class="form-control"
+                                               value="{{ request('start_date') }}">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label for="end_date">End Date:</label>
+                                        <input type="date" name="end_date" id="end_date" class="form-control"
+                                               value="{{ request('end_date') }}">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label for="status">Status:</label>
                                         <select class="form-control" name="status" id="">
                                             <option value="">Choose</option>
                                             @foreach(\App\Models\InvoiceList::$statusArray as $item)
-                                            <option value="{{ $item }}">{{ $item }}</option>
+                                                <option value="{{ $item }}">{{ $item }}</option>
                                             @endforeach
                                         </select>
 
                                     </div>
                                     <div class="col-md-3 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
-                                        <a href="{{ route('admin.costs.index') }}" class="btn btn-secondary ms-2">Reset</a>
+                                        <a href="" class="btn btn-secondary ms-2">Reset</a>
                                     </div>
                                 </div>
                             </form>
+                            <p class="text-end"><span
+                                    class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection+$discount_amount }} </span></span>
+                                | <span class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span>
+                                | <span class="bg-danger text-white p-1 "> Refer Due : <span>{{ $refer_amount_total }}</span></span>
+                            </p>
                             <p class="card-description">
                                 @include('backend.layouts.partials.message')
                             </p>
@@ -40,52 +55,26 @@
                                 <table class="table table-striped mt-3">
                                     <thead>
                                     <tr>
-                                        <th>Test Name</th>
                                         <th>Id | Invoice</th>
                                         <th>Patient Name</th>
-                                        <th>Status</th>
+                                        <th>Total</th>
+                                        <th>Due</th>
+                                        <th>Discount</th>
+                                        <th>Refer</th>
                                     </tr>
                                     </thead>
                                     <tbody>
                                     @foreach($datas as $item)
                                         <tr>
-                                            <td>{{ $item->product->name }}</td>
-                                            <td>{{ $item->invoice->id }} | {{ $item->invoice->invoice_number }}</td>
-                                            <td>{{ $item->invoice->patient_name }}</td>
-                                            <td>
-                                                <span class="badge
-                                                 @if($item->status==\App\Models\InvoiceList::$statusArray[0])
-                                                 bg-danger
-                                                 @elseif($item->status==\App\Models\InvoiceList::$statusArray[1])
-                                                bg-warning
-                                                 @elseif($item->status==\App\Models\InvoiceList::$statusArray[2])
-                                                 bg-info
-                                                 @else
-                                                 bg-dark
-                                                @endif
-                                                ">
-                                                    {{ $item->status }}
-                                                </span>
-                                                <div class="row">
-                                                    <div class="col-md-2">
 
-                                                @if($item->status==\App\Models\InvoiceList::$statusArray[0] || $item->status==\App\Models\InvoiceList::$statusArray[1])
-                                                    <div class="form-check form-switch">
-                                                        <input onclick="activeData({{ $item->id }},'/admin/labs')"
-                                                               {{ $item->status==\App\Models\InvoiceList::$statusArray[1] ? 'checked' : '' }}
-                                                               class="form-check-input" name="" type="checkbox"
-                                                               id="status_switch{{ $item->id }}">
-                                                    </div>
-                                                @endif
-                                                    </div>
-                                                    <div class="col-md-2">
-                                                @if($item->status==\App\Models\InvoiceList::$statusArray[1])
-                                                    <a class="badge bg-info"
-                                                       href="{{ route('admin.labs.edit',$item->id) }}"><i
-                                                                class="fas fa-pencil"></i></a>
-                                                @endif
-                                                    </div>
-                                                </div>
+                                            <td>{{ $item->id ?? 'N/A' }} | {{ $item->invoice_number ?? 'N/A' }}</td>
+                                            <td>{{ $item->patient_name ?? 'N/A' }}</td>
+                                            <td>{{ $item->total_amount ?? 'N/A' }}</td>
+                                            <td>{{ $item->due_amount ?? 'N/A' }}</td>
+                                            <td>{{ $item->discount_amount ?? 'N/A' }}</td>
+                                            <td>{{ $item->refer_fee_total ?? 'N/A' }}</td>
+                                            <td>
+
                                             </td>
                                         </tr>
                                     @endforeach

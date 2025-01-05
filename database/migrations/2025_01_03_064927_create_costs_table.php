@@ -21,7 +21,7 @@ return new class extends Migration
             $table->decimal('amount', 15, 2);
             $table->string('account_details')->nullable();
             $table->string('account_type')->nullable();
-            $table->decimal('payment_type')->default(Invoice::$paymentArray[0]);
+            $table->string('payment_type')->default(Invoice::$paymentArray[0]);
             $table->timestamps();
         });
     }

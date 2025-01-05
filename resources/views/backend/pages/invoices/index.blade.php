@@ -17,6 +17,8 @@
                             <h4 class="card-title">{{ $pageHeader['title'] }}'s List</h4>
                             <p class="card-description">
                             @include('backend.layouts.partials.message')
+
+                            </p>
                             <form action="{{ route('admin.invoices.index') }}" method="GET" class="mb-4">
                                 <div class="row">
                                     <div class="col-md-3">
@@ -35,8 +37,6 @@
                                     </div>
                                 </div>
                             </form>
-
-                            </p>
                             <div class="table-responsive">
                                 <p class="text-end"><span
                                         class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection+$discount_amount }} </span></span>

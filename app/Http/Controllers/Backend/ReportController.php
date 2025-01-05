@@ -39,7 +39,7 @@ class ReportController extends Controller
         ];
     }
 
-    public function collections()
+    public function collections(Request $request)
     {
         $this->checkOwnPermission('admins.index');
         $data['pageHeader'] = [
@@ -50,9 +50,36 @@ class ReportController extends Controller
             'base_url' => url('admin/collections'),
 
         ];
-        $data['datas'] = Invoice::orderBy('id', 'desc')->paginate(20);
-        return view('backend.pages.reports.collections',$data);
+        $nowDhaka = Carbon::now('Asia/Dhaka');
+        $query = Invoice::query();
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            $query->whereDate('created_at', $nowDhaka->toDateString());
+        } else {
+            // Filter by date range if provided
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $query->where('created_at', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $query->where('created_at', '<=', $request->end_date);
+            }
+        }
+        $totalCollection = $query->sum('total_amount');
+        $discountAmount = $query->sum('discount_amount');
+        $totalDue = $query->sum('due_amount');
+        $referFeeTotal = $query->sum('refer_fee_total');
+
+// Paginate results
+        $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
+
+// Add the totals to the response
+        $data['total_collection'] = $totalCollection;
+        $data['total_due'] = $totalDue;
+        $data['discount_amount'] = $discountAmount;
+        $data['refer_amount_total'] = $referFeeTotal;
+        return view('backend.pages.reports.collections', $data);
     }
+
     public function references()
     {
         $this->checkOwnPermission('admins.index');
@@ -65,6 +92,6 @@ class ReportController extends Controller
 
         ];
         $data['datas'] = Invoice::orderBy('id', 'desc')->paginate(20);
-        return view('backend.pages.reports.references',$data);
+        return view('backend.pages.reports.references', $data);
     }
 }
