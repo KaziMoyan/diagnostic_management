@@ -131,10 +131,10 @@ class InvoiceController extends Controller
 
         try {
             $rules = [
-                'products' => 'required|array',
-                'products.*.product_id' => 'required|integer',
-                'products.*.price' => 'required|numeric',
-                'products.*.ref_amount' => 'required|numeric',
+//                'products' => 'required|array',
+//                'products.*.product_id' => 'required|integer',
+//                'products.*.price' => 'required|numeric',
+//                'products.*.ref_amount' => 'required|numeric',
 //            'customerDetails.name' => 'required|string|max:255',
 //            'customerDetails.phone' => 'required|string',
 //            'paymentDetails.paid_amount' => 'required|numeric',
@@ -176,6 +176,7 @@ class InvoiceController extends Controller
                 foreach ($request['products'] as $product) {
                     InvoiceList::create([
                         'invoice_id' => $row->id,
+                        'admin_id' => auth()->id(),
                         'product_id' => $product['product_id'],
                         'price' => $product['price'],
                         'refer_fee' => $product['ref_amount'],

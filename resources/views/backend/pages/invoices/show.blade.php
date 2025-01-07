@@ -44,7 +44,7 @@
                                                         <div class="mb-3">
                                                             <label for="referName" class="form-label">Refer Name</label>
                                                             <input type="text" readonly
-                                                                   value="{{ $singleData->reeferBy->name }}"
+                                                                   value="{{ $singleData->reeferBy->name ?? 'N/A' }}"
                                                                    class="form-control" name="reefer_name"
                                                                    id="reefer_name"
                                                                    required>

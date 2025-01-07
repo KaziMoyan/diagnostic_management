@@ -76,12 +76,18 @@
 </head>
 <body>
 <div class="watermark">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</div>
-<div class="header">
-    <img src="{{ public_path('backend/assets/images/logo-sm.png') }}" alt="Logo">
-    <h1>BORHANUDDIN DIAGNOSTIC CENTER</h1>
-    <p>Borhanuddin Hospital road ,Bhola , Bangladesh.</p>
-    <p>Mobile: +88 01632315608, +88 01632315608, Email: contact@dreammake-soft.com</p>
+<div class="header" style="display: table; width: 100%; border-bottom: 2px solid black; padding-bottom: 10px; background-color: #2c8eb4;border-bottom: 2px solid red;">
+    <div style="display: table-cell; width: 30%; vertical-align: middle;">
+        <img src="{{ public_path('backend/assets/images/logo-sm.png') }}" alt="Logo" style="height: 80px;">
+    </div>
+    <div style="display: table-cell; width: 70%; text-align: left; vertical-align: middle;">
+        <h1 style="margin: 0; font-size: 20px;">BORHANUDDIN DIAGNOSTIC CENTER</h1>
+        <p style="margin: 0; font-size: 12px;">Borhanuddin Hospital road, Bhola, Bangladesh.</p>
+        <p style="margin: 0; font-size: 12px;">Mobile: +88 01632315608, +88 01632315608</p>
+        <p style="margin: 0; font-size: 12px;">Email: contact@dreammake-soft.com</p>
+    </div>
 </div>
+<hr style="background-color: black; margin-top: 2px;">
 <div class="title">Money Receipt</div>
 <table class="details">
     <tr>
