@@ -328,7 +328,7 @@
                             </li>
 
                             <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.reports.categories') }}">References</a>
+                                <a class="sub-nav-link" href="{{ route('admin.reports.categories') }}">Categories</a>
                             </li>
 
                         </ul>

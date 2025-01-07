@@ -176,7 +176,7 @@
 
                                                 </span>
                                                 @if($item->status==\App\Models\InvoiceList::$statusArray[2])
-                                                    <a class="badge bg-danger"
+                                                    <a class="badge bg-danger" target="_blank"
                                                        href="{{ route('admin.lab.report.pdf-preview',$item->id) }}"><i
                                                             class="fas fa-file-pdf"></i></a>
                                                 @endif

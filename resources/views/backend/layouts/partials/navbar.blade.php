@@ -1,3 +1,6 @@
+@php
+    $userGuard = Auth::guard('admin')->user();
+@endphp
 <header class="topbar">
     <div class="container-fluid">
         <div class="navbar-header">
@@ -16,6 +19,16 @@
                         <iconify-icon icon="solar:magnifer-broken" class="search-widget-icon"></iconify-icon>
                     </div>
                 </form>
+                @if ( $userGuard->can('invoices.index') || $userGuard->can('invoices.create') || $userGuard->can('invoices.edit') || $userGuard->can('invoices.delete'))
+                <a href="{{ route('admin.invoices.create') }}" class="btn btn-info"> Invoice Creation </a>
+                <a href="{{ route('admin.invoices.index') }}" class="btn btn-success"> Invoice List </a>
+                @endif
+                    @if ( $userGuard->can('labs.index') || $userGuard->can('labs.create') || $userGuard->can('labs.edit') || $userGuard->can('labs.delete'))
+                    <a href="{{ route('admin.labs.index') }}" class="btn btn-primary"> My Lab </a>
+                    @endif
+                @if ( $userGuard->can('costs.index') || $userGuard->can('costs.create') || $userGuard->can('costs.edit') || $userGuard->can('costs.delete'))
+                    <a href="{{ route('admin.costs.create') }}" class="btn btn-dark"> Add Cost's </a>
+                    @endif
             </div>
 
             <div class="d-flex align-items-center gap-1">
