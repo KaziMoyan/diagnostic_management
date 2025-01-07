@@ -9,13 +9,13 @@
 <body>
 <div class="header" style="display: table; width: 100%; border-bottom: 2px solid black; padding-bottom: 10px; background-color: #2c8eb4;border-bottom: 2px solid red;">
     <div style="display: table-cell; width: 30%; vertical-align: middle;">
-        <img src="{{ public_path('backend/assets/images/logo-sm.png') }}" alt="Logo" style="height: 80px;">
+        <img src="{{ public_path('images/'.\App\Models\Setting::get('logo')) }}" alt="Logo" style="height: 80px;">
     </div>
-    <div style="display: table-cell; width: 70%; text-align: left; vertical-align: middle;">
-        <h1 style="margin: 0; font-size: 20px;">BORHANUDDIN DIAGNOSTIC CENTER</h1>
-        <p style="margin: 0; font-size: 12px;">Borhanuddin Hospital road, Bhola, Bangladesh.</p>
-        <p style="margin: 0; font-size: 12px;">Mobile: +88 01632315608, +88 01632315608</p>
-        <p style="margin: 0; font-size: 12px;">Email: contact@dreammake-soft.com</p>
+    <div style="display: table-cell; width: 70%; text-align: left; vertical-align: middle; color:#fff;">
+        <h1 style="margin: 0; font-size: 20px; ">{{ \App\Models\Setting::get('company_name') }}</h1>
+        <p style="margin: 0; font-size: 12px; ">{{ \App\Models\Setting::get('address') }}</p>
+        <p style="margin: 0; font-size: 12px; ">Mobile: {{ \App\Models\Setting::get('phone_one') }}, {{ \App\Models\Setting::get('phone_two') }}</p>
+        <p style="margin: 0; font-size: 12px; ">Email: {{ \App\Models\Setting::get('email') }}</p>
     </div>
 </div>
 <hr style="background-color: black; margin-top: 2px;">

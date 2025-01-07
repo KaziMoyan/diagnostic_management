@@ -70,7 +70,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
 //    CrudGenerator
 //    Profile Edit
     Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
-    Route::put('/settings,{id}', [SettingController::class, 'update'])->name('settings.update');
+    Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
     Route::delete('/settings', [SettingController::class, 'destroy'])->name('settings.destroy');
 
     //    Accounts

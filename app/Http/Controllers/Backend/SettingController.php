@@ -2,15 +2,13 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Helper\CustomHelper;
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
-use App\Models\Account;
-use App\Models\Admin;
+use App\Models\Setting;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Illuminate\Pagination\Paginator;
 
@@ -28,10 +26,10 @@ class SettingController extends Controller
         $this->checkGuard();
         Paginator::useBootstrapFive();
         $this->pageHeader = [
-            'title' => "Accounts",
+            'title' => "Settings",
             'sub_title' => "",
             'plural_name' => "settings",
-            'singular_name' => "Account",
+            'singular_name' => "Setting",
             'index_route' => $this->edit_route,
             'create_route' => $this->edit_route,
             'store_route' => $this->store_route,
@@ -47,7 +45,7 @@ class SettingController extends Controller
     {
         $this->checkOwnPermission('settings.edit');
         $data['pageHeader'] = $this->pageHeader;
-        $data['edited'] = Admin::find(auth()->id());
+        $data['edited'] = Setting::all()->pluck('value', 'key');
         return view('backend.pages.settings.edit', $data);
     }
 
@@ -58,35 +56,21 @@ class SettingController extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id): RedirectResponse
+    public function update(Request $request): RedirectResponse
     {
         $this->checkOwnPermission('settings.edit');
-        $rules = [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(Admin::class)->ignore(auth()->id())],
-        ];
-        if ($request->has('old_password')) {
-            $rules [] = ['password' => 'required|min:8|confirmed'];
-        }
-        $request->validate($rules);
         try {
-            $row = Admin::find($id);
-            $row->name = $request->name;
-            $row->username = $request->username;
-            $row->email = $request->email;
-            if ($request->has('old_password')) {
-                if (Hash::make($request->old_password) == auth()->user()->password) {
-                    $row->password = Hash::make($request->password);
-                } else {
-                    return RedirectHelper::routeWarningWithParams($this->edit_route, '<strong>Sorry!!!</strong> Edit not create',[auth()->id()]);
+            $row = $request->except('_token');
+            foreach ($row as $key => $value) {
+                Setting::set($key, $value);
+            }
+            if ($request->hasFile('logo')) {
+                $logoPath = CustomHelper::imageUpload($request->file('logo'), 'settings');
+                Setting::set('logo', $logoPath); // Save the logo path to settings
+            }
 
-                }
-            }
-            if ($row->save()) {
-                return RedirectHelper::backWithInput();
-            } else {
-                return RedirectHelper::backWithInput();
-            }
+                return RedirectHelper::back();
+
 
         } catch (QueryException $e) {
             return $e;
@@ -105,7 +89,7 @@ class SettingController extends Controller
     function destroy($id)
     {
         $this->checkOwnPermission('settings.delete');
-        $deleteData = Account::find($id);
+        $deleteData = Setting::find($id);
 
         if (!is_null($deleteData)) {
             if ($deleteData->delete()) {
