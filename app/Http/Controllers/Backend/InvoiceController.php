@@ -52,15 +52,15 @@ class InvoiceController extends Controller
         $nowDhaka = Carbon::now('Asia/Dhaka');
         $query = Invoice::query();
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
-            $query->whereDate('created_at', $nowDhaka->toDateString());
+            $query->whereDate('creation_date', $nowDhaka->toDateString());
         } else {
             // Filter by date range if provided
             if ($request->filled('start_date') && $request->filled('end_date')) {
-                $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
+                $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
             } elseif ($request->filled('start_date')) {
-                $query->where('created_at', '>=', $request->start_date);
+                $query->where('creation_date', '>=', $request->start_date);
             } elseif ($request->filled('end_date')) {
-                $query->where('created_at', '<=', $request->end_date);
+                $query->where('creation_date', '<=', $request->end_date);
             }
         }
         $totalCollection = $query->sum('total_amount');
@@ -88,7 +88,7 @@ class InvoiceController extends Controller
         $today = Carbon::today();
 
         // Fetch the latest invoice created today
-        $latestInvoice = Invoice::whereDate('created_at', $today)
+        $latestInvoice = Invoice::whereDate('creation_date', $today)
             ->latest('created_at')
             ->first();
 
@@ -158,7 +158,11 @@ class InvoiceController extends Controller
                 $row->due_amount = $request['paymentDetails']['total_amount'] - $request['paymentDetails']['paid_amount'];
                 $row->paid_amount = $request['paymentDetails']['paid_amount'];
                 $row->discount_amount = $request['paymentDetails']['discount_amount'];
-                $row->refer_fee_total = $request['paymentDetails']['refer_fee_total'];
+                if ($request['customerDetails']['refer_id'] !=null){
+                    $row->refer_fee_total = $request['paymentDetails']['refer_fee_total'];
+                }else{
+                    $row->refer_fee_total = 0.00;
+                }
                 $row->refer_fee_total_agent = $request->refer_fee_total_agent ?? 0.00;
 //                $row->discount_percent = $request->discount_percent;
                 $row->delivery_at = $request->delivery_at ?? date('Y-m-d');
@@ -170,6 +174,7 @@ class InvoiceController extends Controller
                 $row->patient_gender = $request['customerDetails']['patient_gender'];
                 $row->patient_blood_group = $request['customerDetails']['patient_blood_group'];
                 $row->patient_address = $request['customerDetails']['patient_address'];
+                $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
                 $row->save();
 //                return $row;
                 // Save products
@@ -275,7 +280,11 @@ class InvoiceController extends Controller
                 $row->due_amount = $request['paymentDetails']['total_amount'] - $request['paymentDetails']['paid_amount'];
                 $row->paid_amount = $request['paymentDetails']['paid_amount'];
                 $row->discount_amount = $request['paymentDetails']['discount_amount'];
+                if ($request['customerDetails']['refer_id'] !=null){
                 $row->refer_fee_total = $request['paymentDetails']['refer_fee_total'];
+                }else{
+                    $row->refer_fee_total = 0.00;
+                }
                 $row->refer_fee_total_agent = $request->refer_fee_total_agent ?? 0.00;
 //                $row->discount_percent = $request->discount_percent;
                 $row->delivery_at = $request->delivery_at ?? date('Y-m-d');

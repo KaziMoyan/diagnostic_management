@@ -25,7 +25,7 @@ class LabController extends Controller
         $this->checkGuard();
         Paginator::useBootstrapFive();
         $this->pageHeader = [
-            'title' => "Categories",
+            'title' => "Labs",
             'sub_title' => "",
             'plural_name' => "labs",
             'singular_name' => "Lab",
@@ -57,11 +57,11 @@ class LabController extends Controller
             $query = $query->where('status', '!=', InvoiceList::$statusArray[2]);
         }
 
-//        $categoryIds = Lab::where('admin_id', auth()->id())->pluck('category_id');
-//
-//        $query = $query->whereHas('product', function ($query) use ($categoryIds) {
-//            $query->whereIn('category_id', $categoryIds);  // Match the product's category_id with Lab's category_ids
-//        });
+        $categoryIds = Lab::where('admin_id', auth()->id())->pluck('category_id');
+
+        $query = $query->whereHas('product', function ($query) use ($categoryIds) {
+            $query->whereIn('category_id', $categoryIds);  // Match the product's category_id with Lab's category_ids
+        });
 
         $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
 

@@ -48,18 +48,19 @@
                                                                    class="form-control" name="reefer_name"
                                                                    id="reefer_name"
                                                                    required>
-                                                            <input type="hidden" class="form-control" name="reefer_id"
-                                                                   id="reefer_id"
-                                                                   value="{{ $singleData->refer_id }}" required>
+                                                            <input type="hidden" class="form-control"
+                                                                   value="{{ $singleData->refer_id }}" name="refer_id"
+                                                                   id="refer_id"
+                                                                   value="{{ $singleData->id }}" required>
                                                             <input type="hidden" class="form-control" name="invoice_id"
                                                                    id="invoice_id"
                                                                    value="{{ $singleData->id }}" required>
                                                             <input type="hidden" class="form-control" name="name"
                                                                    id="name"
-                                                                   value="Agent Payment" required>
+                                                                   value="Refer Payment" required>
                                                             <input type="hidden" class="form-control" name="reason"
                                                                    id="reason"
-                                                                   value=" Agent Payment" required>
+                                                                   value=" Refer Payment" required>
                                                         </div>
                                                         <div class="mb-3">
                                                             <label for="amount" class="form-label">Amount</label>

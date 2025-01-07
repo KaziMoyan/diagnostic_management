@@ -53,30 +53,40 @@ class ReportController extends Controller
         $nowDhaka = Carbon::now('Asia/Dhaka');
         $query = Invoice::query();
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
-            $query->whereDate('created_at', $nowDhaka->toDateString());
+            $query->whereDate('creation_date', $nowDhaka->toDateString());
         } else {
-            // Filter by date range if provided
             if ($request->filled('start_date') && $request->filled('end_date')) {
-                $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
+                $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
             } elseif ($request->filled('start_date')) {
-                $query->where('created_at', '>=', $request->start_date);
+                $query->where('creation_date', '>=', $request->start_date);
             } elseif ($request->filled('end_date')) {
-                $query->where('created_at', '<=', $request->end_date);
+                $query->where('creation_date', '<=', $request->end_date);
             }
         }
+
+// Paginate results
+        $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
+
+// Get the filtered invoice IDs
+        $filteredInvoiceIds = $query->pluck('id');
+
+// Calculate refer-related amounts based on the filtered invoice IDs
+        $totalAmount = Cost::whereNotNull('refer_id')
+            ->whereIn('invoice_id', $filteredInvoiceIds)
+            ->sum('amount');
+
+// Calculate other totals
         $totalCollection = $query->sum('total_amount');
         $discountAmount = $query->sum('discount_amount');
         $totalDue = $query->sum('due_amount');
         $referFeeTotal = $query->sum('refer_fee_total');
 
-// Paginate results
-        $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
-
-// Add the totals to the response
+// Prepare response data
         $data['total_collection'] = $totalCollection;
         $data['total_due'] = $totalDue;
         $data['discount_amount'] = $discountAmount;
         $data['refer_amount_total'] = $referFeeTotal;
+        $data['refer_amount_paid'] = $totalAmount;
         return view('backend.pages.reports.collections', $data);
     }
 

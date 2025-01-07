@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('account_details')->nullable();
             $table->string('account_type')->nullable();
             $table->string('payment_type')->default(Invoice::$paymentArray[0]);
+            $table->string('creation_date')->nullable();
             $table->timestamps();
         });
     }

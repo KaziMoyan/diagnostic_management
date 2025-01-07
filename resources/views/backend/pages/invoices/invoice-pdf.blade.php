@@ -78,7 +78,7 @@
 <div class="watermark">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</div>
 <div class="header" style="display: table; width: 100%; border-bottom: 2px solid black; padding-bottom: 10px; background-color: #2c8eb4;border-bottom: 2px solid red;">
     <div style="display: table-cell; width: 30%; vertical-align: middle;">
-        <img src="{{ public_path('backend/assets/images/logo-sm.png') }}" alt="Logo" style="height: 80px;">
+        <img src="{{ public_path('images/'.\App\Models\Setting::get('logo')) }}" alt="Logo" style="height: 80px;">
     </div>
     <div style="display: table-cell; width: 70%; text-align: left; vertical-align: middle; color:#fff;">
         <h1 style="margin: 0; font-size: 20px;">{{ \App\Models\Setting::get('company_name') }}</h1>

@@ -27,16 +27,7 @@
                                         <input type="date" name="end_date" id="end_date" class="form-control"
                                                value="{{ request('end_date') }}">
                                     </div>
-                                    <div class="col-md-3">
-                                        <label for="status">Status:</label>
-                                        <select class="form-control" name="status" id="">
-                                            <option value="">Choose</option>
-                                            @foreach(\App\Models\InvoiceList::$statusArray as $item)
-                                                <option value="{{ $item }}">{{ $item }}</option>
-                                            @endforeach
-                                        </select>
 
-                                    </div>
                                     <div class="col-md-3 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
                                         <a href="" class="btn btn-secondary ms-2">Reset</a>
@@ -46,7 +37,7 @@
                             <p class="text-end"><span
                                     class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection+$discount_amount }} </span></span>
                                 | <span class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span>
-                                | <span class="bg-danger text-white p-1 "> Refer Due : <span>{{ $refer_amount_total }}</span></span>
+                                | <span class="bg-danger text-white p-1 "> Refer Due : <span>{{ $refer_amount_total- $refer_amount_paid }}</span></span>
                             </p>
                             <p class="card-description">
                                 @include('backend.layouts.partials.message')
@@ -72,7 +63,7 @@
                                             <td>{{ $item->total_amount ?? 'N/A' }}</td>
                                             <td>{{ $item->due_amount ?? 'N/A' }}</td>
                                             <td>{{ $item->discount_amount ?? 'N/A' }}</td>
-                                            <td>{{ $item->refer_fee_total ?? 'N/A' }}</td>
+                                            <td>{{ $item->refer_fee_total - ($item->costs->sum('amount')) }}</td>
                                             <td>
 
                                             </td>

@@ -1,0 +1,27 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Admin;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+class RefferSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        $categories = [
+            ['name' => 'Dr murari','designation' => 'hello dr'],
+            ['name' => 'khan','designation' => 'hello dr'],
+            ['name' => 'Dr. Atik','designation' => 'hello dr'],
+        ];
+
+        \DB::table('reefers')->insert($categories);
+    }
+}

@@ -51,15 +51,15 @@ class CostController extends Controller
         $nowDhaka = Carbon::now('Asia/Dhaka');
         $query = Cost::query();
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
-            $query->whereDate('created_at', $nowDhaka->toDateString());
+            $query->whereDate('creation_date', $nowDhaka->toDateString());
         } else {
             // Filter by date range if provided
             if ($request->filled('start_date') && $request->filled('end_date')) {
-                $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
+                $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
             } elseif ($request->filled('start_date')) {
-                $query->where('created_at', '>=', $request->start_date);
+                $query->where('creation_date', '>=', $request->start_date);
             } elseif ($request->filled('end_date')) {
-                $query->where('created_at', '<=', $request->end_date);
+                $query->where('creation_date', '<=', $request->end_date);
             }
         }
         $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
@@ -103,7 +103,7 @@ class CostController extends Controller
             $row->account_details = $request->account_details ?? null;
             $row->account_type = $request->account_type ?? null;
             $row->payment_type = $request->payment_type;
-            $row->created_at = Carbon::now('Asia/Dhaka');
+            $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
 
             if ($row->save()) {
                 return RedirectHelper::back('<strong>Congratulations!!!</strong> Cost Created Successfully');
