@@ -10,8 +10,9 @@ class Product extends Model
     use HasFactory;
     protected $table='products';
     protected $fillable=['id','category_id','name','description','price'];
-    public function cagegory()
+    public function category()
     {
         return $this->belongsTo(Category::class, 'category_id', 'id');
     }
+
 }

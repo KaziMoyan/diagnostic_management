@@ -91,7 +91,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::get('/labs/status/{id}', [LabController::class, 'labTestStatus'])->name('lab.test.status');
 //    Reports
     Route::get('/reports/collections', [ReportController::class, 'collections'])->name('reports.collections');
-    Route::get('/reports/references', [ReportController::class, 'references'])->name('reports.references');
+    Route::get('/reports/categories', [ReportController::class, 'categories'])->name('reports.categories');
 
 //
 

@@ -52,41 +52,7 @@
                                             <td>{{ $item->product->name ?? 'N/A }}</td>
                                             <td>{{ $item->invoice->id }} | {{ $item->invoice->invoice_number }}</td>
                                             <td>{{ $item->invoice->patient_name }}</td>
-                                            <td>
-                                                <span class="badge
-                                                 @if($item->status==\App\Models\InvoiceList::$statusArray[0])
-                                                 bg-danger
-                                                 @elseif($item->status==\App\Models\InvoiceList::$statusArray[1])
-                                                bg-warning
-                                                 @elseif($item->status==\App\Models\InvoiceList::$statusArray[2])
-                                                 bg-info
-                                                 @else
-                                                 bg-dark
-                                                @endif
-                                                ">
-                                                    {{ $item->status }}
-                                                </span>
-                                                <div class="row">
-                                                    <div class="col-md-2">
 
-                                                @if($item->status==\App\Models\InvoiceList::$statusArray[0] || $item->status==\App\Models\InvoiceList::$statusArray[1])
-                                                    <div class="form-check form-switch">
-                                                        <input onclick="activeData({{ $item->id }},'/admin/labs')"
-                                                               {{ $item->status==\App\Models\InvoiceList::$statusArray[1] ? 'checked' : '' }}
-                                                               class="form-check-input" name="" type="checkbox"
-                                                               id="status_switch{{ $item->id }}">
-                                                    </div>
-                                                @endif
-                                                    </div>
-                                                    <div class="col-md-2">
-                                                @if($item->status==\App\Models\InvoiceList::$statusArray[1])
-                                                    <a class="badge bg-info"
-                                                       href="{{ route('admin.labs.edit',$item->id) }}"><i
-                                                                class="fas fa-pencil"></i></a>
-                                                @endif
-                                                    </div>
-                                                </div>
-                                            </td>
                                         </tr>
                                     @endforeach
                                     </tbody>

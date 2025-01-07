@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Backend;
 
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Cost;
 use App\Models\Invoice;
+use App\Models\InvoiceList;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -103,5 +105,47 @@ class ReportController extends Controller
         ];
         $data['datas'] = Invoice::orderBy('id', 'desc')->paginate(20);
         return view('backend.pages.reports.references', $data);
+    }
+    public function categories(Request $request)
+    {
+        $this->checkOwnPermission('admins.index');
+        $data['pageHeader'] = [
+            'title' => "Categories",
+            'sub_title' => "",
+            'plural_name' => "categories",
+            'singular_name' => "Category",
+            'base_url' => url('admin/categories'),
+
+        ];
+
+        $nowDhaka = Carbon::now('Asia/Dhaka');
+
+        // Start the query for invoice lists
+        $query = InvoiceList::with('product.category');
+
+        // Apply date filters if provided in the request
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            // If no date range is provided, get records for today
+            $query->whereDate('created_at', $nowDhaka->toDateString());
+        } else {
+            // If date range is provided, apply the necessary filters
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $query->where('created_at', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $query->where('created_at', '<=', $request->end_date);
+            }
+        }
+
+        $invoiceLists = $query->get();
+
+        $data['datas'] = $invoiceLists->groupBy(function ($invoiceList) {
+            return $invoiceList->product->category->name; // Group by category name (or use category_id)
+        });
+
+
+
+        return view('backend.pages.reports.categories', $data);
     }
 }

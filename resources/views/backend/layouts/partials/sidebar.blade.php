@@ -319,7 +319,7 @@
                         <span class="nav-text"> Report's </span>
                     </a>
                     <div
-                        class="{{ Route::is('admin.reports.collections') || Route::is('admin.reports.references') ? 'active' : 'collapse' }}"
+                        class="{{ Route::is('admin.reports.collections') || Route::is('admin.reports.categories') ? 'active' : 'collapse' }}"
                         id="sidebarReport">
                         <ul class="nav sub-navbar-nav">
 
@@ -328,7 +328,7 @@
                             </li>
 
                             <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.reports.references') }}">References</a>
+                                <a class="sub-nav-link" href="{{ route('admin.reports.categories') }}">References</a>
                             </li>
 
                         </ul>

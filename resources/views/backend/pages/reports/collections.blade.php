@@ -35,7 +35,7 @@
                                 </div>
                             </form>
                             <p class="text-end"><span
-                                    class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection+$discount_amount }} </span></span>
+                                    class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection }} </span></span>
                                 | <span class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span>
                                 | <span class="bg-danger text-white p-1 "> Refer Due : <span>{{ $refer_amount_total- $refer_amount_paid }}</span></span>
                             </p>
