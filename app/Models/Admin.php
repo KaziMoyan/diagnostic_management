@@ -23,6 +23,7 @@ class Admin extends Authenticatable
     protected $guard = 'admin';
 
     protected $fillable = [
+        'branch_id',
         'name',
         'username',
         'email',

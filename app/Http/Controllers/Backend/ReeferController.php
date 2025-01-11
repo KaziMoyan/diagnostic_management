@@ -46,7 +46,8 @@ class ReeferController extends Controller
     {
         $this->checkOwnPermission('reefers.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = Reefer::orderBy('id', 'DESC')->paginate(10);
+        $data['datas'] = Reefer::where('branch_id', auth()->user()->branch_id)
+            ->orderBy('id', 'DESC')->paginate(10);
         return view('backend.pages.reefers.index', $data);
     }
 
@@ -78,6 +79,7 @@ class ReeferController extends Controller
         $request->validate($rules);
         try {
             $row = new Reefer();
+            $row->branch_id = auth()->user()->branch_id;
             $row->name = $request->name;
             $row->phone = $request->phone;
             $row->designation = $request->designation;
@@ -117,7 +119,8 @@ class ReeferController extends Controller
     {
         $this->checkOwnPermission('reefers.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if($data['edited'] = Reefer::find($id)) {
+        if($data['edited'] = Reefer::where('branch_id', auth()->user()->branch_id)
+            ->find($id)) {
         return view('backend.pages.reefers.edit', $data);
         }else{
             return RedirectHelper::backWithInputFromException();
@@ -135,13 +138,13 @@ class ReeferController extends Controller
     {
         $this->checkOwnPermission('reefers.edit');
 
-        if ($user = Reefer::find($id)) {
             $request->validate([
                 'name' => 'required|max:200',
 
             ]);
             try {
-                if($row = Reefer::find($id)){
+                if($row = Reefer::where('branch_id', auth()->user()->branch_id)
+                    ->find($id)){
 
 
                 $row->name = $request->name;
@@ -162,7 +165,6 @@ class ReeferController extends Controller
                 return $e;
                 return RedirectHelper::backWithInputFromException();
             }
-        }
     }
 
     /**
@@ -175,7 +177,8 @@ class ReeferController extends Controller
     function destroy($id)
     {
         $this->checkOwnPermission('reefers.delete');
-        $deleteData = Reefer::find($id);
+        $deleteData = Reefer::where('branch_id', auth()->user()->branch_id)
+            ->find($id);
 
         if (!is_null($deleteData)) {
             if ($deleteData->delete()) {

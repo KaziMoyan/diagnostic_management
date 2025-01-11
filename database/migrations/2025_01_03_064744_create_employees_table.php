@@ -13,11 +13,14 @@ return new class extends Migration
     {
         Schema::create('employees', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('branch_id');
+            $table->unsignedBigInteger('admin_id')->nullable();
             $table->string('name');
             $table->string('designation')->nullable();
             $table->string('phone')->nullable();
             $table->decimal('salary', 15, 2)->nullable();
             $table->string('status')->default('Active');
+            $table->string('rfid')->nullable();
             $table->timestamps();
         });
     }

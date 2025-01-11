@@ -8,16 +8,21 @@ use Illuminate\Database\Eloquent\Model;
 class Setting extends Model
 {
     use HasFactory;
-    protected $fillable = ['key', 'value'];
+    protected $fillable = ['branch_id','key', 'value'];
 
     public static function get($key, $default = null)
     {
-        $setting = self::where('key', $key)->first();
+        $setting = self::where('branch_id', auth()->user()->branch_id)->where('key', $key)->first();
         return $setting ? $setting->value : $default;
     }
 
     public static function set($key, $value)
     {
-        return self::updateOrCreate(['key' => $key], ['value' => $value]);
+        return self::updateOrCreate(['branch_id' => auth()->user()->branch_id],['key' => $key], ['value' => $value]);
+    }
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class, 'branch_id', 'id');
     }
 }

@@ -63,12 +63,16 @@ class InvoiceController extends Controller
                 $query->where('creation_date', '<=', $request->end_date);
             }
         }
-        $totalCollection = $query->sum('total_amount');
-        $discountAmount = $query->sum('discount_amount');
-        $totalDue = $query->sum('due_amount'); //
+        $totalCollection = $query->where('branch_id', auth()->user()->branch_id)
+            ->sum('total_amount');
+        $discountAmount = $query->where('branch_id', auth()->user()->branch_id)
+            ->sum('discount_amount');
+        $totalDue = $query->where('branch_id', auth()->user()->branch_id)
+            ->sum('due_amount'); //
 
 // Paginate results
-        $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
+        $data['datas'] = $query->where('branch_id', auth()->user()->branch_id)
+            ->orderBy('id', 'desc')->paginate(10);
 
 // Add the totals to the response
         $data['total_collection'] = $totalCollection;
@@ -88,7 +92,8 @@ class InvoiceController extends Controller
         $today = Carbon::today();
 
         // Fetch the latest invoice created today
-        $latestInvoice = Invoice::whereDate('creation_date', $today)
+        $latestInvoice = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->whereDate('creation_date', $today)
             ->latest('created_at')
             ->first();
 
@@ -151,6 +156,7 @@ class InvoiceController extends Controller
 //                ]);
 
                 $row = new Invoice();
+                $row->branch_id = auth()->user()->branch_id;
                 $row->dr_refer_id = $request['customerDetails']['dr_refer_id'];
                 $row->refer_id = $request['customerDetails']['refer_id'];
                 $row->invoice_number = $request['customerDetails']['invoice_number'];
@@ -180,6 +186,7 @@ class InvoiceController extends Controller
                 // Save products
                 foreach ($request['products'] as $product) {
                     InvoiceList::create([
+                        'branch_id' => auth()->user()->branch_id,
                         'invoice_id' => $row->id,
                         'admin_id' => auth()->id(),
                         'product_id' => $product['product_id'],
@@ -212,7 +219,8 @@ class InvoiceController extends Controller
     {
         $this->checkOwnPermission('invoices.index');
         $data['pageHeader'] = $this->pageHeader;
-        if ($data['singleData'] = Invoice::find($id)) {
+        if ($data['singleData'] = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->find($id)) {
             return view('backend.pages.invoices.show', $data);
         } else {
             return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
@@ -233,8 +241,10 @@ class InvoiceController extends Controller
     {
         $this->checkOwnPermission('invoices.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if ($data['edited'] = Invoice::find($id)) {
-           $data['products'] = InvoiceList::where('invoice_id', $id)
+        if ($data['edited'] = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->find($id)) {
+           $data['products'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
+               ->where('invoice_id', $id)
                 ->get()
                 ->map(function ($product) {
                     return [
@@ -272,7 +282,8 @@ class InvoiceController extends Controller
             $request->validate($rules);
             \DB::transaction(function () use ($rules, $request,$id) {
 
-                $row = Invoice::findOrFail($id);
+                $row = Invoice::where('branch_id', auth()->user()->branch_id)
+                    ->findOrFail($id);
                 $row->dr_refer_id = $request['customerDetails']['dr_refer_id'];
                 $row->refer_id = $request['customerDetails']['refer_id'];
                 $row->invoice_number = $request['customerDetails']['invoice_number'];
@@ -302,6 +313,7 @@ class InvoiceController extends Controller
                 foreach ($request['products'] as $product) {
                     InvoiceList::updateOrCreate(
                         [
+                            'branch_id' => auth()->user()->branch_id,
                             'invoice_id' => $row->id,
                             'product_id' => $product['product_id'], // Match condition
                         ],
@@ -335,7 +347,8 @@ class InvoiceController extends Controller
     public function destroy($id)
     {
         $this->checkOwnPermission('invoices.delete');
-        $deleteData = Invoice::find($id);
+        $deleteData = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->find($id);
 
         if (!is_null($deleteData)) {
             if ($deleteData->delete()) {
@@ -348,19 +361,22 @@ class InvoiceController extends Controller
 
     public function pdfPreview($id)
     {
-        $data['invoice'] = Invoice::find($id);
+        $data['invoice'] = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->find($id);
         return Pdf::loadView('backend.pages.invoices.invoice-pdf', $data)->stream('preview.pdf');
     }
     public function reportPdfPreview($id)
     {
-        $data['invoice'] = InvoiceList::with('invoice')->find($id);
+        $data['invoice'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
+            ->with('invoice')->find($id);
         return Pdf::loadView('backend.pages.invoices.report-pdf', $data)->stream('preview.pdf');
     }
 
     public function invoiceStatus($id)
     {
         $this->checkOwnPermission('labs.delete');
-        $row = Invoice::find($id);
+        $row = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->find($id);
         if (Invoice::$deliveryStatusArray[0] == $row->status){
             $row->status = Invoice::$deliveryStatusArray[1];
         }

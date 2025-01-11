@@ -46,7 +46,8 @@ class InvoiceListController extends Controller
     {
         $this->checkOwnPermission('invoice_lists.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = InvoiceList::orderBy('id', 'DESC')->paginate(10);
+        $data['datas'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
+            ->orderBy('id', 'DESC')->paginate(10);
         return view('backend.pages.invoice_lists.index', $data);
     }
 
@@ -80,6 +81,7 @@ class InvoiceListController extends Controller
         $request->validate($rules);
         try {
             $row = new InvoiceList();
+            $row->branch_id = auth()->user()->branch_id;
             $row->name = $request->name;
             $row->price = $request->price;
             $row->description = $request->description;
@@ -119,7 +121,8 @@ class InvoiceListController extends Controller
     {
         $this->checkOwnPermission('invoice_lists.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if($data['edited'] = InvoiceList::find($id)) {
+        if($data['edited'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
+            ->find($id)) {
         return view('backend.pages.invoice_lists.edit', $data);
         }else{
             return RedirectHelper::backWithInputFromException();
@@ -137,16 +140,14 @@ class InvoiceListController extends Controller
     {
         $this->checkOwnPermission('invoice_lists.edit');
 
-        if ($user = InvoiceList::find($id)) {
             $request->validate([
                 'name' => 'required|max:200',
                 'price' => 'required|numeric|min:0',
                 'description' => 'nullable|max:250',
             ]);
             try {
-                if($row = InvoiceList::find($id)){
-
-
+                if($row = InvoiceList::where('branch_id', auth()->user()->branch_id)
+                    ->find($id)){
                 $row->name = $request->name;
                 $row->price = $request->price;
                 $row->description = $request->description;
@@ -166,7 +167,7 @@ class InvoiceListController extends Controller
                 return RedirectHelper::backWithInputFromException();
             }
         }
-    }
+
 
     /**
      * Remove the specified resource from storage.
@@ -178,7 +179,8 @@ class InvoiceListController extends Controller
     function destroy($id)
     {
         $this->checkOwnPermission('invoice_lists.delete');
-        $deleteData = InvoiceList::find($id);
+        $deleteData = InvoiceList::where('branch_id', auth()->user()->branch_id)
+            ->find($id);
 
         if (!is_null($deleteData)) {
             if ($deleteData->delete()) {

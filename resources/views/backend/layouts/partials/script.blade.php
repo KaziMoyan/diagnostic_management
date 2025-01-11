@@ -49,9 +49,28 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!document.fullscreenElement) {
             fullscreenIcon.style.display = 'inline-block';
             quitFullscreenIcon.style.display = 'none';
+
+            // Create and append the div
+            const offcanvasBackdrop = document.createElement('div');
+            offcanvasBackdrop.className = 'offcanvas-backdrop fade show';
+
+            // Append to the body
+            document.body.appendChild(offcanvasBackdrop);
         }
     });
+
+
 });
+document.addEventListener('DOMContentLoaded', function () {
+    const topbarButton = document.querySelector('.topbar-button');
+
+    topbarButton.addEventListener('click', function () {
+        // Toggle the "sidebar-enable" class on the <html> element
+        document.documentElement.classList.toggle('sidebar-enable');
+    });
+});
+
+
 function deleteData(id, url_base_name) {
     var sweet_loader = '<div class="sweet_loader"><svg viewBox="0 0 140 140" width="140" height="140"><g class="outline"><path d="m 70 28 a 1 1 0 0 0 0 84 a 1 1 0 0 0 0 -84" stroke="rgba(0,0,0,0.1)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="circle"><path d="m 70 28 a 1 1 0 0 0 0 84 a 1 1 0 0 0 0 -84" stroke="#71BBFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dashoffset="200" stroke-dasharray="300"></path></g></svg></div>';
     Swal.fire({

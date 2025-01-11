@@ -60,6 +60,15 @@
                                         </select>
                                     </div>
                                     <div class="form-group">
+                                        <label>branch<strong class="text-danger"></strong></label>
+                                        <select class="form-control" id="branch_id" name="branch_id" >
+                                            <option value="">Choose branch</option>
+                                            @foreach ($branches as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
                                         <label for="password">Password <strong class="text-danger">*</strong></label>
                                         <input class="form-control @error('password') is-invalid @enderror" name="password" type="password">
                                         @error('password')
@@ -82,7 +91,7 @@
             </div>
         </div>
         <!-- content-wrapper ends -->
-       @include('backend.layouts.partials.footer');
+       
         <!-- partial -->
     </div>
 @endsection

@@ -45,7 +45,8 @@ class SettingController extends Controller
     {
         $this->checkOwnPermission('settings.edit');
         $data['pageHeader'] = $this->pageHeader;
-        $data['edited'] = Setting::all()->pluck('value', 'key');
+        $data['edited'] = Setting::where('branch_id', auth()->user()->branch_id)
+            ->all()->pluck('value', 'key');
         return view('backend.pages.settings.edit', $data);
     }
 
@@ -89,7 +90,8 @@ class SettingController extends Controller
     function destroy($id)
     {
         $this->checkOwnPermission('settings.delete');
-        $deleteData = Setting::find($id);
+        $deleteData = Setting::where('branch_id', auth()->user()->branch_id)
+            ->find($id);
 
         if (!is_null($deleteData)) {
             if ($deleteData->delete()) {

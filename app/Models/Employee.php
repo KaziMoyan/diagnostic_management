@@ -12,4 +12,9 @@ class Employee extends Model
     {
         return $this->hasMany(EmployeeSalary::class, 'employee_id', 'id');
     }
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class, 'branch_id', 'id');
+    }
 }

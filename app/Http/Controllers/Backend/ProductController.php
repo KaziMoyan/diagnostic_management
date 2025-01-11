@@ -47,7 +47,8 @@ class ProductController extends Controller
     {
         $this->checkOwnPermission('products.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = Product::orderBy('id', 'DESC')->paginate(10);
+        $data['datas'] = Product::where('branch_id', auth()->user()->branch_id)
+            ->orderBy('id', 'DESC')->paginate(10);
         return view('backend.pages.products.index', $data);
     }
 
@@ -60,7 +61,8 @@ class ProductController extends Controller
     {
         $this->checkOwnPermission('products.create');
         $data['pageHeader'] = $this->pageHeader;
-        $data['categories'] = Category::get(['id', 'name']);
+        $data['categories'] = Category::where('branch_id', auth()->user()->branch_id)
+            ->get(['id', 'name']);
         return view('backend.pages.products.create', $data);
     }
 
@@ -84,6 +86,7 @@ class ProductController extends Controller
         $request->validate($rules);
         try {
             $row = new Product();
+            $row->branch_id = auth()->user()->branch_id;
             $row->category_id = $request->category_id;
             $row->name = $request->name;
             $row->price = $request->price;
@@ -125,7 +128,8 @@ class ProductController extends Controller
     {
         $this->checkOwnPermission('products.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if($data['edited'] = Product::find($id)) {
+        if($data['edited'] = Product::where('branch_id', auth()->user()->branch_id)
+            ->find($id)) {
         return view('backend.pages.products.edit', $data);
         }else{
             return RedirectHelper::backWithInputFromException();
@@ -151,7 +155,8 @@ class ProductController extends Controller
             ]);
             try {
 //               return $request;
-                if($row = Product::find($id)){
+                if($row = Product::where('branch_id', auth()->user()->branch_id)
+                    ->find($id)){
 
 //                    $row->category_id = $request->category_id;
                 $row->name = $request->name;
@@ -185,7 +190,8 @@ class ProductController extends Controller
     function destroy($id)
     {
         $this->checkOwnPermission('products.delete');
-        $deleteData = Product::find($id);
+        $deleteData = Product::where('branch_id', auth()->user()->branch_id)
+            ->find($id);
 
         if (!is_null($deleteData)) {
             if ($deleteData->delete()) {

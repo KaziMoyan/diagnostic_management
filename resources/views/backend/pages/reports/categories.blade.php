@@ -74,7 +74,7 @@
 
             </div>
         </div>
-        @include('backend.layouts.partials.footer');
+        
     </div>
     <!-- main-panel ends -->
 @endsection

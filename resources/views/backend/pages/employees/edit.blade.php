@@ -53,6 +53,15 @@
                                         <strong class="text-danger">{{ $errors->first('salary') }}</strong>
                                         @enderror
                                     </div>
+                                    <div class="form-group">
+                                        <label for="rfid">RFID</label>
+                                        <input id="rfid"
+                                               class="form-control"
+                                               name="rfid" type="number" value="{{ old('rfid',$edited->rfid) }}">
+                                        @error('rfid')
+                                        <strong class="text-danger">{{ $errors->first('rfid') }}</strong>
+                                        @enderror
+                                    </div>
 
                                     <x-default.button class="float-end mt-2 btn-success">Create</x-default.button>
 
@@ -64,7 +73,6 @@
             </div>
         </div>
         <!-- content-wrapper ends -->
-        @include('backend.layouts.partials.footer');
         <!-- partial -->
     </div>
 @endsection

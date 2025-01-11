@@ -11,6 +11,7 @@ class InvoiceList extends Model
 
     protected $table = 'invoice_lists';
     protected $fillable = [
+        'branch_id',
         'invoice_id',
         'admin_id',
         'product_id',
@@ -30,5 +31,10 @@ class InvoiceList extends Model
     }public function admin()
     {
         return $this->belongsTo(Admin::class, 'admin_id', 'id');
+    }
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class, 'branch_id', 'id');
     }
 }

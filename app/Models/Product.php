@@ -9,10 +9,13 @@ class Product extends Model
 {
     use HasFactory;
     protected $table='products';
-    protected $fillable=['id','category_id','name','description','price'];
+    protected $fillable=['id','branch_id','category_id','name','description','price'];
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id', 'id');
     }
-
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class, 'branch_id', 'id');
+    }
 }

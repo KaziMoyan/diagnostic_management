@@ -20,6 +20,7 @@ class UserSeeder extends Seeder
         if (is_null($user)) {
 
             $user = new Admin();
+            $user->branch_id = 1;
             $user->name = "Super Admin";
             $user->username = "superadmin";
             $user->email = "superadmin@email.com";

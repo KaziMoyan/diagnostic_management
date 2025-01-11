@@ -74,8 +74,7 @@
                 </div>
             </div>
         </div>
-        <!-- content-wrapper ends -->
-        @include('backend.layouts.partials.footer');
+
         <!-- partial -->
     </div>
 @endsection

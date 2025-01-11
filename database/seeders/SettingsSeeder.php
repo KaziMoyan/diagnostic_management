@@ -18,16 +18,16 @@ class SettingsSeeder extends Seeder
     public function run()
     {
         $settings = [
-            ['key' => 'company_name', 'value' => 'Your Company Name'],
-            ['key' => 'logo', 'value' => 'logo.png'],
-            ['key' => 'email', 'value' => 'contact@yourcompany.com'],
-            ['key' => 'phone_one', 'value' => '+1234567890'],
-            ['key' => 'phone_two', 'value' => '+1234567890'],
-            ['key' => 'address', 'value' => 'Your Address Here'],
+            ['branch_id' =>1,'key' => 'company_name', 'value' => 'Your Company Name'],
+            ['branch_id' =>1,'key' => 'logo', 'value' => 'logo.png'],
+            ['branch_id' =>1,'key' => 'email', 'value' => 'contact@yourcompany.com'],
+            ['branch_id' =>1,'key' => 'phone_one', 'value' => '+1234567890'],
+            ['branch_id' =>1,'key' => 'phone_two', 'value' => '+1234567890'],
+            ['branch_id' =>1,'key' => 'address', 'value' => 'Your Address Here'],
         ];
 
         foreach ($settings as $setting) {
-            Setting::updateOrCreate(['key' => $setting['key']], ['value' => $setting['value']]);
+            Setting::updateOrCreate(['branch_id' => 1],['key' => $setting['key']], ['value' => $setting['value']]);
         }
     }
 }

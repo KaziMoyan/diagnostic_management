@@ -49,7 +49,8 @@ class LabController extends Controller
         $this->checkOwnPermission('labs.index');
         $data['pageHeader'] = $this->pageHeader;
 
-        $query = InvoiceList::with('product'); // Load related product for each invoice
+        $query = InvoiceList::where('branch_id', auth()->user()->branch_id)
+            ->with('product'); // Load related product for each invoice
 
         if ($request->query('status')) {
             $query = $query->where('status', $request->get('status'));
@@ -57,7 +58,8 @@ class LabController extends Controller
             $query = $query->where('status', '!=', InvoiceList::$statusArray[2]);
         }
 
-        $categoryIds = Lab::where('admin_id', auth()->id())->pluck('category_id');
+        $categoryIds = Lab::where('branch_id', auth()->user()->branch_id)
+            ->where('admin_id', auth()->id())->pluck('category_id');
 
         $query = $query->whereHas('product', function ($query) use ($categoryIds) {
             $query->whereIn('category_id', $categoryIds);  // Match the product's category_id with Lab's category_ids
@@ -96,6 +98,7 @@ class LabController extends Controller
         $request->validate($rules);
         try {
             $row = new Lab();
+            $row->branch_id = auth()->user()->branch_id;
             $row->name = $request->name;
 
             if ($row->save()) {
@@ -133,7 +136,8 @@ class LabController extends Controller
     {
         $this->checkOwnPermission('labs.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if ($data['edited'] = InvoiceList::find($id)) {
+        if ($data['edited'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
+            ->find($id)) {
             return view('backend.pages.labs.edit', $data);
         } else {
             return RedirectHelper::backWithInputFromException();
@@ -155,7 +159,8 @@ class LabController extends Controller
                 'description' => 'required',
             ]);
             try {
-                if ($row = InvoiceList::find($id)) {
+                if ($row = InvoiceList::where('branch_id', auth()->user()->branch_id)
+                    ->find($id)) {
                     $row->test_report = $request->description;
                     $row->status = InvoiceList::$statusArray[2];
                     $row->admin_id = auth()->id();
@@ -184,7 +189,8 @@ class LabController extends Controller
     public function destroy($id)
     {
         $this->checkOwnPermission('labs.delete');
-        $deleteData = Lab::find($id);
+        $deleteData = Lab::where('branch_id', auth()->user()->branch_id)
+            ->find($id);
 
         if (!is_null($deleteData)) {
             if ($deleteData->delete()) {
@@ -198,7 +204,8 @@ class LabController extends Controller
     public function labTestStatus($id)
     {
         $this->checkOwnPermission('labs.delete');
-        $row = InvoiceList::find($id);
+        $row = InvoiceList::where('branch_id', auth()->user()->branch_id)
+            ->find($id);
         if (InvoiceList::$statusArray[0] == $row->status){
         $row->status = InvoiceList::$statusArray[1];
             $row->admin_id = auth()->id();

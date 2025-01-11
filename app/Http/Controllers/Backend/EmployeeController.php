@@ -49,7 +49,8 @@ class EmployeeController extends Controller
     {
         $this->checkOwnPermission('employees.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = Employee::orderBy('id', 'DESC')->paginate(10);
+        $data['datas'] = Employee::where('branch_id', auth()->user()->branch_id)
+            ->orderBy('id', 'DESC')->paginate(10);
         return view('backend.pages.employees.index', $data);
     }
 
@@ -83,10 +84,12 @@ class EmployeeController extends Controller
         $request->validate($rules);
         try {
             $row = new Employee();
+            $row->branch_id = auth()->user()->branch_id;
             $row->name = $request->name;
             $row->designation = $request->designation;
             $row->phone = $request->phone;
             $row->salary = $request->salary;
+            $row->rfid = $request->rfid;
 
             if ($row->save()) {
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Employee Created Successfully');
@@ -110,7 +113,8 @@ class EmployeeController extends Controller
     public function show($id)
     {
         $data['pageHeader'] = $this->pageHeader;
-            $data['singleData'] = Employee::with('employeeSalaries')->find($id);
+            $data['singleData'] = Employee::where('branch_id', auth()->user()->branch_id)
+                ->with('employeeSalaries')->find($id);
             return view('backend.pages.employees.show',$data);
     }
 
@@ -124,7 +128,8 @@ class EmployeeController extends Controller
     {
         $this->checkOwnPermission('employees.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if ($data['edited'] = Employee::find($id)) {
+        if ($data['edited'] = Employee::where('branch_id', auth()->user()->branch_id)
+            ->find($id)) {
             return view('backend.pages.employees.edit', $data);
         } else {
             return RedirectHelper::backWithInputFromException();
@@ -142,16 +147,18 @@ class EmployeeController extends Controller
     {
         $this->checkOwnPermission('employees.edit');
 
-        if ($user = Employee::find($id)) {
+
             $request->validate([
                 'name' => 'required|max:200',
             ]);
             try {
                 if ($row = Employee::find($id)) {
+                    $row->branch_id = auth()->user()->branch_id;
                     $row->name = $request->name;
                     $row->designation = $request->designation;
                     $row->phone = $request->phone;
                     $row->salary = $request->salary;
+                    $row->rfid = $request->rfid;
 
                     if ($row->save()) {
                         return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Employee Created Successfully');
@@ -167,7 +174,6 @@ class EmployeeController extends Controller
                 return $e;
                 return RedirectHelper::backWithInputFromException();
             }
-        }
     }
 
     /**
@@ -180,7 +186,8 @@ class EmployeeController extends Controller
     function destroy($id)
     {
         $this->checkOwnPermission('employees.delete');
-        $deleteData = Employee::find($id);
+        $deleteData = Employee::where('branch_id', auth()->user()->branch_id)
+            ->find($id);
 
         if (!is_null($deleteData)) {
             if ($deleteData->delete()) {
@@ -216,6 +223,7 @@ class EmployeeController extends Controller
             if ($row->save()) {
                 // Create Cost record
                 $cost = new Cost();
+                $row->branch_id = auth()->user()->branch_id;
                 $cost->name = 'Salary';
                 $cost->reason = 'Salary - '.$request->month.'-'.$request->year;
                 $cost->amount = $request->salary;
@@ -229,11 +237,13 @@ class EmployeeController extends Controller
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Employee Created Successfully');
             } else {
                 DB::rollBack();
-                return RedirectHelper::backWithInput();            }
+                return RedirectHelper::backWithInput();
+            }
         } catch (\Exception $e) {
             dd($e);
             \DB::rollBack();
-            return RedirectHelper::backWithInput();        }
+            return RedirectHelper::backWithInput();
+        }
 
 
 

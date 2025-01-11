@@ -46,7 +46,8 @@ class CategoryController extends Controller
     {
         $this->checkOwnPermission('categories.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = Category::orderBy('id', 'DESC')->paginate(10);
+        $data['datas'] = Category::where('branch_id', auth()->user()->branch_id)
+            ->orderBy('id', 'DESC')->paginate(10);
         return view('backend.pages.categories.index', $data);
     }
 
@@ -78,6 +79,7 @@ class CategoryController extends Controller
         $request->validate($rules);
         try {
             $row = new Category();
+            $row->branch_id = auth()->user()->branch_id;
             $row->name = $request->name;
 
             if ($row->save()) {
@@ -115,7 +117,8 @@ class CategoryController extends Controller
     {
         $this->checkOwnPermission('categories.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if($data['edited'] = Category::find($id)) {
+        if($data['edited'] = Category::where('branch_id', auth()->user()->branch_id)
+            ->find($id)) {
         return view('backend.pages.categories.edit', $data);
         }else{
             return RedirectHelper::backWithInputFromException();
@@ -132,17 +135,13 @@ class CategoryController extends Controller
     public function update(Request $request, $id)
     {
         $this->checkOwnPermission('categories.edit');
-
-        if ($user = Category::find($id)) {
             $request->validate([
                 'name' => 'required|max:200',
             ]);
             try {
-                if($row = Category::find($id)){
-
-
+                if($row = Category::where('branch_id', auth()->user()->branch_id)
+                    ->find($id)){
                 $row->name = $request->name;
-
                 if ($row->save()) {
                     return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Category Created Successfully');
 
@@ -157,7 +156,7 @@ class CategoryController extends Controller
                 return $e;
                 return RedirectHelper::backWithInputFromException();
             }
-        }
+
     }
 
     /**
@@ -170,7 +169,8 @@ class CategoryController extends Controller
     function destroy($id)
     {
         $this->checkOwnPermission('categories.delete');
-        $deleteData = Category::find($id);
+        $deleteData = Category::where('branch_id', auth()->user()->branch_id)
+            ->find($id);
 
         if (!is_null($deleteData)) {
             if ($deleteData->delete()) {

@@ -16,11 +16,11 @@ use Illuminate\Pagination\Paginator;
 class ReportController extends Controller
 {
     public $pageHeader;
-    public $index_route = "admin.reporst.index";
-    public $create_route = "admin.reporst.create";
-    public $store_route = "admin.reporst.store";
-    public $edit_route = "admin.reporst.edit";
-    public $update_route = "admin.reporst.update";
+    public $index_route = "admin.reports.index";
+    public $create_route = "admin.reports.create";
+    public $store_route = "admin.reports.store";
+    public $edit_route = "admin.reports.edit";
+    public $update_route = "admin.reports.update";
 
     public function __construct()
     {
@@ -29,14 +29,14 @@ class ReportController extends Controller
         $this->pageHeader = [
             'title' => "Costs",
             'sub_title' => "",
-            'plural_name' => "reporst",
+            'plural_name' => "reports",
             'singular_name' => "Cost",
             'index_route' => $this->index_route,
             'create_route' => $this->create_route,
             'store_route' => $this->store_route,
             'edit_route' => $this->edit_route,
             'update_route' => $this->update_route,
-            'base_url' => url('admin/reporst'),
+            'base_url' => url('admin/reports'),
 
         ];
     }
@@ -53,7 +53,8 @@ class ReportController extends Controller
 
         ];
         $nowDhaka = Carbon::now('Asia/Dhaka');
-        $query = Invoice::query();
+        $query = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->query();
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
             $query->whereDate('creation_date', $nowDhaka->toDateString());
         } else {
@@ -73,7 +74,8 @@ class ReportController extends Controller
         $filteredInvoiceIds = $query->pluck('id');
 
 // Calculate refer-related amounts based on the filtered invoice IDs
-        $totalAmount = Cost::whereNotNull('refer_id')
+        $totalAmount = Cost::where('branch_id', auth()->user()->branch_id)
+            ->whereNotNull('refer_id')
             ->whereIn('invoice_id', $filteredInvoiceIds)
             ->sum('amount');
 
@@ -103,7 +105,8 @@ class ReportController extends Controller
             'base_url' => url('admin/references'),
 
         ];
-        $data['datas'] = Invoice::orderBy('id', 'desc')->paginate(20);
+        $data['datas'] = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->orderBy('id', 'desc')->paginate(20);
         return view('backend.pages.reports.references', $data);
     }
     public function categories(Request $request)
@@ -121,7 +124,8 @@ class ReportController extends Controller
         $nowDhaka = Carbon::now('Asia/Dhaka');
 
         // Start the query for invoice lists
-        $query = InvoiceList::with('product.category');
+        $query = InvoiceList::where('branch_id', auth()->user()->branch_id)
+            ->with('product.category');
 
         // Apply date filters if provided in the request
         if (!$request->filled('start_date') && !$request->filled('end_date')) {

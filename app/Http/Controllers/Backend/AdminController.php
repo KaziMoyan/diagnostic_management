@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
+use App\Models\Branch;
 use App\Models\Category;
 use App\Models\Lab;
 use Illuminate\Database\QueryException;
@@ -64,6 +65,7 @@ class AdminController extends Controller
         $this->checkOwnPermission('admins.create');
         $data['pageHeader'] = $this->pageHeader;
         $data['roles'] = Role::all();
+        $data['branches'] = Branch::orderBy('id', 'DESC')->get();
         $data['categories'] = Category::orderBy('id', 'DESC')->get();
         return view('backend.pages.admins.create', $data);
     }
@@ -87,6 +89,7 @@ class AdminController extends Controller
         $request->validate($rules);
         try {
             $user = new Admin();
+            $user->branch_id = $request->branch_id;
             $user->name = $request->name;
             $user->username = $request->username;
             $user->email = $request->email;
@@ -98,13 +101,15 @@ class AdminController extends Controller
                 }
                 foreach ($request->category_ids as $key) {
                     // Check if the record already exists
-                    $existingLab = Lab::where('admin_id', $user->id)
+                    $existingLab = Lab::where('branch_id', auth()->user()->branch_id)
+                        ->where('admin_id', $user->id)
                         ->where('category_id', $key)
                         ->first();
 
                     // If the record does not exist, create a new entry
                     if (!$existingLab) {
                         $lab = new Lab();
+                        $lab->branch_id = auth()->user()->branch_id;
                         $lab->admin_id = $user->id;
                         $lab->category_id = $key;
                         $lab->save();
@@ -148,7 +153,7 @@ class AdminController extends Controller
         $data['roles'] = Role::all();
             $data['isLabCategory'] = \App\Models\Lab::where('admin_id', auth()->id())->pluck('category_id')->toArray();
             $data['categories'] = Category::orderBy('id', 'DESC')->get();
-
+            $data['branches'] = Branch::orderBy('id', 'DESC')->get();
             return view('backend.pages.admins.edit', $data);
         }else{
             return RedirectHelper::backWithInputFromException();
@@ -164,9 +169,10 @@ class AdminController extends Controller
      */
     public function update(Request $request, $id)
     {
+
         $this->checkOwnPermission('admins.edit');
 
-        if ($user = Admin::find($id)) {
+
             $request->validate([
                 'name' => 'required|max:50',
                 'email' => 'required|email|unique:admins,email,' . $id,
@@ -174,40 +180,46 @@ class AdminController extends Controller
                 'password' => 'nullable|min:8|confirmed',
             ]);
             try {
-                $user->name = $request->name;
-                $user->email = $request->email;
-                if ($request->password != null) {
-                    $user->password = Hash::make($request->password);
-                }
+                if ($user = Admin::where('branch_id', auth()->user()->branch_id)
+                    ->find($id)){
+                    $user->branch_id = $request->branch_id;
+                    $user->name = $request->name;
+                    $user->email = $request->email;
+                    if ($request->password != null) {
+                        $user->password = Hash::make($request->password);
+                    }
 
-                $user->roles()->detach();
-                if ($request->roles) {
-                    $user->assignRole($request->roles);
-                }
-                foreach ($request->category_ids as $key) {
-                    // Check if the record already exists
-                    $existingLab = Lab::where('admin_id', $user->id)
-                        ->where('category_id', $key)
-                        ->first();
+                    $user->roles()->detach();
+                    if ($request->roles) {
+                        $user->assignRole($request->roles);
+                    }
+                    foreach ($request->category_ids as $key) {
+                        // Check if the record already exists
+                        $existingLab = Lab::where('branch_id', $request->branch_id)
+                            ->where('admin_id', $user->id)
+                            ->where('category_id', $key)
+                            ->first();
 
-                    // If the record does not exist, create a new entry
-                    if (!$existingLab) {
-                        $lab = new Lab();
-                        $lab->admin_id = $user->id;
-                        $lab->category_id = $key;
-                        $lab->save();
+                        // If the record does not exist, create a new entry
+                        if (!$existingLab) {
+                            $lab = new Lab();
+                            $lab->branch_id = $request->branch_id;
+                            $lab->admin_id = $user->id;
+                            $lab->category_id = $key;
+                            $lab->save();
+                        }
+                    }
+                    if ($user->save()) {
+                        return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Admin Created Successfully');
+
+                    } else {
+                        return RedirectHelper::backWithInput();
                     }
                 }
-                if ($user->save()) {
-                    return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Admin Created Successfully');
-
-                } else {
-                    return RedirectHelper::backWithInput();
-                }
             } catch (QueryException $e) {
+                return $e;
                 return RedirectHelper::backWithInputFromException();
             }
-        }
     }
 
     /**

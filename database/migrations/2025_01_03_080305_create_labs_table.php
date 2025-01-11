@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('labs', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('branch_id');
             $table->unsignedBigInteger('category_id');
             $table->unsignedBigInteger('admin_id');
             $table->timestamps();

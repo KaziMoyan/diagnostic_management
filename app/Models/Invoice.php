@@ -11,6 +11,7 @@ class Invoice extends Model
 
     protected $table = 'invoices';
     protected $fillable = [
+        'branch_id',
         'dr_refer_id',
         'refer_id',
         'invoice_number',
@@ -57,6 +58,11 @@ class Invoice extends Model
     public function isFullyProcessed()
     {
         return $this->invoiceList()->where('status', 'pending')->doesntExist();
+    }
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class, 'branch_id', 'id');
     }
 
 }

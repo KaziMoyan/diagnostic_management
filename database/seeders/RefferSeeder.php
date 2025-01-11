@@ -17,9 +17,9 @@ class RefferSeeder extends Seeder
     public function run()
     {
         $categories = [
-            ['name' => 'Dr murari','designation' => 'hello dr'],
-            ['name' => 'khan','designation' => 'hello dr'],
-            ['name' => 'Dr. Atik','designation' => 'hello dr'],
+            ['branch_id' =>1,'name' => 'Dr murari','designation' => 'hello dr'],
+            ['branch_id' =>1,'name' => 'khan','designation' => 'hello dr'],
+            ['branch_id' =>1,'name' => 'Dr. Atik','designation' => 'hello dr'],
         ];
 
         \DB::table('reefers')->insert($categories);

@@ -14,6 +14,7 @@ return new class extends Migration
     {
         Schema::create('invoice_lists', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('branch_id')->nullable();
             $table->unsignedBigInteger('invoice_id');
             $table->unsignedBigInteger('admin_id');
             $table->foreign('invoice_id')->references('id')->on('invoices');

@@ -62,8 +62,10 @@ class CostController extends Controller
                 $query->where('creation_date', '<=', $request->end_date);
             }
         }
-        $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
-        $data['totalAmount'] = $query->sum('amount');
+        $data['datas'] = $query->where('branch_id', auth()->user()->branch_id)
+            ->orderBy('id', 'desc')->paginate(10);
+        $data['totalAmount'] = $query->where('branch_id', auth()->user()->branch_id)
+            ->sum('amount');
         return view('backend.pages.costs.index', $data);
     }
 
@@ -95,6 +97,7 @@ class CostController extends Controller
         $request->validate($rules);
         try {
             $row = new Cost();
+            $row->branch_id = auth()->user()->branch_id;
             $row->name = $request->name;
             $row->reason = $request->reason;
             $row->amount = $request->amount;
@@ -140,9 +143,10 @@ class CostController extends Controller
     {
         $this->checkOwnPermission('costs.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if($data['edited'] = Cost::find($id)) {
-        return view('backend.pages.costs.edit', $data);
-        }else{
+        if ($data['edited'] = Cost::where('branch_id', auth()->user()->branch_id)
+            ->find($id)) {
+            return view('backend.pages.costs.edit', $data);
+        } else {
             return RedirectHelper::backWithInputFromException();
         }
     }
@@ -158,16 +162,15 @@ class CostController extends Controller
     {
         $this->checkOwnPermission('costs.edit');
 
-        if ($user = Cost::find($id)) {
-            $request->validate([
-                'name' => 'required',
-            ]);
-            try {
-                if($row = Cost::find($id)){
-
-                    $row->name = $request->name;
-                    $row->reason = $request->reason;
-                    $row->amount = $request->amount;
+        $request->validate([
+            'name' => 'required',
+        ]);
+        try {
+            if ($row = Cost::where('branch_id', auth()->user()->branch_id)
+                ->find($id)) {
+                $row->name = $request->name;
+                $row->reason = $request->reason;
+                $row->amount = $request->amount;
 
                 if ($row->save()) {
                     return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Cost Created Successfully');
@@ -175,15 +178,15 @@ class CostController extends Controller
                 } else {
                     return RedirectHelper::backWithInput();
                 }
-                }else{
-                    return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
-
-                }
-            } catch (QueryException $e) {
-                return $e;
-                return RedirectHelper::backWithInputFromException();
+            } else {
+                return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
             }
+
+        } catch (QueryException $e) {
+            return $e;
+            return RedirectHelper::backWithInputFromException();
         }
+
     }
 
     /**
@@ -196,7 +199,8 @@ class CostController extends Controller
     function destroy($id)
     {
         $this->checkOwnPermission('costs.delete');
-        $deleteData = Cost::find($id);
+        $deleteData = Cost::where('branch_id', auth()->user()->branch_id)
+            ->find($id);
 
         if (!is_null($deleteData)) {
             if ($deleteData->delete()) {

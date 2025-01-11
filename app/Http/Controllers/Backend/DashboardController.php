@@ -18,33 +18,41 @@ class DashboardController extends Controller
         $nowDhaka = Carbon::now('Asia/Dhaka');
 
 // Today's total
-        $data['todaysTotal'] = Invoice::whereDate('creation_date', $nowDhaka->toDateString())
+        $data['todaysTotal'] = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->whereDate('creation_date', $nowDhaka->toDateString())
             ->sum('total_amount');
-      $data['todaysCost'] = Cost::whereDate('creation_date', $nowDhaka->toDateString())
+      $data['todaysCost'] = Cost::where('branch_id', auth()->user()->branch_id)
+          ->whereDate('creation_date', $nowDhaka->toDateString())
             ->sum('amount');
 
 // Last month's total
         $lastMonthStart = $nowDhaka->copy()->startOfMonth()->subMonth();
         $lastMonthEnd = $nowDhaka->copy()->subMonth()->endOfMonth();
-        $data['lastMonthTotal'] = Invoice::whereBetween('creation_date', [$lastMonthStart, $lastMonthEnd])
+        $data['lastMonthTotal'] = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->whereBetween('creation_date', [$lastMonthStart, $lastMonthEnd])
             ->sum('total_amount');
- $data['lastMonthCost'] = Cost::whereBetween('creation_date', [$lastMonthStart, $lastMonthEnd])
+ $data['lastMonthCost'] = Cost::where('branch_id', auth()->user()->branch_id)
+     ->whereBetween('creation_date', [$lastMonthStart, $lastMonthEnd])
             ->sum('amount');
 
 // Last week's total
         $lastWeekStart = $nowDhaka->copy()->startOfWeek()->subWeek();
         $lastWeekEnd = $nowDhaka->copy()->startOfWeek()->subDay();
-        $data['lastWeekTotal'] = Invoice::whereBetween('creation_date', [$lastWeekStart, $lastWeekEnd])
+        $data['lastWeekTotal'] = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->whereBetween('creation_date', [$lastWeekStart, $lastWeekEnd])
             ->sum('total_amount');
-        $data['lastWeekCost'] = Cost::whereBetween('creation_date', [$lastWeekStart, $lastWeekEnd])
+        $data['lastWeekCost'] = Cost::where('branch_id', auth()->user()->branch_id)
+            ->whereBetween('creation_date', [$lastWeekStart, $lastWeekEnd])
             ->sum('amount');
 
 // Last year's total
         $lastYearStart = $nowDhaka->copy()->startOfYear()->subYear();
         $lastYearEnd = $nowDhaka->copy()->endOfYear()->subYear();
-        $data['lastYearTotal'] = Invoice::whereBetween('creation_date', [$lastYearStart, $lastYearEnd])
+        $data['lastYearTotal'] = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->whereBetween('creation_date', [$lastYearStart, $lastYearEnd])
             ->sum('total_amount');
-        $data['lastYearCost'] = Cost::whereBetween('creation_date', [$lastYearStart, $lastYearEnd])
+        $data['lastYearCost'] = Cost::where('branch_id', auth()->user()->branch_id)
+            ->whereBetween('creation_date', [$lastYearStart, $lastYearEnd])
             ->sum('amount');
 
 

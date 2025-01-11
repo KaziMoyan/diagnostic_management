@@ -14,6 +14,7 @@ return new class extends Migration
     {
         Schema::create(with(new Admin)->getTable(), function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('branch_id');
             $table->string('name');
             $table->string('email')->unique();
             $table->string('username')->unique();
