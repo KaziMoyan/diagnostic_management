@@ -88,10 +88,10 @@ class InvoiceController extends Controller
      */
     public function generateInvoiceNumber()
     {
-        // Get today's date
-        $today = Carbon::today();
+        // Get today's date in the correct timezone
+        $today = Carbon::now('Asia/Dhaka')->format('Y-m-d');
 
-        // Fetch the latest invoice created today
+        // Fetch the latest invoice created today for the user's branch
         $latestInvoice = Invoice::where('branch_id', auth()->user()->branch_id)
             ->whereDate('creation_date', $today)
             ->latest('created_at')
@@ -100,7 +100,7 @@ class InvoiceController extends Controller
         // Determine the invoice number
         if ($latestInvoice) {
             // Extract the numeric part from the last invoice number and increment it
-            $lastNumber = (int)str_replace('INV-', '', $latestInvoice->invoice_number);
+            $lastNumber = (int)substr($latestInvoice->invoice_number, 4); // Assuming 'INV-' prefix
             $invoiceNumber = 'INV-' . ($lastNumber + 1);
         } else {
             // Start with INV-1 if no invoice exists for today
@@ -109,6 +109,7 @@ class InvoiceController extends Controller
 
         return $invoiceNumber;
     }
+
 
     public function create()
     {
@@ -146,15 +147,7 @@ class InvoiceController extends Controller
 //            'paymentDetails.final_amount' => 'required|numeric',
             ];
             $request->validate($rules);
-            \DB::transaction(function () use ($rules, $request) {
-                // Save order details
-//                $order = Invoice::create([
-//                    'total_amount' => ($rules['paymentDetails']['final_amount']+$rules['paymentDetails']['discount']),
-//                    'due_amount' => ($rules['paymentDetails']['final_amount']+$rules['paymentDetails']['discount'])-$rules['paymentDetails']['paid_amount'],
-//                    'paid_amount' => $rules['paymentDetails']['paid_amount'],
-//                    'discount_amount' => $rules['paymentDetails']['discount'],
-//                ]);
-
+            $invoiceId = \DB::transaction(function () use ($rules, $request) {
                 $row = new Invoice();
                 $row->branch_id = auth()->user()->branch_id;
                 $row->dr_refer_id = $request['customerDetails']['dr_refer_id'];
@@ -194,17 +187,21 @@ class InvoiceController extends Controller
                         'refer_fee' => $product['ref_amount'],
                     ]);
                 }
+//                return response()->json(['invoice_id' => $row->id]);
+                return $row;
             });
-
-
-            return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Invoice Created Successfully');
-
-
-            return RedirectHelper::backWithInput();
-
+//            dd($invoiceId);
+            return response()->json(
+                [
+                    'invoice_id' =>  $invoiceId->id,
+                    'customer_name' =>  $invoiceId->patient_name,
+                ]
+            );
         } catch (QueryException $e) {
             return $e;
-            return RedirectHelper::backWithInputFromException();
+//            return RedirectHelper::backWithInputFromException();
+            return response()->json(['error' => 400]);
+
         }
 
     }

@@ -41,12 +41,12 @@ class SettingController extends Controller
     }
 
 
-    public function edit(Request $request): View
+    public function edit(Request $request)
     {
         $this->checkOwnPermission('settings.edit');
         $data['pageHeader'] = $this->pageHeader;
         $data['edited'] = Setting::where('branch_id', auth()->user()->branch_id)
-            ->all()->pluck('value', 'key');
+            ->pluck('value', 'key');
         return view('backend.pages.settings.edit', $data);
     }
 

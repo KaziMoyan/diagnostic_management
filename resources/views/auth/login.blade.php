@@ -1,47 +1,82 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<!DOCTYPE html>
+<html lang="en">
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Mx Office Login</title>
+    <!-- plugins:css -->
+    @include('backend.layouts.partials.style')
+</head>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+<body class="authentication-bg">
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+<div class="account-pages pt-2 pt-sm-5 pb-4 pb-sm-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-5">
+                <div class="card auth-card">
+                    <div class="card-body px-3 py-5">
+                        <div class="mx-auto mb-4 text-center auth-logo">
+                            <a href="{{ route('admin.home') }}" class="logo-dark">
+                                <img src="{{ asset('backend/assets/images/logo-sm.png') }}" height="30" class="me-1" alt="logo sm">
+                                <img src="{{ asset('backend/assets/images/logo-dark-full.png') }}" height="24" alt="logo dark">
+                            </a>
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+                            <a href="{{ route('admin.home') }}" class="logo-light">
+                                <img src="{{ asset('backend/assets/images/logo-sm.png') }}" height="30" class="me-1" alt="logo sm">
+                                <img src="{{ asset('backend/assets/images/logo-dark-full.png') }}" height="24" alt="logo light">
+                            </a>
+                        </div>
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+                        <h2 class="fw-bold text-center fs-18">Sign In</h2>
+                        <div>
+                            <h4 class="error-message text-danger text-center mt-1 mb-4"></h4>
+                            <h4 class="success-message text-success text-center mt-1 mb-4"></h4>
+                        </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+                        <div class="px-4">
+                            <form  id="data-insert" method="post" action="{{ route('admin.login.submit') }}" class="authentication-form">
+                                @csrf
+                                <div class="mb-3">
+                                    <label class="form-label" for="email">Email</label>
+                                    <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email">
+                                    <x-input-error  :messages="$errors->get('email')" class="mt-2" />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="password">Password</label>
+                                    <input type="text" id="password" name="password" class="form-control input" placeholder="Enter your password">
+                                    <x-input-error :messages="$errors->get('password')" class="mt-2" />
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+                                </div>
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="checkbox-signin">
+                                        <label class="form-check-label" for="checkbox-signin">Remember me</label>
+                                    </div>
+                                </div>
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+                                <div class="mb-1 text-center d-grid">
+                                    <button class="btn btn-primary submit" type="submit">Sign In</button>
+                                </div>
+                            </form>
+
+
+                        </div> <!-- end col -->
+                    </div> <!-- end card-body -->
+                </div> <!-- end card -->
+
+                <p class="mb-0 text-center">New here? <a href="https://mxsolutions.it/product" class="text-reset fw-bold ms-1">Sign Up</a></p>
+
+            </div> <!-- end col -->
+        </div> <!-- end row -->
+    </div>
+</div>
+
+
+<!-- endinject -->
+</body>
+
+</html>

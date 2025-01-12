@@ -18,8 +18,12 @@ class Setting extends Model
 
     public static function set($key, $value)
     {
-        return self::updateOrCreate(['branch_id' => auth()->user()->branch_id],['key' => $key], ['value' => $value]);
+        return self::updateOrCreate(
+            ['branch_id' => auth()->user()->branch_id, 'key' => $key],
+            ['value' => $value]
+        );
     }
+
 
     public function branch()
     {

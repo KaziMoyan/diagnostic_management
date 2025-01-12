@@ -80,5 +80,10 @@
 @endsection
 
 @push('scripts')
-
+    <script>
+        $('#description').summernote({
+            tabsize: 2,
+            height: 400,
+        })
+    </script>
 @endpush

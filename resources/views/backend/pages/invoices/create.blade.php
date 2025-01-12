@@ -242,15 +242,8 @@
                                         </tr>
                                         </tfoot>
                                     </table>
-
-
-
                                     <x-default.button class="float-end mt-2 btn-success btn-store-data">Create</x-default.button>
-
                                 </fieldset>
-
-
-
                         </div>
                     </div>
                 </div>
@@ -459,6 +452,7 @@
                 e.preventDefault();
                 const $button = $(this); // Reference the clicked button
                 $button.prop("disabled", true);
+                setTimeout(() => $button.prop("disabled", false), 3000);
                 // Collect data
                 const products = selectedProducts.map(product => ({
                     product_id: product.product_id, // Assuming `value` holds the product ID
@@ -507,8 +501,22 @@
                         paymentDetails,
                     }),
                     success: function (response) {
-                        alert("Order saved successfully!");
+                        console.log("RES:"+response.invoice_id)
+                        // alert("Order saved successfully!");
+                        if(response.invoice_id){
+                        const invoiceId = response.invoice_id;
+                        const customer_name = response.customer_name;
+                        const invoiceUrl = `{{ route('admin.invoices.pdf-preview', ':id') }}`.replace(':id', invoiceId);
+                        localStorage.removeItem('invoiceMessage');
+                        // Save the message in localStorage
+                        localStorage.setItem('invoiceMessage', `<p class="alert alert-success">"${customer_name}" new invoice is available: <a class="btn btn-danger" href="${invoiceUrl}" target="_blank">Click</a></p>`);
+
                         location.reload();
+                        }
+                        else{
+                            localStorage.setItem('invoiceMessage', `<p class="alert alert-danger">Something Went wrong try again</p>`);
+
+                        }
                     },
                     error: function (error) {
                         alert("Failed to save the order. Please try again.");
@@ -516,6 +524,14 @@
                 });
             });
 
+        });
+
+        $(document).ready(function () {
+            const message = localStorage.getItem('invoiceMessage');
+            if (message) {
+                $('fieldset').prepend(`<div>${message}</div>`);
+                localStorage.removeItem('invoiceMessage'); // Clear the message after displaying it
+            }
         });
 
     </script>

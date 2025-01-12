@@ -99,6 +99,7 @@ class AdminController extends Controller
                 if ($request->roles) {
                     $user->assignRole($request->roles);
                 }
+                if ($request->category_ids){
                 foreach ($request->category_ids as $key) {
                     // Check if the record already exists
                     $existingLab = Lab::where('branch_id', auth()->user()->branch_id)
@@ -114,6 +115,7 @@ class AdminController extends Controller
                         $lab->category_id = $key;
                         $lab->save();
                     }
+                }
                 }
 
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Admin Created Successfully');

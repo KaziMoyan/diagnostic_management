@@ -45,7 +45,33 @@
                 </li>
 
             <li class="menu-title">Components</li>
-            {{--   Role's   --}}
+            {{--   Branch's   --}}
+            @if ( $userGuard->can('branches.index') || $userGuard->can('branches.create') || $userGuard->can('branches.edit') || $userGuard->can('branches.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.branches.create') || Route::is('admin.branches.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarBranch" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarBranch">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> Branch's </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.branches.create') || Route::is('admin.branches.index') ? 'active' : 'collapse' }}"
+                        id="sidebarBranch">
+                        <ul class="nav sub-navbar-nav">
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.branches.create') }}">Create</a>
+                            </li>
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{ route('admin.branches.index') }}">List</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+             {{--   Role's   --}}
             @if ( $userGuard->can('roles.index') || $userGuard->can('roles.create') || $userGuard->can('roles.edit') || $userGuard->can('roles.delete'))
                 <li class="nav-item">
                     <a class="nav-link menu-arrow {{ Route::is('admin.roles.create') || Route::is('admin.roles.index') ? 'active' : 'collapsed' }}"
@@ -70,7 +96,9 @@
                     </div>
                 </li>
             @endif
- {{--   Admin's   --}}
+
+
+            {{--   Admin's   --}}
             @if ( $userGuard->can('admins.index') || $userGuard->can('admins.create') || $userGuard->can('admins.edit') || $userGuard->can('admins.delete'))
                 <li class="nav-item">
                     <a class="nav-link menu-arrow {{ Route::is('admin.admins.create') || Route::is('admin.admins.index') ? 'active' : 'collapsed' }}"

@@ -14,7 +14,7 @@
                 <div class="col-lg-12 grid-margin stretch-card">
                     <div class="card">
                         <div class="card-body">
-                            <h4 class="card-title">Admin's List</h4>
+                            <h4 class="card-title">Role's List</h4>
                             <p class="card-description">
                             </p>
                             <div class="table-responsive">
@@ -41,11 +41,11 @@
 
                                                 @if (Auth::guard('admin')->user()->can('roles.edit'))
                                                     <a href="{{ route($pageHeader['edit_route'],$data->id) }}"
-                                                       class="badge badge-info">Edit</a>
+                                                       class="badge bg-info"><i class="fas fa-pen"></i></a>
                                                 @endif
                                                     @if (Auth::guard('admin')->user()->can('roles.delete'))
 
-                                                    <a href="#" class="badge badge-danger">Delete</a>
+                                                    <a href="#" class="badge bg-danger"><i class="fas fa-trash"></i></a>
                                                 @endif
                                             </td>
                                         </tr>
@@ -71,7 +71,7 @@
 
             </div>
         </div>
-       
+
     </div>
     <!-- main-panel ends -->
 @endsection

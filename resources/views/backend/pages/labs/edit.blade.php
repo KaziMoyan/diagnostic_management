@@ -38,7 +38,7 @@
             </div>
         </div>
         <!-- content-wrapper ends -->
-        
+
         <!-- partial -->
     </div>
 @endsection
@@ -47,7 +47,7 @@
     <script>
         $('#description').summernote({
             tabsize: 2,
-            height: 120,
+            height: 600,
         })
     </script>
 @endpush

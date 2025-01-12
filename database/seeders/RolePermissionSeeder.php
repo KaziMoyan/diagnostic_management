@@ -124,7 +124,20 @@ class RolePermissionSeeder extends Seeder
                     'categories.edit',
                     'categories.delete',
                 ]
-            ],  //             employees
+            ],
+
+            //             branches
+            [
+                'group_name' => 'branches',
+                'permissions' => [
+                    'branches.index',
+                    'branches.create',
+                    'branches.edit',
+                    'branches.delete',
+                ]
+            ],
+
+            //             employees
             [
                 'group_name' => 'employees',
                 'permissions' => [
