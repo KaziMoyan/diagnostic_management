@@ -98,13 +98,7 @@
                         <!-- item-->
                         <h6 class="dropdown-header">Welcome {{ auth()->user()->name }}!</h6>
 
-                        <a class="dropdown-item" href="https://mxsolutions.it/">
-                            <i class="bx bx-message-dots text-muted fs-18 align-middle me-1"></i><span class="align-middle">MX Office</span>
-                        </a>
 
-                        <a class="dropdown-item" href="https://mxsolutions.it/product">
-                            <i class="bx bx-wallet text-muted fs-18 align-middle me-1"></i><span class="align-middle">Products</span>
-                        </a>
 
 
                         <div class="dropdown-divider my-1"></div>

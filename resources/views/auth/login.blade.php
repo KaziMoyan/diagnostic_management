@@ -68,7 +68,6 @@
                     </div> <!-- end card-body -->
                 </div> <!-- end card -->
 
-                <p class="mb-0 text-center">New here? <a href="https://mxsolutions.it/product" class="text-reset fw-bold ms-1">Sign Up</a></p>
 
             </div> <!-- end col -->
         </div> <!-- end row -->
