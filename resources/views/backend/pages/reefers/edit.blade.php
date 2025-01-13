@@ -1,6 +1,6 @@
 @extends('backend.layouts.master')
 @section('title')
-    List of Account
+    Edit {{ $pageHeader['title'] }}
 @endsection
 @push('styles')
 
@@ -58,7 +58,7 @@
             </div>
         </div>
         <!-- content-wrapper ends -->
-        
+
         <!-- partial -->
     </div>
 @endsection

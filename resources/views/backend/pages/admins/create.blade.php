@@ -14,7 +14,7 @@
                 <div class="col-lg-12">
                     <div class="card">
                         <div class="card-body">
-                            <h4 class="card-title">Create New Admin</h4>
+                            <h4 class="card-title">Create New {{ $pageHeader['title'] }}</h4>
                             @include('backend.layouts.partials.message')
 
                             <form class="cmxform" method="post" action="{{ route($pageHeader['store_route']) }}">
@@ -60,7 +60,7 @@
                                         </select>
                                     </div>
                                     <div class="form-group">
-                                        <label>branch<strong class="text-danger"></strong></label>
+                                        <label>Branch<strong class="text-danger">*</strong></label>
                                         <select class="form-control" id="branch_id" name="branch_id" >
                                             <option value="">Choose branch</option>
                                             @foreach ($branches as $item)
@@ -91,7 +91,7 @@
             </div>
         </div>
         <!-- content-wrapper ends -->
-       
+
         <!-- partial -->
     </div>
 @endsection

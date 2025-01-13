@@ -1,6 +1,6 @@
 @extends('backend.layouts.master')
 @section('title')
-    List of Admins
+    List of {{ $pageHeader['title'] }}'s
 @endsection
 @push('styles')
 
@@ -14,7 +14,7 @@
                 <div class="col-lg-12 grid-margin stretch-card">
                     <div class="card">
                         <div class="card-body">
-                            <h4 class="card-title">Admin's List</h4>
+                            <h4 class="card-title">{{ $pageHeader['title'] }}   's List</h4>
                             <p class="card-description">
                                 @include('backend.layouts.partials.message')
                             </p>
@@ -65,7 +65,7 @@
 
             </div>
         </div>
-       
+
     </div>
     <!-- main-panel ends -->
 @endsection

@@ -1,6 +1,6 @@
 @extends('backend.layouts.master')
 @section('title')
-    List of Account
+    Preview {{ $pageHeader['title'] }}
 @endsection
 @push('styles')
 

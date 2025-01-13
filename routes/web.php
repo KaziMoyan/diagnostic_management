@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Backend\AccountController;
 use App\Http\Controllers\Backend\AdminController;
 use App\Http\Controllers\Backend\ApiController;
 use App\Http\Controllers\Backend\Auth\AuthenticatedSessionController;
@@ -8,7 +7,6 @@ use App\Http\Controllers\Backend\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Backend\BranchController;
 use App\Http\Controllers\Backend\CategoryController;
 use App\Http\Controllers\Backend\CostController;
-use App\Http\Controllers\Backend\CrudGeneratorController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\EmployeeController;
 use App\Http\Controllers\Backend\InvoiceController;
@@ -20,7 +18,6 @@ use App\Http\Controllers\Backend\ReportController;
 use App\Http\Controllers\Backend\RolesController;
 use App\Http\Controllers\Backend\UserController;
 use App\Http\Controllers\Backend\SettingController;
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -75,7 +72,6 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::delete('/settings', [SettingController::class, 'destroy'])->name('settings.destroy');
 
     //    Accounts
-    Route::resource('accounts', AccountController::class, ['names' => 'accounts']);
     Route::resource('branches', BranchController::class, ['names' => 'branches']);
     Route::resource('categories', CategoryController::class, ['names' => 'categories']);
     Route::resource('products', ProductController::class, ['names' => 'products']);

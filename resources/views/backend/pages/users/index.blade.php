@@ -1,6 +1,6 @@
 @extends('backend.layouts.master')
 @section('title')
-    Home
+    {{ $pageHeader['title'] }}
 @endsection
 @push('styles')
 
@@ -62,7 +62,7 @@
 
             </div>
         </div>
-        
+
     </div>
     <!-- main-panel ends -->
 @endsection

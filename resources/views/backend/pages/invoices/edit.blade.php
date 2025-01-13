@@ -1,6 +1,6 @@
 @extends('backend.layouts.master')
 @section('title')
-     {{ $pageHeader['title'] }}
+    Edit {{ $pageHeader['title'] }}
 @endsection
 @push('styles')
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
@@ -253,7 +253,7 @@
             </div>
         </div>
         <!-- content-wrapper ends -->
-        
+
         <!-- partial -->
     </div>
 @endsection

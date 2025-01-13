@@ -20,15 +20,15 @@
                 <div class="card auth-card">
                     <div class="card-body px-3 py-5">
                         <div class="mx-auto mb-4 text-center auth-logo">
-                            <a href="{{ route('admin.home') }}" class="logo-dark">
-                                <img src="{{ asset('backend/assets/images/logo-sm.png') }}" height="30" class="me-1" alt="logo sm">
-                                <img src="{{ asset('backend/assets/images/logo-dark-full.png') }}" height="24" alt="logo dark">
-                            </a>
+                            {{--                            <a href="{{ route('admin.home') }}" class="logo-dark">--}}
+                            {{--                                <img src="{{ asset('backend/assets/images/logo-sm.png') }}" height="30" class="me-1" alt="logo sm">--}}
+                            {{--                                <img src="{{ asset('backend/assets/images/logo-dark-full.png') }}" height="24" alt="logo dark">--}}
+                            {{--                            </a>--}}
 
-                            <a href="{{ route('admin.home') }}" class="logo-light">
-                                <img src="{{ asset('backend/assets/images/logo-sm.png') }}" height="30" class="me-1" alt="logo sm">
-                                <img src="{{ asset('backend/assets/images/logo-dark-full.png') }}" height="24" alt="logo light">
-                            </a>
+                            {{--                            <a href="{{ route('admin.home') }}" class="logo-light">--}}
+                            {{--                                <img src="{{ asset('backend/assets/images/logo-sm.png') }}" height="30" class="me-1" alt="logo sm">--}}
+                            {{--                                <img src="{{ asset('backend/assets/images/logo-dark-full.png') }}" height="24" alt="logo light">--}}
+                            {{--                            </a>--}}
                         </div>
 
                         <h2 class="fw-bold text-center fs-18">Sign In</h2>

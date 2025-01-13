@@ -1,6 +1,6 @@
 @extends('backend.layouts.master')
 @section('title')
-    Create New Account
+    Create New {{ $pageHeader['title'] }}
 @endsection
 @push('styles')
 

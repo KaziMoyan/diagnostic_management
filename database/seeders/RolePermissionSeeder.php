@@ -68,17 +68,6 @@ class RolePermissionSeeder extends Seeder
                     'settings.edit',
                 ]
             ],
-            // accounts Permissions
-            [
-                'group_name' => 'accounts',
-                'permissions' => [
-                    'accounts.create',
-                    'accounts.index',
-                    'accounts.edit',
-                    'accounts.delete',
-                ]
-            ],
-
 
 
 
@@ -179,6 +168,13 @@ class RolePermissionSeeder extends Seeder
                     'labs.create',
                     'labs.edit',
                     'labs.delete',
+                ]
+            ],
+ //            labs
+            [
+                'group_name' => 'reports',
+                'permissions' => [
+                    'reports.index',
                 ]
             ],
 

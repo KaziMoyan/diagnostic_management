@@ -1,6 +1,6 @@
 @extends('backend.layouts.master')
 @section('title')
-    Manage Admin
+    Manage {{ $pageHeader['title'] }}
 @endsection
 @push('styles')
     <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
@@ -97,7 +97,7 @@
             </div>
         </div>
         <!-- content-wrapper ends -->
-        
+
         <!-- partial -->
     </div>
 @endsection
