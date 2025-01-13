@@ -53,8 +53,7 @@ class ReportController extends Controller
 
         ];
         $nowDhaka = Carbon::now('Asia/Dhaka');
-        $query = Invoice::where('branch_id', auth()->user()->branch_id)
-            ->query();
+        $query = Invoice::query();
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
             $query->whereDate('creation_date', $nowDhaka->toDateString());
         } else {
@@ -66,7 +65,7 @@ class ReportController extends Controller
                 $query->where('creation_date', '<=', $request->end_date);
             }
         }
-
+$query = $query->where('branch_id', auth()->user()->branch_id);
 // Paginate results
         $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
 
@@ -124,8 +123,7 @@ class ReportController extends Controller
         $nowDhaka = Carbon::now('Asia/Dhaka');
 
         // Start the query for invoice lists
-        $query = InvoiceList::where('branch_id', auth()->user()->branch_id)
-            ->with('product.category');
+        $query = InvoiceList::with('product.category');
 
         // Apply date filters if provided in the request
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
@@ -142,7 +140,8 @@ class ReportController extends Controller
             }
         }
 
-        $invoiceLists = $query->get();
+        $invoiceLists = $query->where('branch_id', auth()->user()->branch_id)
+            ->get();
 
         $data['datas'] = $invoiceLists->groupBy(function ($invoiceList) {
             return $invoiceList->product->category->name; // Group by category name (or use category_id)
