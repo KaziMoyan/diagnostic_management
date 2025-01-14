@@ -53,7 +53,7 @@
         }
         .details th, .details td, .tests th, .tests td {
             border: 1px solid black;
-            padding: 8px;
+            padding: 4px;
             text-align: left;
             font-size: 12px;
         }
@@ -138,24 +138,35 @@
     <tr>
         <td>{{ $key+1 }}</td>
         <td>{{ $item->product->name }}</td>
-        <td>{{ $item->price }}</td>
+        <td style="text-align: right;">{{ $item->price }}</td>
     </tr>
     @endforeach
     </tbody>
-    <tfoot>
+    <tfoot style="margin-top: 20px;">
     <tr>
-        <th colspan="2" style="text-align: right;">Total Amount</th>
-        <th>{{ $invoice->total_amount+$invoice->discount_amount }}</th>
+        <td colspan="3" style="height: 10px; border: none;"></td>
     </tr>
     <tr>
-        <th colspan="2" style="text-align: right;">Discount [-]</th>
-        <th>{{ $invoice->discount_amount }}</th>
+        <td  style="height: 10px; border: none;"></td>
+        <th style="text-align: right;">Total Amount</th>
+        <th style="text-align: right;">{{ $invoice->total_amount+$invoice->discount_amount }}</th>
     </tr>
     <tr>
-        <th colspan="2" style="text-align: right;">Due</th>
-        <th>{{ $invoice->due_amount }}</th>
+        <td  style="height: 10px; border: none;"></td>
+        <th style="text-align: right;">Discount [-]</th>
+        <th style="text-align: right;">{{ $invoice->discount_amount }}</th>
+    </tr>
+    <tr>
+        <td  style="height: 10px; border: none;"></td>
+        <th style="text-align: right;">Due</th>
+        <th style="text-align: right;">{{ $invoice->due_amount }}</th>
     </tr>
     </tfoot>
 </table>
+
+
+<img style="width: 80px; float: right;" src="data:image/png;base64,{{ $qrcode }}" alt="QR Code">
+
+
 </body>
 </html>

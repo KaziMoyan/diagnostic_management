@@ -31,6 +31,11 @@
                                         <input type="date" name="end_date" id="end_date" class="form-control"
                                                value="{{ request('end_date') }}">
                                     </div>
+                                    <div class="col-md-3">
+                                        <label for="end_date">Invoice:</label>
+                                        <input type="text" name="invoice_number" id="invoice_number" class="form-control"
+                                               value="{{ request('invoice_number') }}">
+                                    </div>
                                     <div class="col-md-3 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
                                         <a href="{{ route('admin.invoices.index') }}" class="btn btn-secondary ms-2">Reset</a>

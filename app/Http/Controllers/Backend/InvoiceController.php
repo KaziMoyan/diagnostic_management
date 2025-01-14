@@ -8,6 +8,8 @@ use App\Models\Invoice;
 use App\Models\InvoiceList;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
+use Endroid\QrCode\QrCode;
+use Endroid\QrCode\Writer\PngWriter;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -62,6 +64,9 @@ class InvoiceController extends Controller
             } elseif ($request->filled('end_date')) {
                 $query->where('creation_date', '<=', $request->end_date);
             }
+        }
+        if ($request->filled('invoice_number')) {
+            $query->where('invoice_number', $request->invoice_number);
         }
         $totalCollection = $query->where('branch_id', auth()->user()->branch_id)
             ->sum('total_amount');
@@ -360,6 +365,15 @@ class InvoiceController extends Controller
     {
         $data['invoice'] = Invoice::where('branch_id', auth()->user()->branch_id)
             ->find($id);
+        $text = "Hello World";
+        $qrCode = new QrCode($data['invoice']->id);
+
+        $writer = new PngWriter();
+        $result = $writer->write($qrCode);
+        $data['qrcode'] = base64_encode($result->getString());
+
+
+
         return Pdf::loadView('backend.pages.invoices.invoice-pdf', $data)->stream('preview.pdf');
     }
     public function reportPdfPreview($id)
