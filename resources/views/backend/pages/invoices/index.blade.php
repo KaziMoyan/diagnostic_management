@@ -33,7 +33,7 @@
                                     </div>
                                     <div class="col-md-3">
                                         <label for="end_date">Invoice:</label>
-                                        <input type="text" name="invoice_number" id="invoice_number" class="form-control"
+                                        <input type="text" name="invoice_number" value="INV-" id="invoice_number" class="form-control"
                                                value="{{ request('invoice_number') }}">
                                     </div>
                                     <div class="col-md-3 d-flex align-items-end">
