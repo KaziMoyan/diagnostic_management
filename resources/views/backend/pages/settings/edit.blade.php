@@ -13,7 +13,7 @@
                 <div class="col-lg-12">
                     <div class="card">
                         <div class="card-body">
-                            <h4 class="card-title">Modify  Information</h4>
+                            <h4 class="card-title">Modify Information</h4>
                             @include('backend.layouts.partials.message')
 
                             <form method="post"
@@ -23,36 +23,52 @@
                                 <fieldset>
                                     <div class="form-group">
                                         <label for="company_name">Company Name</label>
-                                        <input type="text" name="company_name" id="company_name" value="{{ $edited['company_name'] ?? '' }}" class="form-control">
+                                        <input type="text" name="company_name" id="company_name"
+                                               value="{{ $edited['company_name'] ?? '' }}" class="form-control">
                                     </div>
 
                                     <div class="form-group">
                                         <label for="logo">Logo</label>
                                         <input type="file" name="logo" id="logo" class="form-control">
                                         @if(isset($edited['logo']))
-                                            <img src="{{ asset('images/' . $edited['logo']) }}" alt="Logo" style="max-height: 100px;">
+                                            <img src="{{ asset('images/' . $edited['logo']) }}" alt="Logo"
+                                                 style="max-height: 100px;">
                                         @endif
                                     </div>
 
                                     <div class="form-group">
                                         <label for="email">Email</label>
-                                        <input type="email" name="email" id="email" value="{{ $edited['email'] ?? '' }}" class="form-control">
+                                        <input type="email" name="email" id="email" value="{{ $edited['email'] ?? '' }}"
+                                               class="form-control">
                                     </div>
 
                                     <div class="form-group">
                                         <label for="phone_one">Phone One</label>
-                                        <input type="text" name="phone_one" id="phone_one" value="{{ $edited['phone_one'] ?? '' }}" class="form-control">
+                                        <input type="text" name="phone_one" id="phone_one"
+                                               value="{{ $edited['phone_one'] ?? '' }}" class="form-control">
                                     </div>
 
                                     <div class="form-group">
                                         <label for="phone_two">Phone Two</label>
-                                        <input type="text" name="phone_two" id="phone_two" value="{{ $edited['phone_two'] ?? '' }}"
+                                        <input type="text" name="phone_two" id="phone_two"
+                                               value="{{ $edited['phone_two'] ?? '' }}"
                                                class="form-control">
                                     </div>
 
                                     <div class="form-group">
                                         <label for="address">Address</label>
-                                        <textarea name="address" id="address" class="form-control">{{ $edited['address'] ?? '' }}</textarea>
+                                        <textarea name="address" id="address"
+                                                  class="form-control">{{ $edited['address'] ?? '' }}</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="footer_invoice">Footer Invoice</label>
+                                        <textarea name="footer_invoice" id="footer_invoice"
+                                                  class="form-control">{{ $edited['footer_invoice'] ?? '' }}</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="footer_test_report">Footer Test Report</label>
+                                        <textarea name="footer_test_report" id="footer_test_report"
+                                                  class="form-control">{{ $edited['footer_test_report'] ?? '' }}</textarea>
                                     </div>
 
                                     <x-default.button class="float-end mt-2 btn-success">Update</x-default.button>
@@ -65,11 +81,21 @@
             </div>
         </div>
         <!-- content-wrapper ends -->
-        
+
         <!-- partial -->
     </div>
 @endsection
 
 @push('scripts')
-
+    @push('scripts')
+        <script>
+            $('#footer_invoice').summernote({
+                tabsize: 2,
+                height: 150,
+            })
+            $('#footer_test_report').summernote({
+                tabsize: 2,
+                height: 150,
+            })
+        </script>
 @endpush

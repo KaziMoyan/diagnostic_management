@@ -53,6 +53,9 @@
     </tr>
 </table>
 {!! $invoice->test_report !!}
+<br>
+<hr>
+{!! \App\Models\Setting::get('footer_test_report') !!}
 
 <div class="footer">
     <div class="footer-card">

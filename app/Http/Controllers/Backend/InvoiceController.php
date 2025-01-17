@@ -317,15 +317,22 @@ class InvoiceController extends Controller
                         [
                             'branch_id' => auth()->user()->branch_id,
                             'invoice_id' => $row->id,
-                            'product_id' => $product['product_id'], // Match condition
+                            'admin_id' => auth()->id(),
+                            'product_id' => $product['product_id'],
                         ],
                         [
-                            'price' => $product['price'],         // Fields to update or insert
+                            'price' => $product['price'],
                             'refer_fee' => $product['ref_amount'],
                         ]
                     );
                 }
 
+                $productIdsInRequest = collect($request['products'])->pluck('product_id')->toArray();
+
+                InvoiceList::where('invoice_id', $row->id)
+                    ->whereNotIn('product_id', $productIdsInRequest)
+                    ->where('status',InvoiceList::$statusArray[0])
+                    ->delete();
             });
 
 

@@ -21,9 +21,9 @@ class ExtractSubdomain
         $subdomain = explode('.', $request->getHost())[0];
 
         // Load subdomain configuration
-        $subdomainsConfig = config('subdomain.subdomains');
+        $subdomainsConfig = config('subdomain');
         $defaultConfig = config('subdomain.default');
-
+//dd($subdomainsConfig);
         // Check if subdomain exists in the configuration
         if (array_key_exists($subdomain, $subdomainsConfig)) {
             $dbConfig = $subdomainsConfig[$subdomain];

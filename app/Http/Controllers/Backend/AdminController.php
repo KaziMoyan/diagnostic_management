@@ -91,7 +91,7 @@ class AdminController extends Controller
             $user = new Admin();
             $user->branch_id = $request->branch_id;
             $user->name = $request->name;
-            $user->username = $request->username;
+            $user->username = $request->username.$request->branch_id;
             $user->email = $request->email;
             $user->password = Hash::make($request->password);
 

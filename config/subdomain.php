@@ -1,11 +1,11 @@
 <?php
 
 return [
-    'subdomains' => [
+    'bor' => [
         'diagnostic1' => [
-            'database' => 'client1_db',
-            'username' => 'client1_user',
-            'password' => 'client1_pass',
+            'database' => 'dreammak_bho',
+            'username' => 'dreammak_bho',
+            'password' => 'dreammak_bho',
             'host' => '127.0.0.1',
         ],
         'diagnostic2' => [

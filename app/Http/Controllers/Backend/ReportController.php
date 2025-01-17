@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Cost;
 use App\Models\Invoice;
 use App\Models\InvoiceList;
+use App\Models\Reefer;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -93,7 +94,7 @@ $query = $query->where('branch_id', auth()->user()->branch_id);
         return view('backend.pages.reports.collections', $data);
     }
 
-    public function references()
+    public function references(Request $request)
     {
         $this->checkOwnPermission('admins.index');
         $data['pageHeader'] = [
@@ -104,8 +105,13 @@ $query = $query->where('branch_id', auth()->user()->branch_id);
             'base_url' => url('admin/references'),
 
         ];
-        $data['datas'] = Invoice::where('branch_id', auth()->user()->branch_id)
-            ->orderBy('id', 'desc')->paginate(20);
+        $data['reffers'] = Reefer::where('branch_id', auth()->user()->branch_id)
+            ->get();
+
+      $data['datas']  =  Invoice::with('reeferDr','reeferBy','costs')->where('branch_id', auth()->user()->branch_id)
+          ->where('refer_id',$request->refer_id)
+          ->paginate(10);
+
         return view('backend.pages.reports.references', $data);
     }
     public function categories(Request $request)

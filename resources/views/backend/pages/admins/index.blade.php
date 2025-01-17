@@ -1,6 +1,7 @@
 @extends('backend.layouts.master')
 @section('title')
     List of {{ $pageHeader['title'] }}'s
+
 @endsection
 @push('styles')
 
@@ -25,7 +26,7 @@
                                         <th>#</th>
                                         <th>Name</th>
                                         <th>Email</th>
-                                        <th>Role</th>
+                                        <th>Branch</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -34,12 +35,13 @@
                                     <tr id="table-data{{ $item->id }}">
                                         <td>{{ $loop->index + 1 }}</td>
                                         <td>{{ $item->name }}</td>
+                                        <td>{{ $item->email }}</td>
+                                        <td>{{ $item->branch->name }}</td>
                                         <td>
                                             @foreach ($item->roles as $role)
                                                 <span class="badge bg-success">{{ $role->name }}</span>
                                             @endforeach
                                         </td>
-                                        <td>{{ $item->email }}</td>
                                         <td>
                                             <a href="{{ route($pageHeader['edit_route'],$item->id) }}" class="badge bg-info">Edit</a>
                                             <a href="" class="badge bg-danger">Delete</a>

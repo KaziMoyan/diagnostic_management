@@ -87,7 +87,9 @@
         <p style="margin: 0; font-size: 12px;">Email: {{ \App\Models\Setting::get('email') }}</p>
     </div>
 </div>
-<hr style="background-color: black; margin-top: 2px;">
+<hr style="background-color: black; margin-top: 3px;">
+    <img style="width: 80px; float: right;" src="data:image/png;base64,{{ $qrcode }}" alt="QR Code">
+
 <div class="title">Money Receipt</div>
 <table class="details">
     <tr>
@@ -165,8 +167,7 @@
 </table>
 
 
-<img style="width: 80px; float: right;" src="data:image/png;base64,{{ $qrcode }}" alt="QR Code">
-
-
+<hr>
+{!! \App\Models\Setting::get('footer_invoice') !!}
 </body>
 </html>

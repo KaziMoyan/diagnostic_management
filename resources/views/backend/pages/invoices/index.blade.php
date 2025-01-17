@@ -1,6 +1,9 @@
 @extends('backend.layouts.master')
 @section('title')
     List of {{ $pageHeader['title'] }}
+    @php
+        $userGuard = Auth::guard('admin')->user();
+    @endphp
 @endsection
 @push('styles')
 
@@ -16,7 +19,7 @@
                         <div class="card-body">
                             <h4 class="card-title">{{ $pageHeader['title'] }}'s List</h4>
                             <p class="card-description">
-                            @include('backend.layouts.partials.message')
+                                @include('backend.layouts.partials.message')
 
                             </p>
                             <form action="{{ route('admin.invoices.index') }}" method="GET" class="mb-4">
@@ -33,7 +36,8 @@
                                     </div>
                                     <div class="col-md-3">
                                         <label for="end_date">Invoice:</label>
-                                        <input type="text" name="invoice_number" value="INV-" id="invoice_number" class="form-control"
+                                        <input type="text" name="invoice_number" value="INV-" id="invoice_number"
+                                               class="form-control"
                                                value="{{ request('invoice_number') }}">
                                     </div>
                                     <div class="col-md-3 d-flex align-items-end">
@@ -69,7 +73,9 @@
                                             <td>{{ $item->invoice_number }}</td>
                                             <td>{{ $item->patient_name ?? 'NA'}}</td>
                                             <td>{{ $item->reeferDr->name ?? 'NA' }}</td>
-                                            <td>{{ $item->reeferBy->name ?? 'NA' }} ({{ $item->refer_fee_total - ($item->costs->sum('amount')) }})</td>
+                                            <td>{{ $item->reeferBy->name ?? 'NA' }}
+                                                ({{ $item->refer_fee_total - ($item->costs->sum('amount')) }})
+                                            </td>
                                             <td>{{ $item->total_amount }}</td>
                                             <td>{{ $item->due_amount }}</td>
                                             <td>
@@ -84,15 +90,21 @@
                                                 </span>
                                             </td>
                                             <td>
+                                                @if ( $userGuard->can('invoices.edit'))
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
                                                    class="badge bg-info"><i class="fas fa-pen"></i></a>
-                                                <a target="_blank" href="{{ route('admin.invoices.pdf-preview',$item->id) }}"
+                                                @endif
+                                                <a target="_blank"
+                                                   href="{{ route('admin.invoices.pdf-preview',$item->id) }}"
                                                    class="badge bg-danger"><i class="fas fa-file-pdf"></i></a>
                                                 <a href="{{ route('admin.invoices.show',$item->id) }}"
                                                    class="badge bg-success"><i class="fas fa-eye"></i></a>
-                                                <a class="badge bg-danger" href="javascript:void(0)"
-                                                   onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')"><i
-                                                        class="fas fa-trash"></i></a>
+                                                @if ( $userGuard->can('invoices.delete'))
+                                                    <a class="badge bg-danger" href="javascript:void(0)"
+                                                       onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')"><i
+                                                            class="fas fa-trash"></i></a>
+                                                @endif
+
                                             </td>
                                         </tr>
                                     @empty

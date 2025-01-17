@@ -18,18 +18,20 @@
                             <form action="" method="GET" class="mb-4">
                                 <div class="row">
                                     <div class="col-md-3">
-                                        <label for="start_date">Status:</label>
-                                        <select class="form-control" name="status" id="">
+                                        <label for="start_date">Refer by:</label>
+                                        <select class="form-control" name="refer_id" id="">
                                             <option value="">Choose</option>
-                                            @foreach(\App\Models\InvoiceList::$statusArray as $item)
-                                            <option value="{{ $item }}">{{ $item }}</option>
+                                            @foreach($reffers as $item)
+                                                <option
+                                                    @selected(old('refer_id', request('refer_id')) == $item->id) value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select>
 
                                     </div>
                                     <div class="col-md-3 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
-                                        <a href="{{ route('admin.costs.index') }}" class="btn btn-secondary ms-2">Reset</a>
+                                        <a href="{{ route('admin.reports.references') }}"
+                                           class="btn btn-secondary ms-2">Reset</a>
                                     </div>
                                 </div>
                             </form>
@@ -40,8 +42,9 @@
                                 <table class="table table-striped mt-3">
                                     <thead>
                                     <tr>
-                                        <th>Test Name</th>
-                                        <th>Id | Invoice</th>
+                                        <th>Invoice</th>
+                                        <th>Refer By</th>
+                                        <th>Dr</th>
                                         <th>Patient Name</th>
                                         <th>Status</th>
                                     </tr>
@@ -49,9 +52,18 @@
                                     <tbody>
                                     @foreach($datas as $item)
                                         <tr>
-                                            <td>{{ $item->product->name ?? 'N/A }}</td>
-                                            <td>{{ $item->invoice->id }} | {{ $item->invoice->invoice_number }}</td>
-                                            <td>{{ $item->invoice->patient_name }}</td>
+                                            <td>{{ $item->id }} | {{ $item->invoice_number }}</td>
+                                            <td>{{ $item->reeferBy->name ?? 'n/a' }}</td>
+                                            <td>{{ $item->reeferDr->name ?? 'n/a' }}</td>
+                                            <td>{{ $item->patient_name }}</td>
+                                            <td>
+                                                @if($item->refer_fee_total - ($item->costs->sum('amount'))>0)
+                                                    <strong class="badge bg-danger">Pending</strong>
+                                                    <a class="badge bg-info" href="{{ route('admin.invoices.show',$item->id) }}"><i class="fas fa-pen"></i></a>
+                                                @else
+                                                    <strong class="badge bg-info">Paid</strong>
+                                                @endif
+                                            </td>
 
                                         </tr>
                                     @endforeach
@@ -67,7 +79,7 @@
 
             </div>
         </div>
-        
+
     </div>
     <!-- main-panel ends -->
 @endsection

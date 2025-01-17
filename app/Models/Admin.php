@@ -77,4 +77,10 @@ class Admin extends Authenticatable
         }
         return $hasPermission;
     }
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class, 'branch_id', 'id');
+    }
+
 }

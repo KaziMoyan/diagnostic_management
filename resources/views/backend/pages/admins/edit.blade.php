@@ -42,9 +42,9 @@
                                         @enderror
                                     </div>
                                     <div class="form-group">
-                                        <label>branch<strong class="text-danger"></strong></label>
+                                        <label>Branch<strong class="text-danger"></strong></label>
                                         <select class="form-control" id="branch_id" name="branch_id" >
-                                            <option value="">Choose branch</option>
+                                            <option value="" >Choose branch</option>
                                             @foreach ($branches as $item)
                                                 <option @selected($edited->branch_id==$item->id) value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach

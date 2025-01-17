@@ -293,14 +293,14 @@
                         id="sidebarCost">
                         <ul class="nav sub-navbar-nav">
                             @if ($userGuard->can('costs.create'))
-                            <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.costs.create') }}">Create</a>
-                            </li>
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link" href="{{ route('admin.costs.create') }}">Create</a>
+                                </li>
                             @endif
-                                @if ($userGuard->can('costs.index'))
-                            <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.costs.index') }}">List</a>
-                            </li>
+                            @if ($userGuard->can('costs.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link" href="{{ route('admin.costs.index') }}">List</a>
+                                </li>
                             @endif
                         </ul>
                     </div>
@@ -327,10 +327,10 @@
                             {{--                                <a class="sub-nav-link" href="{{ route('admin.labs.create') }}">Create</a>--}}
                             {{--                            </li>--}}
                             @if ($userGuard->can('labs.index'))
-                            <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.labs.index') }}">List</a>
-                            </li>
-                                @endif
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link" href="{{ route('admin.labs.index') }}">List</a>
+                                </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
@@ -353,13 +353,20 @@
                         id="sidebarReport">
                         <ul class="nav sub-navbar-nav">
                             @if ($userGuard->can('reports.index'))
-                            <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.reports.collections') }}">Collections</a>
-                            </li>
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.reports.collections') }}">Collections</a>
+                                </li>
 
-                            <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.reports.categories') }}">Categories</a>
-                            </li>
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.reports.categories') }}">Categories</a>
+                                </li>
+
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.reports.references') }}">Reference</a>
+                                </li>
                             @endif
 
                         </ul>
