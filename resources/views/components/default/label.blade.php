@@ -1,3 +1,3 @@
-<label {{ $attributes->merge(['required' => $required,'for' => $for]) }}>
+<label {{ $attributes->merge(['for' => $for]) }}>
     {{ $slot }}
 </label>

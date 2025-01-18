@@ -44,7 +44,7 @@ class ReportController extends Controller
 
     public function collections(Request $request)
     {
-        $this->checkOwnPermission('admins.index');
+        $this->checkOwnPermission('reports.index');
         $data['pageHeader'] = [
             'title' => "Collections",
             'sub_title' => "",
@@ -96,7 +96,7 @@ $query = $query->where('branch_id', auth()->user()->branch_id);
 
     public function references(Request $request)
     {
-        $this->checkOwnPermission('admins.index');
+        $this->checkOwnPermission('reports.index');
         $data['pageHeader'] = [
             'title' => "References",
             'sub_title' => "",
@@ -116,7 +116,7 @@ $query = $query->where('branch_id', auth()->user()->branch_id);
     }
     public function categories(Request $request)
     {
-        $this->checkOwnPermission('admins.index');
+        $this->checkOwnPermission('reports.index');
         $data['pageHeader'] = [
             'title' => "Categories",
             'sub_title' => "",

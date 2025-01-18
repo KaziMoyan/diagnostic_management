@@ -105,7 +105,7 @@ class CostController extends Controller
             $row->refer_id = $request->refer_id ?? null;
             $row->account_details = $request->account_details ?? null;
             $row->account_type = $request->account_type ?? null;
-            $row->payment_type = $request->payment_type;
+            $row->payment_type = $request->payment_type ?? Cost::$paymentArray[0];
             $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
 
             if ($row->save()) {

@@ -9,7 +9,7 @@ class Cost extends Model
 {
     use HasFactory;
 
-
+    public static $paymentArray = ['Cash'];
     public function branch()
     {
         return $this->belongsTo(Branch::class, 'branch_id', 'id');
