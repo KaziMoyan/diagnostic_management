@@ -21,9 +21,9 @@ class ExtractSubdomain
         $subdomain = explode('.', $request->getHost())[0];
 
         // Load subdomain configuration
-        $subdomainsConfig = config('subdomain');
+        $subdomainsConfig = config('subdomain.subdomain');
         $defaultConfig = config('subdomain.default');
-//dd($subdomainsConfig);
+
         // Check if subdomain exists in the configuration
         if (array_key_exists($subdomain, $subdomainsConfig)) {
             $dbConfig = $subdomainsConfig[$subdomain];
@@ -35,7 +35,7 @@ class ExtractSubdomain
         // Dynamically set database connection
         config([
             'database.connections.mysql.host' => $dbConfig['host'],
-            'database.connections.mysql.daase' => $dbConfig['database'],
+            'database.connections.mysql.database' => $dbConfig['database'],
             'database.connections.mysql.username' => $dbConfig['username'],
             'database.connections.mysql.password' => $dbConfig['password'],
         ]);
