@@ -102,7 +102,7 @@ class AdminController extends Controller
                 if ($request->category_ids){
                 foreach ($request->category_ids as $key) {
                     // Check if the record already exists
-                    $existingLab = Lab::where('branch_id', auth()->user()->branch_id)
+                    $existingLab = Lab::where('branch_id', $user->branch_id)
                         ->where('admin_id', $user->id)
                         ->where('category_id', $key)
                         ->first();
@@ -110,7 +110,7 @@ class AdminController extends Controller
                     // If the record does not exist, create a new entry
                     if (!$existingLab) {
                         $lab = new Lab();
-                        $lab->branch_id = auth()->user()->branch_id;
+                        $lab->branch_id = $user->branch_id;
                         $lab->admin_id = $user->id;
                         $lab->category_id = $key;
                         $lab->save();
@@ -153,7 +153,7 @@ class AdminController extends Controller
         $data['pageHeader'] = $this->pageHeader;
         if($data['edited'] = Admin::find($id)) {
         $data['roles'] = Role::all();
-            $data['isLabCategory'] = \App\Models\Lab::where('admin_id', auth()->id())->pluck('category_id')->toArray();
+            $data['isLabCategory'] = Lab::where('branch_id', $data['edited']->branch_id)->pluck('category_id')->toArray();
             $data['categories'] = Category::orderBy('id', 'DESC')->get();
             $data['branches'] = Branch::orderBy('id', 'DESC')->get();
             return view('backend.pages.admins.edit', $data);
@@ -182,8 +182,7 @@ class AdminController extends Controller
                 'password' => 'nullable|min:8|confirmed',
             ]);
             try {
-                if ($user = Admin::where('branch_id', auth()->user()->branch_id)
-                    ->find($id)){
+                if ($user = Admin::find($id)){
                     $user->branch_id = $request->branch_id;
                     $user->name = $request->name;
                     $user->email = $request->email;
@@ -195,22 +194,39 @@ class AdminController extends Controller
                     if ($request->roles) {
                         $user->assignRole($request->roles);
                     }
-                    foreach ($request->category_ids as $key) {
-                        // Check if the record already exists
-                        $existingLab = Lab::where('branch_id', $request->branch_id)
-                            ->where('admin_id', $user->id)
-                            ->where('category_id', $key)
-                            ->first();
+                    if ($request->category_ids) {
+                        $inputCategoryIds = $request->category_ids; // Categories from the request
 
-                        // If the record does not exist, create a new entry
-                        if (!$existingLab) {
+                        // Fetch all existing category IDs for this admin and branch
+                        $existingCategoryIds = Lab::where('branch_id', $user->branch_id)
+                            ->where('admin_id', $user->id)
+                            ->pluck('category_id')
+                            ->toArray();
+
+                        // Find categories to delete (in DB but not in the input)
+                        $categoriesToDelete = array_diff($existingCategoryIds, $inputCategoryIds);
+
+                        // Find categories to add (in input but not in the DB)
+                        $categoriesToAdd = array_diff($inputCategoryIds, $existingCategoryIds);
+
+                        // Delete the categories that are not in the request
+                        if (!empty($categoriesToDelete)) {
+                            Lab::where('branch_id', $user->branch_id)
+                                ->where('admin_id', $user->id)
+                                ->whereIn('category_id', $categoriesToDelete)
+                                ->delete();
+                        }
+
+                        // Add the new categories that are in the request but not in the database
+                        foreach ($categoriesToAdd as $categoryId) {
                             $lab = new Lab();
-                            $lab->branch_id = $request->branch_id;
+                            $lab->branch_id = $user->branch_id;
                             $lab->admin_id = $user->id;
-                            $lab->category_id = $key;
+                            $lab->category_id = $categoryId;
                             $lab->save();
                         }
                     }
+
                     if ($user->save()) {
                         return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Admin Created Successfully');
 
