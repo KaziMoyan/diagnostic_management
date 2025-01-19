@@ -32,6 +32,7 @@ class Invoice extends Model
         'patient_blood_group',
         'patient_address',
         'creation_date',
+        'discount_by',
     ];
 
     public static $paymentArray = ['Cash'];

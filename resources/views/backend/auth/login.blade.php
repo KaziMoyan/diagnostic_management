@@ -47,7 +47,7 @@
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label" for="password">Password</label>
-                                    <input type="text" id="password" name="password" class="form-control input" placeholder="Enter your password">
+                                    <input type="password" id="password" name="password" class="form-control input" placeholder="Enter your password">
                                     <x-input-error :messages="$errors->get('password')" class="mt-2" />
 
                                 </div>

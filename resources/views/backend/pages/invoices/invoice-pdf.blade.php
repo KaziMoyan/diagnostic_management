@@ -101,14 +101,14 @@
     <tr>
         <th>Bill No</th>
         <td>{{ $invoice->invoice_number }}</td>
-        <th>Operator</th>
-        <td>admin</td>
+        <th>Discount By</th>
+        <td>{{ $invoice->discount_by }}</td>
     </tr>
     <tr>
         <th>Patient's Name</th>
         <td>{{ $invoice->patient_name }}</td>
         <th>Mobile</th>
-        <td>{{ $invoice->created_at }}</td>
+        <td>{{ $invoice->patient_phone }}</td>
     </tr>
     <tr>
         <th>Age</th>
@@ -162,6 +162,11 @@
         <td  style="height: 10px; border: none;"></td>
         <th style="text-align: right;">Due</th>
         <th style="text-align: right;">{{ $invoice->due_amount }}</th>
+    </tr>
+    <tr>
+        <td  style="height: 10px; border: none;"></td>
+        <th style="text-align: right;">Delivery At</th>
+        <th style="text-align: right;">{{ $invoice->delivery_at }}</th>
     </tr>
     </tfoot>
 </table>

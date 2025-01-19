@@ -146,8 +146,8 @@ class InvoiceController extends Controller
 //                'products.*.product_id' => 'required|integer',
 //                'products.*.price' => 'required|numeric',
 //                'products.*.ref_amount' => 'required|numeric',
-            'customerDetails.name' => 'required|string|max:255',
-            'customerDetails.patient_age_year' => 'required|max:3',
+//            'customerDetails.name' => 'required|string|max:255',
+//            'customerDetails.patient_age_year' => 'required|max:3',
 //            'customerDetails.phone' => 'required|string',
 //            'paymentDetails.paid_amount' => 'required|numeric',
 //            'paymentDetails.final_amount' => 'required|numeric',
@@ -159,6 +159,7 @@ class InvoiceController extends Controller
                 $row->dr_refer_id = $request['customerDetails']['dr_refer_id'];
                 $row->refer_id = $request['customerDetails']['refer_id'];
                 $row->invoice_number = $request['customerDetails']['invoice_number'];
+                $row->discount_by = $request['customerDetails']['discount_by'];
                 $row->total_amount = $request['paymentDetails']['total_amount'];
                 $row->due_amount = $request['paymentDetails']['total_amount'] - $request['paymentDetails']['paid_amount'];
                 $row->paid_amount = $request['paymentDetails']['paid_amount'];
@@ -170,7 +171,7 @@ class InvoiceController extends Controller
                 }
                 $row->refer_fee_total_agent = $request->refer_fee_total_agent ?? 0.00;
 //                $row->discount_percent = $request->discount_percent;
-                $row->delivery_at = $request->delivery_at ?? date('Y-m-d');
+                $row->delivery_at = $request['customerDetails']['delivery_at'];
                 $row->payment_type = $request['paymentDetails']['payment_type'] ?? 'Cash';
                 $row->patient_name = $request['customerDetails']['patient_name'];
                 $row->patient_age_year = $request['customerDetails']['patient_age_year'];
@@ -301,7 +302,8 @@ class InvoiceController extends Controller
                 }
                 $row->refer_fee_total_agent = $request->refer_fee_total_agent ?? 0.00;
 //                $row->discount_percent = $request->discount_percent;
-                $row->delivery_at = $request->delivery_at ?? date('Y-m-d');
+                $row->delivery_at = $request['customerDetails']['delivery_at'];
+                $row->discount_by = $request['paymentDetails']['discount_by'];
                 $row->payment_type = $request['paymentDetails']['payment_type'] ?? 'Cash';
                 $row->patient_name = $request['customerDetails']['patient_name'];
                 $row->patient_age_year = $request['customerDetails']['patient_age_year'];

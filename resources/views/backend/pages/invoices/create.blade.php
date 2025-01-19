@@ -65,34 +65,7 @@
 {{--                            <form class="cmxform" method="post" action="{{ route($pageHeader['store_route']) }}">--}}
 {{--                                @csrf--}}
                                 <fieldset>
-                                    <h4 class="card-title bg-info p-1 mt-3 mb-3">Test's</h4>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <div class="form-group">
-                                                <x-default.label required="true" for="name">Name</x-default.label>
-                                                <x-default.input name="name" class="form-control" id="name" type="text"></x-default.input>
-                                                <x-default.input-error name="name"></x-default.input-error>
-                                            </div>
-                                            <input type="hidden" name="product_id" id="product_id" >
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <x-default.label required="true" for="price">Price</x-default.label>
-                                                <x-default.input name="price" class="form-control" id="price" type="number" ></x-default.input>
-                                                <x-default.input-error name="price"></x-default.input-error>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <x-default.label required="true" for="reefer_fee">Refer Fee</x-default.label>
-                                                <x-default.input name="reefer_fee" class="form-control" id="reefer_fee" type="number" ></x-default.input>
-                                                <x-default.input-error name="reefer_fee"></x-default.input-error>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <x-default.button class="float-end mt-2 btn-success" id="add-product">Add</x-default.button>
-                                        </div>
-                                    </div>
+
                                      <h4 class="card-title bg-info p-1 mt-3 mb-3">Patient Details</h4>
                                     <div class="row">
                                         <div class="col-md-4">
@@ -123,21 +96,14 @@
                                                 <x-default.input-error name="patient_phone"></x-default.input-error>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-2">
                                             <div class="form-group">
                                                 <x-default.label required="true" for="patient_blood_group">Blood Group</x-default.label>
                                                 <x-default.input name="patient_blood_group" class="form-control" id="patient_blood_group" type="text" ></x-default.input>
                                                 <x-default.input-error name="patient_blood_group"></x-default.input-error>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <x-default.label required="true" for="patient_address">Address</x-default.label>
-                                                <x-default.input name="patient_address" class="form-control" id="patient_address" type="text" ></x-default.input>
-                                                <x-default.input-error name="patient_address"></x-default.input-error>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-2">
                                             <div class="form-group">
                                                 <x-default.label required="true" for="patient_gender">Gender</x-default.label>
                                                 <select class="form-control" name="patient_gender" id="patient_gender">
@@ -150,6 +116,14 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
+                                                <x-default.label required="true" for="patient_address">Address</x-default.label>
+                                                <x-default.input name="patient_address" class="form-control" id="patient_address" type="text" ></x-default.input>
+                                                <x-default.input-error name="patient_address"></x-default.input-error>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="form-group">
                                                 <x-default.label required="true" for="dr_refer_name">Dr Name</x-default.label>
                                                 <x-default.input name="dr_refer_name" class="form-control" id="dr_refer_name" type="text" ></x-default.input>
                                                 <x-default.input-error name="dr_refer_name"></x-default.input-error>
@@ -159,15 +133,51 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <x-default.label required="true" for="refer_name">Reffered By</x-default.label>
+                                                <x-default.label required="true" for="refer_name">Referred By</x-default.label>
                                                 <x-default.input name="refer_name" class="form-control" id="refer_name" type="text" ></x-default.input>
                                                 <x-default.input-error name="refer_name"></x-default.input-error>
                                                 <input type="hidden" name="refer_id" id="refer_id">
                                             </div>
                                         </div>
-                                        <h4 class="card-title bg-info p-1 mt-3 mb-3">Invoice Details</h4>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <div class="form-group">
+                                                    <x-default.label required="true" for="delivery_at">Delivery At</x-default.label>
+                                                    <x-default.input name="delivery_at" class="form-control" id="delivery_at" value="{{ date('Y-m-d\TH:i', strtotime('+4 hours')) }}" type="datetime-local"> ></x-default.input>
+                                                    <x-default.input-error name="delivery_at"></x-default.input-error>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-
+                                    <h4 class="card-title bg-info p-1 mt-3 mb-3">Test's</h4>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="name">Name</x-default.label>
+                                                <x-default.input name="name" class="form-control" id="name" type="text"></x-default.input>
+                                                <x-default.input-error name="name"></x-default.input-error>
+                                            </div>
+                                            <input type="hidden" name="product_id" id="product_id" >
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="price">Price</x-default.label>
+                                                <x-default.input name="price" class="form-control" id="price" type="number" ></x-default.input>
+                                                <x-default.input-error name="price"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <x-default.label required="true" for="reefer_fee">Refer Fee</x-default.label>
+                                                <x-default.input name="reefer_fee" class="form-control" id="reefer_fee" type="number" ></x-default.input>
+                                                <x-default.input-error name="reefer_fee"></x-default.input-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <x-default.button class="float-end mt-2 btn-success" id="add-product">Add</x-default.button>
+                                        </div>
+                                    </div>
+                                    <h4 class="card-title bg-info p-1 mt-3 mb-3">Invoice Details</h4>
                                     <table id="ordered-products" class="table table-bordered">
                                         <thead>
                                         <tr>
@@ -217,7 +227,7 @@
                                         <!-- Discount By Section -->
                                         <tr>
                                             <td colspan="2"><strong>Discount By:</strong></td>
-                                            <td colspan="3"><input type="text" id="discount-by" class="form-control"></td>
+                                            <td colspan="3"><input type="text" name="discount_by" value="{{ auth()->user()->name }}" id="discount-by" class="form-control"></td>
                                         </tr>
 
                                         <!-- Paid Amount Section -->
@@ -470,6 +480,8 @@
                     patient_gender: $("#patient_gender").val(),
                     dr_refer_id: $("#dr_refer_id").val(),
                     refer_id: $("#refer_id").val(),
+                    delivery_at: $("#delivery_at").val(),
+                    discount_by: $("#discount-by").val(),
                 };
 
                 // const refs = {
