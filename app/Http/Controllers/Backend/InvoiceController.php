@@ -106,11 +106,12 @@ class InvoiceController extends Controller
         if ($latestInvoice) {
             // Extract the numeric part from the last invoice number and increment it
             $lastNumber = (int)substr($latestInvoice->invoice_number, 4); // Assuming 'INV-' prefix
-            $invoiceNumber = 'INV-' . ($lastNumber + 1);
+            $invoiceNumber = 'INV-' . str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);
         } else {
-            // Start with INV-1 if no invoice exists for today
-            $invoiceNumber = 'INV-1';
+            // Start with INV-0001 if no invoice exists for today
+            $invoiceNumber = 'INV-0001';
         }
+
 
         return $invoiceNumber;
     }
@@ -158,7 +159,7 @@ class InvoiceController extends Controller
                 $row->branch_id = auth()->user()->branch_id;
                 $row->dr_refer_id = $request['customerDetails']['dr_refer_id'];
                 $row->refer_id = $request['customerDetails']['refer_id'];
-                $row->invoice_number = $request['customerDetails']['invoice_number'];
+                $row->invoice_number = self::invoiceGenerate();
                 $row->discount_by = $request['customerDetails']['discount_by'];
                 $row->total_amount = $request['paymentDetails']['total_amount'];
                 $row->due_amount = $request['paymentDetails']['total_amount'] - $request['paymentDetails']['paid_amount'];
@@ -407,5 +408,28 @@ class InvoiceController extends Controller
             return response()->json(['status' => 422]);
 
         }
+    }
+
+
+    public function invoiceGenerate()
+    {
+        $today = Carbon::now('Asia/Dhaka')->format('Y-m-d');
+        $latestInvoice = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->whereDate('creation_date', $today)
+            ->latest('created_at')
+            ->first();
+
+        // Determine the invoice number
+        if ($latestInvoice) {
+            // Extract the numeric part from the last invoice number and increment it
+            $lastNumber = (int)substr($latestInvoice->invoice_number, 4); // Assuming 'INV-' prefix
+            $invoiceNumber = 'INV-' . str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);
+        } else {
+            // Start with INV-0001 if no invoice exists for today
+            $invoiceNumber = 'INV-0001';
+        }
+
+
+        return $invoiceNumber;
     }
 }

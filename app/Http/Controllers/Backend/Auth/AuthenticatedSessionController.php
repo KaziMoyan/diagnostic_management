@@ -39,7 +39,7 @@ class AuthenticatedSessionController extends Controller
     {
 
         try {
-            Log::info('Attempting login for email: ' . $request->email);
+//            Log::info('Attempting login for email: ' . $request->email);
 
             if (Auth::guard('admin')->attempt(['email' => $request->email, 'password' => $request->password], $request->remember)) {
                 session()->flash('success', 'Logged in Successfully!');
@@ -50,7 +50,7 @@ class AuthenticatedSessionController extends Controller
             }
         } catch (\Exception $e) {
             // Log the error for debugging
-            Log::error('Login attempt failed: ' . $e->getMessage());
+//            Log::error('Login attempt failed: ' . $e->getMessage());
 
             // Flash a generic error message to the user
             session()->flash('error', 'An error occurred while trying to log in. Please try again later.');

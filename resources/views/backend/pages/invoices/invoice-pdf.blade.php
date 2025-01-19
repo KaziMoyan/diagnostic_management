@@ -64,6 +64,10 @@
         .tests th {
             font-size: 14px;
         }
+        .details td{
+            /*font-weight: bold;*/
+        }
+
         .financial-summary {
             text-align: right;
             font-size: 14px;
@@ -75,20 +79,23 @@
     </style>
 </head>
 <body>
-<div class="watermark">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</div>
-<div class="header" style="display: table; width: 100%; border-bottom: 2px solid black; padding-bottom: 10px; background-color: #2c8eb4;border-bottom: 2px solid red;">
+{{--<div class="watermark">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</div>--}}
+<div class="header" style="display: table; width: 100%; border-bottom: 2px solid black; padding-bottom: 10px; border: 1px solid black;">
     <div style="display: table-cell; width: 30%; vertical-align: middle;">
         <img src="{{ public_path('images/'.\App\Models\Setting::get('logo')) }}" alt="Logo" style="height: 80px;">
     </div>
-    <div style="display: table-cell; width: 70%; text-align: left; vertical-align: middle; color:#fff;">
+    <div style="display: table-cell; width: 70%; text-align: left; vertical-align: middle; color:#000;">
         <h1 style="margin: 0; font-size: 20px;">{{ \App\Models\Setting::get('company_name') }}</h1>
         <p style="margin: 0; font-size: 12px;">{{ \App\Models\Setting::get('address') }}</p>
         <p style="margin: 0; font-size: 12px;">Mobile: {{ \App\Models\Setting::get('phone_one') }}, {{ \App\Models\Setting::get('phone_two') }}</p>
         <p style="margin: 0; font-size: 12px;">Email: {{ \App\Models\Setting::get('email') }}</p>
     </div>
+    <div style="display: table-cell; width: 25%; text-align: left; vertical-align: middle; color:#000;">
+        <img style="width: 80px; float: right; margin-top: 10px;" src="data:image/png;base64,{{ $qrcode }}" alt="QR Code">
+    </div>
 </div>
 <hr style="background-color: black; margin-top: 3px;">
-    <img style="width: 80px; float: right;" src="data:image/png;base64,{{ $qrcode }}" alt="QR Code">
+
 
 <div class="title">Money Receipt</div>
 <table class="details">
@@ -166,13 +173,16 @@
     <tr>
         <td  style="height: 10px; border: none;"></td>
         <th style="text-align: right;">Delivery At</th>
-        <th style="text-align: right;">{{ $invoice->delivery_at }}</th>
+        <th style="text-align: right;">{{ \Carbon\Carbon::parse($invoice->delivery_at)->format('d-m-Y h:i A') }}</th>
     </tr>
     </tfoot>
 </table>
 
 
 <hr>
+<div style="width: 150px; float: right;">
+    <h1 style="text-align: center; border: 2px solid black; border-radius: 25%;">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</h1>
+</div>
 {!! \App\Models\Setting::get('footer_invoice') !!}
 </body>
 </html>

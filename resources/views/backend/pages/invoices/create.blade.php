@@ -61,6 +61,7 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="card-title">Create New {{ $pageHeader['title'] }}</h4>
+                            <span class="success-pdf"></span>
                             @include('backend.layouts.partials.message')
 {{--                            <form class="cmxform" method="post" action="{{ route($pageHeader['store_route']) }}">--}}
 {{--                                @csrf--}}
@@ -77,21 +78,21 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <x-default.label required="true" for="patient_name">Patient Name</x-default.label>
+                                                <x-default.label required="true" for="patient_name">Patient Name <span class="text-danger">*</span></x-default.label>
                                                 <x-default.input name="patient_name" class="form-control" id="patient_name" type="text"></x-default.input>
                                                 <x-default.input-error name="patient_name"></x-default.input-error>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <x-default.label required="true" for="patient_age_year">Age</x-default.label>
+                                                <x-default.label required="true" for="patient_age_year">Age  <span class="text-danger">*</span></x-default.label>
                                                 <x-default.input name="patient_age_year" class="form-control" id="patient_age_year" type="text" ></x-default.input>
                                                 <x-default.input-error name="patient_age_year"></x-default.input-error>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <x-default.label required="true" for="patient_phone">Phone</x-default.label>
+                                                <x-default.label required="true" for="patient_phone">Phone  <span class="text-danger">*</span></x-default.label>
                                                 <x-default.input name="patient_phone" class="form-control" id="patient_phone" type="text" ></x-default.input>
                                                 <x-default.input-error name="patient_phone"></x-default.input-error>
                                             </div>
@@ -153,7 +154,7 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="form-group">
-                                                <x-default.label required="true" for="name">Name</x-default.label>
+                                                <x-default.label required="true" for="name">Name  <span class="text-danger">*</span></x-default.label>
                                                 <x-default.input name="name" class="form-control" id="name" type="text"></x-default.input>
                                                 <x-default.input-error name="name"></x-default.input-error>
                                             </div>
@@ -161,14 +162,14 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <x-default.label required="true" for="price">Price</x-default.label>
+                                                <x-default.label required="true" for="price">Price  <span class="text-danger">*</span></x-default.label>
                                                 <x-default.input name="price" class="form-control" id="price" type="number" ></x-default.input>
                                                 <x-default.input-error name="price"></x-default.input-error>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <x-default.label required="true" for="reefer_fee">Refer Fee</x-default.label>
+                                                <x-default.label required="true" for="reefer_fee">Refer Fee  <span class="text-danger">*</span></x-default.label>
                                                 <x-default.input name="reefer_fee" class="form-control" id="reefer_fee" type="number" ></x-default.input>
                                                 <x-default.input-error name="reefer_fee"></x-default.input-error>
                                             </div>
@@ -182,7 +183,7 @@
                                         <thead>
                                         <tr>
                                             <th>#</th>
-                                            <th>Product Name</th>
+                                            <th>Test Name</th>
                                             <th>Price</th>
                                             <th>Refer Fee</th>
                                             <th>Action</th>
@@ -205,8 +206,8 @@
                                         <tr>
                                             <td colspan="2"><strong>Discount Choose</strong></td>
                                             <td colspan="3">
-                                                <label><input type="radio" id="discount-choose" name="discount-type" value="percent"> Percent</label>
-                                                <label><input type="radio" id="discount-choose" name="discount-type" value="taka"> Taka</label>
+                                                <label><input type="radio" id="discount-choose" name="discount-type" value="percent"> Percent(%)</label>
+                                                <label><input type="radio" id="discount-choose" name="discount-type" value="taka"> TK </label>
                                             </td>
                                         </tr>
 
@@ -255,6 +256,7 @@
                                     <x-default.button class="float-end mt-2 btn-success btn-store-data">Create</x-default.button>
                                 </fieldset>
                         </div>
+                                    <span class="success-pdf"></span>
                     </div>
                 </div>
             </div>
@@ -497,7 +499,7 @@
                 };
 
                 // Validate before submission
-                if (!products.length || !customerDetails.patient_name|| !customerDetails.patient_phone) {
+                if (!products.length || !customerDetails.patient_name|| !customerDetails.patient_phone || !customerDetails.patient_age_year) {
                     alert("Please ensure all required fields are filled out.");
                     return;
                 }
@@ -521,12 +523,12 @@
                         const invoiceUrl = `{{ route('admin.invoices.pdf-preview', ':id') }}`.replace(':id', invoiceId);
                         localStorage.removeItem('invoiceMessage');
                         // Save the message in localStorage
-                        localStorage.setItem('invoiceMessage', `<p class="alert alert-success">"${customer_name}" new invoice is available: <a class="btn btn-danger" href="${invoiceUrl}" target="_blank">Click</a></p>`);
+                        localStorage.setItem('invoiceMessage', `<p class="alert alert-success text-center">"${customer_name}" new invoice is available: <a class="btn btn-danger" href="${invoiceUrl}" target="_blank">Click <i class="fas fa-print"></i></a></p>`);
 
                         location.reload();
                         }
                         else{
-                            localStorage.setItem('invoiceMessage', `<p class="alert alert-danger">Something Went wrong try again</p>`);
+                            localStorage.setItem('invoiceMessage', `<p class="alert alert-danger text-center">Something Went wrong try again</p>`);
 
                         }
                     },
@@ -541,7 +543,7 @@
         $(document).ready(function () {
             const message = localStorage.getItem('invoiceMessage');
             if (message) {
-                $('fieldset').prepend(`<div>${message}</div>`);
+                $('.success-pdf').prepend(`<div>${message}</div>`);
                 localStorage.removeItem('invoiceMessage'); // Clear the message after displaying it
             }
         });

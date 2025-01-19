@@ -182,7 +182,7 @@
                                     <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>Product Name</th>
+                                        <th>Test Name</th>
                                         <th>Price</th>
                                         <th>Refer Fee</th>
                                         <th>Action</th>
