@@ -46,7 +46,7 @@
             </div>
         </div>
         <!-- content-wrapper ends -->
-\        <!-- partial -->
+        <!-- partial -->
     </div>
 @endsection
 

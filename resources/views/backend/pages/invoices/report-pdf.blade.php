@@ -57,24 +57,7 @@
 <hr>
 {!! \App\Models\Setting::get('footer_test_report') !!}
 
-<div class="footer">
-    <div class="footer-card">
-        <h4>Create By</h4>
-        <h4>Dipta Dey</h4>
-        <p>Designation</p>
-    </div>
 
-    <div class="footer-card">
-        <h4>Create By</h4>
-        <h4>Dipta Dey</h4>
-        <p>Designation</p>
-    </div>
-
-    <div class="footer-card">
-        <h4>Create By</h4>
-        <h4>Dipta Dey</h4>
-        <p>Designation</p>
-    </div>
 
     <style>
         .footer{

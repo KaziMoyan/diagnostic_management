@@ -94,27 +94,27 @@ class InvoiceController extends Controller
     public function generateInvoiceNumber()
     {
         // Get today's date in the correct timezone
-        $today = Carbon::now('Asia/Dhaka')->format('Y-m-d');
+        $currentYearMonth = Carbon::now('Asia/Dhaka')->format('Y-m');
 
-        // Fetch the latest invoice created today for the user's branch
+        // Fetch the latest invoice for the branch, filtered by the current year and month
         $latestInvoice = Invoice::where('branch_id', auth()->user()->branch_id)
-            ->whereDate('creation_date', $today)
+            ->whereYear('creation_date', Carbon::now('Asia/Dhaka')->year)
+            ->whereMonth('creation_date', Carbon::now('Asia/Dhaka')->month)
             ->latest('created_at')
             ->first();
 
-        // Determine the invoice number
         if ($latestInvoice) {
-            // Extract the numeric part from the last invoice number and increment it
+            // Extract the numeric part of the last invoice number and increment it
             $lastNumber = (int)substr($latestInvoice->invoice_number, 4); // Assuming 'INV-' prefix
             $invoiceNumber = 'INV-' . str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);
         } else {
-            // Start with INV-0001 if no invoice exists for today
+            // Start with INV-0001 if no invoice exists for the current month
             $invoiceNumber = 'INV-0001';
         }
 
-
         return $invoiceNumber;
     }
+
 
 
     public function create()
@@ -396,7 +396,7 @@ class InvoiceController extends Controller
 
     public function invoiceStatus($id)
     {
-        $this->checkOwnPermission('labs.delete');
+        $this->checkOwnPermission('invoices.edit');
         $row = Invoice::where('branch_id', auth()->user()->branch_id)
             ->find($id);
         if (Invoice::$deliveryStatusArray[0] == $row->status){

@@ -16,7 +16,7 @@
                             <h4 class="card-title">Modify  <strong>{{ $edited->name }}'s</strong> Information</h4>
                             @include('backend.layouts.partials.message')
 
-                            <form class="cmxform" method="post" action="{{ route($pageHeader['update_route'], $edited->id) }}">
+                            <form class="cmxform" method="post" action="{{ route($pageHeader['update_route'],[$edited->id]). '?status=' . request('status') }}">
                                 @method('PUT')
                                 @csrf
                                 <fieldset>

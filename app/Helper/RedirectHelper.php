@@ -74,6 +74,23 @@ class RedirectHelper
    * @param string $message
    * @return \Illuminate\Http\RedirectResponse
    */
+  public static function routeSuccessWithSubParam($route, $param,string $message = '<strong>Congratulations!!!</strong>'): \Illuminate\Http\RedirectResponse
+  {
+//    AlertHelper::success($message);
+    $status = '<div class="alert alert-success alert-dismissible show" role="alert">
+                ' . $message . '
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+              </div>';
+    return redirect()->route($route,$param)->with('status', $status);
+  }
+
+  /**
+   * @param $route
+   * @param string $message
+   * @return \Illuminate\Http\RedirectResponse
+   */
   public static function success($route,$params = [], string $message = '<strong>Congratulations!!!</strong>'): \Illuminate\Http\RedirectResponse
   {
 //    AlertHelper::success($message);

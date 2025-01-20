@@ -255,7 +255,7 @@
 
 
 
-                                <x-default.button class="float-end mt-2 btn-success btn-store-data">Create</x-default.button>
+                                <x-default.button class="float-end mt-2 btn-success btn-store-data">Update</x-default.button>
 
                             </fieldset>
                         </div>

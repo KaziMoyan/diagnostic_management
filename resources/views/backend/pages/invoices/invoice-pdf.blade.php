@@ -81,10 +81,10 @@
 <body>
 {{--<div class="watermark">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</div>--}}
 <div class="header" style="display: table; width: 100%; border-bottom: 2px solid black; padding-bottom: 10px; border: 1px solid black;">
-    <div style="display: table-cell; width: 30%; vertical-align: middle;">
+    <div style="display: table-cell; width: 40%; vertical-align: middle;">
         <img src="{{ public_path('images/'.\App\Models\Setting::get('logo')) }}" alt="Logo" style="height: 80px;">
     </div>
-    <div style="display: table-cell; width: 70%; text-align: left; vertical-align: middle; color:#000;">
+    <div style=" display: table-cell; width: 60%; text-align: left; vertical-align: middle; color:#000;">
         <h1 style="margin: 0; font-size: 20px;">{{ \App\Models\Setting::get('company_name') }}</h1>
         <p style="margin: 0; font-size: 12px;">{{ \App\Models\Setting::get('address') }}</p>
         <p style="margin: 0; font-size: 12px;">Mobile: {{ \App\Models\Setting::get('phone_one') }}, {{ \App\Models\Setting::get('phone_two') }}</p>

@@ -18,6 +18,22 @@
                             <form action="" method="GET" class="mb-4">
                                 <div class="row">
                                     <div class="col-md-3">
+                                        <label for="start_date">Start Date:</label>
+                                        <input type="date" name="start_date" id="start_date" class="form-control"
+                                               value="{{ request('start_date') }}">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label for="end_date">End Date:</label>
+                                        <input type="date" name="end_date" id="end_date" class="form-control"
+                                               value="{{ request('end_date') }}">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label for="end_date">Invoice:</label>
+                                        <input type="text" name="invoice_number"  id="invoice_number"
+                                               class="form-control"
+                                               value="{{ request('invoice_number') }}">
+                                    </div>
+                                    <div class="col-md-2">
                                         <label for="start_date">Status:</label>
                                         <select class="form-control" name="status" id="">
                                             <option value="">Choose</option>
@@ -27,9 +43,9 @@
                                         </select>
 
                                     </div>
-                                    <div class="col-md-3 d-flex align-items-end">
+                                    <div class="col-md-2 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
-                                        <a href="{{ route('admin.costs.index') }}" class="btn btn-secondary ms-2">Reset</a>
+                                        <a href="{{ route('admin.labs.index') }}" class="btn btn-secondary ms-2">Reset</a>
                                     </div>
                                 </div>
                             </form>
@@ -66,6 +82,14 @@
                                                 ">
                                                     {{ $item->status }}
                                                 </span>
+                                                @if($item->status==\App\Models\InvoiceList::$statusArray[2])
+                                                    <a class="badge bg-danger" target="_blank"
+                                                       href="{{ route('admin.lab.report.pdf-preview',$item->id) }}"><i
+                                                            class="fas fa-file-pdf"></i></a>
+                                                        <a class="badge bg-info"
+                                                           href="{{ route('admin.labs.edit',[$item->id]). '?status=' . request('status') }}"><i
+                                                                class="fas fa-pencil"></i></a>
+                                                @endif
                                                 <div class="row">
                                                     <div class="col-md-2">
 
@@ -101,7 +125,7 @@
 
             </div>
         </div>
-        
+
     </div>
     <!-- main-panel ends -->
 @endsection
