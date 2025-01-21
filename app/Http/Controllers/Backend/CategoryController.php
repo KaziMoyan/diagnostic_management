@@ -81,6 +81,7 @@ class CategoryController extends Controller
             $row = new Category();
             $row->branch_id = auth()->user()->branch_id;
             $row->name = $request->name;
+            $row->room_no = $request->room_no;
 
             if ($row->save()) {
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Category Created Successfully');
@@ -142,7 +143,8 @@ class CategoryController extends Controller
                 if($row = Category::where('branch_id', auth()->user()->branch_id)
                     ->find($id)){
                 $row->name = $request->name;
-                if ($row->save()) {
+                    $row->room_no = $request->room_no;
+                    if ($row->save()) {
                     return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Category Created Successfully');
 
                 } else {

@@ -33,14 +33,15 @@
                                     @forelse($datas as $item)
                                         <tr id="table-data{{ $item->id }}">
                                             <td>{{ $loop->index + 1 }}</td>
-                                            <td>{{ $item->name }}</td>
+                                            <td>{{ $item->name }}({{ $item->code }})</td>
                                             <td>{{ $item->price }}</td>
                                             <td>{{ $item->reefer_fee }}</td>
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
-                                                   class="badge bg-info">Edit</a>
+                                                   class="badge bg-info"><i class="fas fa-pen"></i></a>
                                                 <a class="badge bg-danger" href="javascript:void(0)"
-                                                   onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')">Delete</a>
+                                                   onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')"><i
+                                                        class="fas fa-trash"></i></a>
                                             </td>
                                         </tr>
                                     @empty

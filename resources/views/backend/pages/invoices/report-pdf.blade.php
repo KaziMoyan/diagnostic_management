@@ -9,6 +9,13 @@
 <body>
 
 <style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        line-height: 1.5;
+    }
+
     .table-patient {
         font-family: arial, sans-serif;
         border-collapse: collapse;
@@ -21,10 +28,40 @@
         padding: 2px;
     }
 
+     .footer{
+         width: 100%;
+     }
+    .footer-card{
+        margin: 0 auto;
+        float: left;
+        margin-right: 32%;
+        margin-top: 20px;
+
+    }
+
+    @media print {
+        body {
+            margin: 0;
+        }
+
+        .page {
+            height: 800px;
+            width: 100%;
+            overflow: hidden;
+            page-break-after: always; /* Forces a page break after each .page */
+        }
+    }
+
+    /* Default content behavior */
+    .page {
+        max-height: 800px;
+        width: 100%;
+        overflow: hidden;
+    }
 
 </style>
-
-<table class="table-patient" style="margin: 20px 0px;margin-top: 100px;">">
+<div class="page">
+<table class="table-patient" style="margin-top: 120px;">">
     <tr>
         <th>ID no: {{ $invoice->invoice->invoice_number }}</th>
         <th>Date: {{ $invoice->invoice->created_at }}</th>
@@ -49,22 +86,6 @@
 </div>
 <hr>
 {!! \App\Models\Setting::get('footer_test_report') !!}
-
-
-
-    <style>
-
-        .footer{
-            width: 100%;
-        }
-        .footer-card{
-            margin: 0 auto;
-            float: left;
-            margin-right: 32%;
-            margin-top: 20px;
-        }
-
-    </style>
 </div>
 </body>
 </html>

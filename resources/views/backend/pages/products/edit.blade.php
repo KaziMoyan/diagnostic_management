@@ -29,16 +29,30 @@
                                         @enderror
                                     </div>
                                     <div class="form-group">
+                                        <label for="code">Code<strong
+                                                class="text-danger">*</strong></label>
+                                        <input id="code"
+                                               class="form-control @error('code') is-invalid @enderror"
+                                               name="code" type="number"
+                                               value="{{ old('rice',$edited->code) }}">
+                                        @error('code')
+                                        <strong class="text-danger">{{ $errors->first('code') }}</strong>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group">
                                         <label for="price">Price<strong
                                                 class="text-danger">*</strong></label>
                                         <input id="price"
                                                class="form-control @error('price') is-invalid @enderror"
                                                name="price" type="number"
-                                               value="{{ old('rice',$edited->price) }}">
+                                               value="{{ old('price',$edited->price) }}">
                                         @error('price')
                                         <strong class="text-danger">{{ $errors->first('price') }}</strong>
                                         @enderror
-                                    </div> <div class="form-group">
+                                    </div>
+
+
+                                    <div class="form-group">
                                         <label for="reefer_fee">Reefer Fee<strong
                                                 class="text-danger">*</strong></label>
                                         <input id="reefer_fee"

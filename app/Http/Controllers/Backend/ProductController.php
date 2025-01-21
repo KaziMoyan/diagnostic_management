@@ -89,6 +89,7 @@ class ProductController extends Controller
             $row->branch_id = auth()->user()->branch_id;
             $row->category_id = $request->category_id;
             $row->name = $request->name;
+            $row->code = $request->code;
             $row->price = $request->price;
             $row->description = $request->description;
             $row->reefer_fee = $request->reefer_fee ?? 0;
@@ -160,7 +161,9 @@ class ProductController extends Controller
 
 //                    $row->category_id = $request->category_id;
                 $row->name = $request->name;
-                $row->price = $request->price;
+                    $row->code = $request->code;
+
+                    $row->price = $request->price;
                 $row->description = $request->description;
                     $row->reefer_fee = $request->reefer_fee ?? 0;
 

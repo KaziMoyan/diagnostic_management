@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('branch_id');
             $table->string('name');
+            $table->string('room_no')->nullable();
             $table->timestamps();
         });
     }

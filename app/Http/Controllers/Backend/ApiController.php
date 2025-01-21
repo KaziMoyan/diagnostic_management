@@ -15,7 +15,7 @@ class ApiController extends Controller
     {
         $query = $request->get('query');
         $products = Product::where('branch_id', auth()->user()->branch_id)
-            ->where('name', 'LIKE', '%' . $query . '%')->get(['name', 'price', 'reefer_fee', 'id as productID']);
+            ->where('name', 'LIKE', '%' . $query . '%')->orWhere('code', 'LIKE', '%' . $query . '%')->get(['name', 'price', 'reefer_fee', 'id as productID']);
         return response()->json($products);
     }
     public function getReefs(Request $request)

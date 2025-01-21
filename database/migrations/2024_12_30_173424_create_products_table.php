@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('category_id');
             $table->unsignedBigInteger('branch_id');
             $table->string('name');
+            $table->string('code')->nullable();
             $table->decimal('price', 15, 2)->nullable();
             $table->decimal('reefer_fee', 15, 2)->nullable();
             $table->longText('description')->nullable();

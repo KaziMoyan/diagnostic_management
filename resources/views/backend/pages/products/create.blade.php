@@ -45,6 +45,16 @@
                                         @enderror
                                     </div>
                                     <div class="form-group">
+                                        <label for="code">Code</label>
+                                        <input id="code"
+                                               class="form-control"
+                                               name="code" type="number"
+                                               value="{{ old('code') }}">
+                                        @error('code')
+                                        <strong class="text-danger">{{ $errors->first('code') }}</strong>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group">
                                         <label for="reefer_fee">Reefer Fee <strong
                                                 class="text-danger">*</strong></label>
                                         <input id="reefer_fee"

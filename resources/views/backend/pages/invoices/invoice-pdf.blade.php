@@ -7,9 +7,12 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            line-height: 1.5;
-            margin: 20px;
+            line-height: 1;
+            width: 400px;
+            margin: 0 auto;
             position: relative;
+            /*transform: rotate(90deg);*/
+
         }
         .watermark {
             position: fixed;
@@ -24,6 +27,8 @@
         }
 
         .header {
+
+            margin-top: -35px;
             text-align: center;
             border-bottom: 2px solid black;
             padding-bottom: 10px;
@@ -37,12 +42,12 @@
         }
         .header p {
             margin: 0;
-            font-size: 12px;
+            font-size: 10px;
         }
         .title {
             text-align: center;
-            margin: 20px 0;
-            font-size: 18px;
+            margin: 10px 0;
+            font-size: 16px;
             font-weight: bold;
             text-decoration: underline;
         }
@@ -55,14 +60,14 @@
             border: 1px solid black;
             padding: 4px;
             text-align: left;
-            font-size: 12px;
+            font-size: 10px;
         }
         .details th, .tests th {
             background-color: #f2f2f2;
             text-align: center;
         }
         .tests th {
-            font-size: 14px;
+            font-size: 12px;
         }
         .details td{
             /*font-weight: bold;*/
@@ -86,15 +91,15 @@
     </div>
     <div style=" display: table-cell; width: 60%; text-align: left; vertical-align: middle; color:#000;">
         <h1 style="margin: 0; font-size: 20px;">{{ \App\Models\Setting::get('company_name') }}</h1>
-        <p style="margin: 0; font-size: 12px;">{{ \App\Models\Setting::get('address') }}</p>
-        <p style="margin: 0; font-size: 12px;">Mobile: {{ \App\Models\Setting::get('phone_one') }}, {{ \App\Models\Setting::get('phone_two') }}</p>
-        <p style="margin: 0; font-size: 12px;">Email: {{ \App\Models\Setting::get('email') }}</p>
+        <p style="margin: 0; font-size: 10px;">{{ \App\Models\Setting::get('address') }}</p>
+        <p style="margin: 0; font-size: 10px;">Mobile: {{ \App\Models\Setting::get('phone_one') }}, {{ \App\Models\Setting::get('phone_two') }}</p>
+        <p style="margin: 0; font-size: 10px;">Email: {{ \App\Models\Setting::get('email') }}</p>
     </div>
     <div style="display: table-cell; width: 25%; text-align: left; vertical-align: middle; color:#000;">
         <img style="width: 80px; float: right; margin-top: 10px;" src="data:image/png;base64,{{ $qrcode }}" alt="QR Code">
     </div>
 </div>
-<hr style="background-color: black; margin-top: 3px;">
+{{--<hr style="background-color: black; margin-top: 3px;">--}}
 
 
 <div class="title">Money Receipt</div>
@@ -151,34 +156,37 @@
     </tr>
     @endforeach
     </tbody>
-    <tfoot style="margin-top: 20px;">
+    <tfoot style="margin-top: 10px;">
     <tr>
-        <td colspan="3" style="height: 10px; border: none;"></td>
+        <td colspan="3" style="height: 5px; border: none;"></td>
     </tr>
     <tr>
-        <td  style="height: 10px; border: none;"></td>
+        <td  style="height: 5px; border: none;"></td>
         <th style="text-align: right;">Total Amount</th>
         <th style="text-align: right;">{{ $invoice->total_amount+$invoice->discount_amount }}</th>
     </tr>
     <tr>
-        <td  style="height: 10px; border: none;"></td>
+        <td  style="height: 5px; border: none;"></td>
         <th style="text-align: right;">Discount [-]</th>
         <th style="text-align: right;">{{ $invoice->discount_amount }}</th>
     </tr>
     <tr>
-        <td  style="height: 10px; border: none;"></td>
+        <td  style="height: 5px; border: none;"></td>
         <th style="text-align: right;">Due</th>
         <th style="text-align: right;">{{ $invoice->due_amount }}</th>
     </tr>
     <tr>
-        <td  style="height: 10px; border: none;"></td>
+        <td  style="height: 5px; border: none;"></td>
         <th style="text-align: right;">Delivery At</th>
         <th style="text-align: right;">{{ \Carbon\Carbon::parse($invoice->delivery_at)->format('d-m-Y h:i A') }}</th>
     </tr>
     </tfoot>
 </table>
-
-
+<p>Room No:
+@foreach($invoice->invoiceList as $key=>$item)
+        <span>{{ $item->product->category->room_no }} ,</span>
+@endforeach
+</p>
 <hr>
 <div style="width: 150px; float: right;">
     <h1 style="text-align: center; border: 2px solid black; border-radius: 25%;">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</h1>
