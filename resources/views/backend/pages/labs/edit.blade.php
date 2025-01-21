@@ -48,6 +48,7 @@
         $('#description').summernote({
             tabsize: 2,
             height: 600,
+
         })
     </script>
 @endpush

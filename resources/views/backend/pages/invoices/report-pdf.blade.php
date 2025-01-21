@@ -7,59 +7,53 @@
 
 </head>
 <body>
-<div class="header" style="display: table; width: 100%; border-bottom: 2px solid black; padding-bottom: 10px; background-color: #2c8eb4;border-bottom: 2px solid red;">
-    <div style="display: table-cell; width: 30%; vertical-align: middle;">
-        <img src="{{ public_path('images/'.\App\Models\Setting::get('logo')) }}" alt="Logo" style="height: 80px;">
-    </div>
-    <div style="display: table-cell; width: 70%; text-align: left; vertical-align: middle; color:#fff;">
-        <h1 style="margin: 0; font-size: 20px; ">{{ \App\Models\Setting::get('company_name') }}</h1>
-        <p style="margin: 0; font-size: 12px; ">{{ \App\Models\Setting::get('address') }}</p>
-        <p style="margin: 0; font-size: 12px; ">Mobile: {{ \App\Models\Setting::get('phone_one') }}, {{ \App\Models\Setting::get('phone_two') }}</p>
-        <p style="margin: 0; font-size: 12px; ">Email: {{ \App\Models\Setting::get('email') }}</p>
-    </div>
-</div>
-<hr style="background-color: black; margin-top: 2px;">
 
 <style>
-    .table {
+    .table-patient {
         font-family: arial, sans-serif;
         border-collapse: collapse;
         width: 100%;
     }
 
-    td, th {
+    .table-patient td, th {
         border: 1px solid #434343;
         text-align: left;
-        padding: 3px;
+        padding: 2px;
     }
+
+
 </style>
 
-<table class="table" style="margin: 20px 0px;">
+<table class="table-patient" style="margin: 20px 0px;margin-top: 100px;">">
     <tr>
         <th>ID no: {{ $invoice->invoice->invoice_number }}</th>
         <th>Date: {{ $invoice->invoice->created_at }}</th>
     </tr>
     <tr>
         <th>Patient name: {{ $invoice->invoice->patient_name }}</th>
-        <th>Age: {{ $invoice->invoice->patient_age }}</th>
+        <th>Age: {{ $invoice->invoice->patient_age_year ?? 0 }}</th>
     </tr>
     <tr>
         <th>Reffd by Dr/Prof: {{ $invoice->invoice->reeferDr->name ?? 'n/a' }}</th>
-        <th>Sex: {{ $invoice->invoice->patient_gender ?? 'N/A'}}</th>
+        <th>Sex: {{ $invoice->invoice->invoice->patient_gender ?? 'N/A'}}</th>
     </tr>
     <tr>
         <th>Specimen</th>
         <th>{{ $invoice->product->name ?? 'N/A'}}</th>
     </tr>
 </table>
-{!! $invoice->test_report !!}
+
 <br>
+<div class="report-data">
+    {!! $invoice->test_report !!}
+</div>
 <hr>
 {!! \App\Models\Setting::get('footer_test_report') !!}
 
 
 
     <style>
+
         .footer{
             width: 100%;
         }
@@ -69,6 +63,7 @@
             margin-right: 32%;
             margin-top: 20px;
         }
+
     </style>
 </div>
 </body>

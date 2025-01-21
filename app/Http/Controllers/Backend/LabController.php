@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Invoice;
 use App\Models\InvoiceList;
 use App\Models\Lab;
-use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -49,11 +48,13 @@ class LabController extends Controller
     {
         $this->checkOwnPermission('labs.index');
         $data['pageHeader'] = $this->pageHeader;
-        $nowDhaka = Carbon::now('Asia/Dhaka');
+
+        $nowDhaka = \Carbon\Carbon::now('Asia/Dhaka'); // Define the variable
+
         $query = InvoiceList::where('branch_id', auth()->user()->branch_id)
             ->with(['product', 'invoice']); // Load related product and invoice for each invoice list
 
-// Join with Invoice table for filtering by creation_date and invoice_number
+        // Join with Invoice table for filtering by creation_date and invoice_number
         $query = $query->whereHas('invoice', function ($query) use ($request, $nowDhaka) {
             if ($request->query('status')) {
                 $query->where('status', $request->get('status'));
@@ -62,9 +63,7 @@ class LabController extends Controller
             }
 
             // Filter by creation_date from the Invoice table
-            if (!$request->filled('start_date') && !$request->filled('end_date')) {
-                $query->whereDate('creation_date', $nowDhaka->toDateString());
-            } else {
+            if ($request->filled('start_date') && $request->filled('end_date')) {
                 // Filter by date range if provided
                 if ($request->filled('start_date') && $request->filled('end_date')) {
                     $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
@@ -81,7 +80,7 @@ class LabController extends Controller
             }
         });
 
-// Filter by product categories associated with Lab
+        // Filter by product categories associated with Lab
         $categoryIds = Lab::where('branch_id', auth()->user()->branch_id)
             ->where('admin_id', auth()->id())
             ->pluck('category_id');
@@ -90,8 +89,9 @@ class LabController extends Controller
             $query->whereIn('category_id', $categoryIds);
         });
 
-// Retrieve paginated results
+        // Retrieve paginated results
         $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
+
         return view('backend.pages.labs.index', $data);
     }
 
