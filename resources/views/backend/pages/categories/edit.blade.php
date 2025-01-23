@@ -35,6 +35,13 @@
                                         @error('room_no')
                                         <strong class="text-danger">{{ $errors->first('room_no') }}</strong>
                                         @enderror
+                                    </div>  <div class="form-group">
+                                        <label for="room_name">Room Name <strong class="text-danger">*</strong></label>
+                                        <input id="room_name" class="form-control "
+                                               name="room_name" type="text" value="{{ old('room_name',$edited->room_name) }}">
+                                        @error('room_name')
+                                        <strong class="text-danger">{{ $errors->first('room_name') }}</strong>
+                                        @enderror
                                     </div>
                                     <x-default.button class="float-end mt-2 btn-success">Update</x-default.button>
                                 </fieldset>

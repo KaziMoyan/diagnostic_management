@@ -345,15 +345,14 @@
             });
 
             // Add product to the table on "Add" button click
-            $("#add-product").click(function (e) {
-                e.preventDefault();
-
+           function addProduct()
+            {
                 const product_id = $("#product_id").val().trim();
                 const name = $("#name").val().trim();
                 const price = parseFloat($("#price").val().trim());
                 const reeferFee = parseFloat($("#reefer_fee").val().trim());
 
-                if (!name || isNaN(price) || isNaN(reeferFee)|| isNaN(product_id)) {
+                if (!name || isNaN(price) || isNaN(reeferFee) || isNaN(product_id)) {
                     alert("All fields are required.");
                     return;
                 }
@@ -379,8 +378,19 @@
                 $("#name").val("");
                 $("#price").val("");
                 $("#reefer_fee").val("");
+            };
+
+            $("#product_id, #name, #price, #reefer_fee").on("keydown", function (e) {
+                if (e.keyCode === 13) {
+                    e.preventDefault();
+                    addProduct();
+                }
             });
 
+            $("#add-product").click(function (e) {
+                e.preventDefault();
+                addProduct();
+            });
             // Function to update the table with selected products
             function updateTable() {
                 let tableBody = $("#ordered-products tbody");
@@ -515,7 +525,7 @@
                         paymentDetails,
                     }),
                     success: function (response) {
-                        console.log("RES:"+response.invoice_id)
+
                         // alert("Order saved successfully!");
                         if(response.invoice_id){
                         const invoiceId = response.invoice_id;

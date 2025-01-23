@@ -29,6 +29,12 @@
                                                          type="text"></x-default.input>
                                         <x-default.input-error name="room_no"></x-default.input-error>
                                     </div>
+                                    <div class="form-group">
+                                        <x-default.label required="true" for="room_name">Room Name</x-default.label>
+                                        <x-default.input name="room_name" class="form-control" id="room_name"
+                                                         type="text"></x-default.input>
+                                        <x-default.input-error name="room_name"></x-default.input-error>
+                                    </div>
 
                                     <x-default.button class="float-end mt-2 btn-success">Create</x-default.button>
 

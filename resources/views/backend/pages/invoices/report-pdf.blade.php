@@ -61,7 +61,7 @@
 
 </style>
 <div class="page">
-<table class="table-patient" style="margin-top: 120px;">">
+<table class="table-patient" style="margin-top: 125px;">">
     <tr>
         <th>ID no: {{ $invoice->invoice->invoice_number }}</th>
         <th>Date: {{ $invoice->invoice->created_at }}</th>

@@ -95,7 +95,7 @@
 
                                                 @if($item->status==\App\Models\InvoiceList::$statusArray[0] || $item->status==\App\Models\InvoiceList::$statusArray[1])
                                                     <div class="form-check form-switch">
-                                                        <input onclick="activeData({{ $item->id }},'/admin/labs')"
+                                                        <input onclick="statusUpdate({{ $item->id }},'/admin/labs')"
                                                                {{ $item->status==\App\Models\InvoiceList::$statusArray[1] ? 'checked' : '' }}
                                                                class="form-check-input" name="" type="checkbox"
                                                                id="status_switch{{ $item->id }}">
@@ -131,5 +131,43 @@
 @endsection
 
 @push('scripts')
+    <script !src="">
+        function statusUpdate(id, url_base_name) {
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                    toast.addEventListener('mouseenter', Swal.stopTimer)
+                    toast.addEventListener('mouseleave', Swal.resumeTimer)
+                }
+            })
+            $.ajax({
+                url: url_base_name + "/status/" + id,
+                type: "GET",
+                data: {
+                    _token: $("input[name=_token]").val()
+                },
+                success: function (response) {
 
+                    Toast.fire({
+                        icon: 'success',
+                        title: 'Successo !'
+                    })
+                    location.reload();
+                },
+                error: function (response) {
+                    Toast.fire({
+                        icon: 'error',
+                        title: 'Opps! Qualcosa non ha funzionato.'
+                    })
+                },
+
+            });
+
+
+        }
+    </script>
 @endpush

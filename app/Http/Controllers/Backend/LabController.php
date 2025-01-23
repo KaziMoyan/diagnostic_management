@@ -48,48 +48,35 @@ class LabController extends Controller
     {
         $this->checkOwnPermission('labs.index');
         $data['pageHeader'] = $this->pageHeader;
-
-        $nowDhaka = \Carbon\Carbon::now('Asia/Dhaka'); // Define the variable
-
         $query = InvoiceList::where('branch_id', auth()->user()->branch_id)
-            ->with(['product', 'invoice']); // Load related product and invoice for each invoice list
+            ->with(['product', 'invoice']);
 
-        // Join with Invoice table for filtering by creation_date and invoice_number
-        $query = $query->whereHas('invoice', function ($query) use ($request, $nowDhaka) {
             if ($request->query('status')) {
                 $query->where('status', $request->get('status'));
-            } else {
-                $query->where('status', '!=', InvoiceList::$statusArray[2]);
+            }else{
+                $query->where('status', InvoiceList::$statusArray[0]);
+                $query->orWhere('status', InvoiceList::$statusArray[1]);
             }
 
-            // Filter by creation_date from the Invoice table
-            if ($request->filled('start_date') && $request->filled('end_date')) {
-                // Filter by date range if provided
                 if ($request->filled('start_date') && $request->filled('end_date')) {
-                    $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
+                    $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
                 } elseif ($request->filled('start_date')) {
-                    $query->where('creation_date', '>=', $request->start_date);
+                    $query->where('created_at', '>=', $request->start_date);
                 } elseif ($request->filled('end_date')) {
-                    $query->where('creation_date', '<=', $request->end_date);
+                    $query->where('created_at', '>=', $request->end_date);
                 }
-            }
 
-            // Filter by invoice_number from the Invoice table
+        $query = $query->whereHas('invoice', function ($query) use ($request) {
             if ($request->filled('invoice_number')) {
                 $query->where('invoice_number', $request->invoice_number);
             }
         });
-
-        // Filter by product categories associated with Lab
         $categoryIds = Lab::where('branch_id', auth()->user()->branch_id)
             ->where('admin_id', auth()->id())
             ->pluck('category_id');
-
         $query = $query->whereHas('product', function ($query) use ($categoryIds) {
             $query->whereIn('category_id', $categoryIds);
         });
-
-        // Retrieve paginated results
         $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
 
         return view('backend.pages.labs.index', $data);
@@ -162,6 +149,7 @@ class LabController extends Controller
         $this->checkOwnPermission('labs.edit');
         $data['pageHeader'] = $this->pageHeader;
         if ($data['edited'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
+        ->where('admin_id', auth()->id())
             ->find($id)) {
             return view('backend.pages.labs.edit', $data);
         } else {
@@ -180,29 +168,29 @@ class LabController extends Controller
     {
         $this->checkOwnPermission('labs.edit');
 
-            $request->validate([
-                'description' => 'required',
-            ]);
-            try {
-                if ($row = InvoiceList::where('branch_id', auth()->user()->branch_id)
-                    ->find($id)) {
-                    $row->test_report = $request->description;
-                    $row->status = InvoiceList::$statusArray[2];
-                    $row->admin_id = auth()->id();
-                    if ($row->save()) {
-                            return RedirectHelper::routeSuccessWithSubParam($this->index_route,['status' => \request('status')] ,'<strong>Congratulations!!!</strong> Lab Created Successfully');
+        $request->validate([
+            'description' => 'required',
+        ]);
+        try {
+            if ($row = InvoiceList::where('branch_id', auth()->user()->branch_id)
+                ->find($id)) {
+                $row->test_report = $request->description;
+                $row->status = InvoiceList::$statusArray[2];
+                $row->admin_id = auth()->id();
+                if ($row->save()) {
+                    return RedirectHelper::routeSuccessWithSubParam($this->index_route, ['status' => \request('status')], '<strong>Congratulations!!!</strong> Lab Created Successfully');
 
-                    } else {
-                        return RedirectHelper::backWithInput();
-                    }
                 } else {
-                    return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
-
+                    return RedirectHelper::backWithInput();
                 }
-            } catch (QueryException $e) {
-                return $e;
-                return RedirectHelper::backWithInputFromException();
+            } else {
+                return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
+
             }
+        } catch (QueryException $e) {
+            return $e;
+            return RedirectHelper::backWithInputFromException();
+        }
     }
 
     /**
@@ -231,14 +219,14 @@ class LabController extends Controller
         $this->checkOwnPermission('labs.create');
         $row = InvoiceList::where('branch_id', auth()->user()->branch_id)
             ->find($id);
-        if (InvoiceList::$statusArray[0] == $row->status){
-        $row->status = InvoiceList::$statusArray[1];
+        if (InvoiceList::$statusArray[0] == $row->status) {
+            $row->status = InvoiceList::$statusArray[1];
             $row->admin_id = auth()->id();
         }
         if (($row->save())) {
-                return response()->json(['status' => 200]);
-            } else {
-                return response()->json(['status' => 422]);
+            return response()->json(['status' => 200]);
+        } else {
+            return response()->json(['status' => 422]);
 
         }
     }

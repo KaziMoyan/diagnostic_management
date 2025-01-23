@@ -25,6 +25,7 @@
                                         <th>#</th>
                                         <th>Name</th>
                                         <th>Room No</th>
+                                        <th>Room Name</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -34,6 +35,7 @@
                                             <td>{{ $loop->index + 1 }}</td>
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->room_no }}</td>
+                                            <td>{{ $item->room_name }}</td>
 
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"

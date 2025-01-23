@@ -8,12 +8,13 @@
         body {
             font-family: Arial, sans-serif;
             line-height: 1;
-            width: 400px;
+            width: 500px;
             margin: 0 auto;
             position: relative;
             /*transform: rotate(90deg);*/
 
         }
+
         .watermark {
             position: fixed;
             top: 30%;
@@ -28,22 +29,26 @@
 
         .header {
 
-            margin-top: -35px;
+            margin-top: -25px;
             text-align: center;
             border-bottom: 2px solid black;
             padding-bottom: 10px;
         }
+
         .header img {
             height: 80px;
         }
+
         .header h1 {
             margin: 0;
             font-size: 20px;
         }
+
         .header p {
             margin: 0;
             font-size: 10px;
         }
+
         .title {
             text-align: center;
             margin: 10px 0;
@@ -51,25 +56,30 @@
             font-weight: bold;
             text-decoration: underline;
         }
+
         .details, .tests {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
         }
+
         .details th, .details td, .tests th, .tests td {
             border: 1px solid black;
             padding: 4px;
             text-align: left;
             font-size: 10px;
         }
+
         .details th, .tests th {
             background-color: #f2f2f2;
             text-align: center;
         }
+
         .tests th {
             font-size: 12px;
         }
-        .details td{
+
+        .details td {
             /*font-weight: bold;*/
         }
 
@@ -78,6 +88,7 @@
             font-size: 14px;
             margin-right: 20px;
         }
+
         .financial-summary span {
             font-weight: bold;
         }
@@ -85,18 +96,21 @@
 </head>
 <body>
 {{--<div class="watermark">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</div>--}}
-<div class="header" style="display: table; width: 100%; border-bottom: 2px solid black; padding-bottom: 10px; border: 1px solid black;">
+<div class="header"
+     style="display: table; width: 100%; border-bottom: 2px solid black; padding-bottom: 10px; border: 1px solid black;">
     <div style="display: table-cell; width: 40%; vertical-align: middle;">
         <img src="{{ public_path('images/'.\App\Models\Setting::get('logo')) }}" alt="Logo" style="height: 80px;">
     </div>
     <div style=" display: table-cell; width: 60%; text-align: left; vertical-align: middle; color:#000;">
         <h1 style="margin: 0; font-size: 20px;">{{ \App\Models\Setting::get('company_name') }}</h1>
         <p style="margin: 0; font-size: 10px;">{{ \App\Models\Setting::get('address') }}</p>
-        <p style="margin: 0; font-size: 10px;">Mobile: {{ \App\Models\Setting::get('phone_one') }}, {{ \App\Models\Setting::get('phone_two') }}</p>
+        <p style="margin: 0; font-size: 10px;">Mobile: {{ \App\Models\Setting::get('phone_one') }}
+            , {{ \App\Models\Setting::get('phone_two') }}</p>
         <p style="margin: 0; font-size: 10px;">Email: {{ \App\Models\Setting::get('email') }}</p>
     </div>
     <div style="display: table-cell; width: 25%; text-align: left; vertical-align: middle; color:#000;">
-        <img style="width: 80px; float: right; margin-top: 10px;" src="data:image/png;base64,{{ $qrcode }}" alt="QR Code">
+        <img style="width: 80px; float: right; margin-top: 10px;" src="data:image/png;base64,{{ $qrcode }}"
+             alt="QR Code">
     </div>
 </div>
 {{--<hr style="background-color: black; margin-top: 3px;">--}}
@@ -142,18 +156,18 @@
 <table class="tests">
     <thead>
     <tr>
-        <th>SL</th>
+        <th>Code</th>
         <th>Test Name</th>
         <th>Amount (tk)</th>
     </tr>
     </thead>
     <tbody>
     @foreach($invoice->invoiceList as $key=>$item)
-    <tr>
-        <td>{{ $key+1 }}</td>
-        <td>{{ $item->product->name }}</td>
-        <td style="text-align: right;">{{ $item->price }}</td>
-    </tr>
+        <tr>
+            <td>{{ $item->product->code }}</td>
+            <td>{{ $item->product->name }}</td>
+            <td style="text-align: right;">{{ $item->price }}</td>
+        </tr>
     @endforeach
     </tbody>
     <tfoot style="margin-top: 10px;">
@@ -161,36 +175,47 @@
         <td colspan="3" style="height: 5px; border: none;"></td>
     </tr>
     <tr>
-        <td  style="height: 5px; border: none;"></td>
+        <td style="height: 5px; border: none;"></td>
         <th style="text-align: right;">Total Amount</th>
         <th style="text-align: right;">{{ $invoice->total_amount+$invoice->discount_amount }}</th>
     </tr>
     <tr>
-        <td  style="height: 5px; border: none;"></td>
+        <td style="height: 5px; border: none;">
+            <div style="width: 150px; float: right;">
+                <h1 style="text-align: center; border: 2px solid black; border-radius: 25%;">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</h1>
+            </div>
+        </td>
         <th style="text-align: right;">Discount [-]</th>
         <th style="text-align: right;">{{ $invoice->discount_amount }}</th>
     </tr>
     <tr>
-        <td  style="height: 5px; border: none;"></td>
+        <td style="height: 5px; border: none;"></td>
         <th style="text-align: right;">Due</th>
         <th style="text-align: right;">{{ $invoice->due_amount }}</th>
     </tr>
     <tr>
-        <td  style="height: 5px; border: none;"></td>
+        <td style="height: 5px; border: none;"></td>
         <th style="text-align: right;">Delivery At</th>
         <th style="text-align: right;">{{ \Carbon\Carbon::parse($invoice->delivery_at)->format('d-m-Y h:i A') }}</th>
     </tr>
     </tfoot>
 </table>
-<p>Room No:
-@foreach($invoice->invoiceList as $key=>$item)
-        <span>{{ $item->product->category->room_no }} ,</span>
-@endforeach
-</p>
-<hr>
-<div style="width: 150px; float: right;">
-    <h1 style="text-align: center; border: 2px solid black; border-radius: 25%;">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</h1>
+<h4>Posting By : {{ $invoice->admin->name ?? 'N/A' }}</h4>
+Rooms :<div style="width:100%; margin-top: -10px;">
+     <table class="tests" >
+      <tr>
+          <td style="width: 50px; float: left;">Collection</td>
+          @foreach($invoice->invoiceList->pluck('product.category')->unique('room_no') as $category)
+            <td style="width: 50px; float: left;">{{ $category->room_no }}</td>
+            <td style="width: 50px; float: left;"> {{ $category->room_name }}</td>
+        @endforeach
+      </tr>
+
+    </table>
+
 </div>
-{!! \App\Models\Setting::get('footer_invoice') !!}
+{{--<hr>--}}
+
+{{--{!! \App\Models\Setting::get('footer_invoice') !!}--}}
 </body>
 </html>
