@@ -41,15 +41,15 @@ class RolePermissionSeeder extends Seeder
                 ]
             ],
                     // users Permissions
-            [
-                'group_name' => 'users',
-                'permissions' => [
-                    'users.create',
-                    'users.index',
-                    'users.edit',
-                    'users.delete',
-                ]
-            ],
+//            [
+//                'group_name' => 'users',
+//                'permissions' => [
+//                    'users.create',
+//                    'users.index',
+//                    'users.edit',
+//                    'users.delete',
+//                ]
+//            ],
 
                     // roles Permissions
             [

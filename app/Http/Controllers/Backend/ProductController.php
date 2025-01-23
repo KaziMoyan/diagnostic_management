@@ -47,8 +47,15 @@ class ProductController extends Controller
     {
         $this->checkOwnPermission('products.index');
         $data['pageHeader'] = $this->pageHeader;
+        $searchTerm = \request('search');
         $data['datas'] = Product::where('branch_id', auth()->user()->branch_id)
-            ->orderBy('id', 'DESC')->paginate(10);
+            ->where(function ($query) use ($searchTerm) {
+                $query->where('name', 'LIKE', '%' . $searchTerm . '%')
+                    ->orWhere('code', 'LIKE', '%' . $searchTerm . '%');
+            })
+            ->orderBy('code', 'ASC')
+            ->paginate(20);
+
         return view('backend.pages.products.index', $data);
     }
 

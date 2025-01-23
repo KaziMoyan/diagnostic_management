@@ -51,7 +51,4 @@ function removeOldImage($file)
 {
     unset($file);
 }
-function mySubdomain()
-{
-    return session('subdomain');
-}
+

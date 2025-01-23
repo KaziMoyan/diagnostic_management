@@ -15,6 +15,21 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="card-title">{{ $pageHeader['title'] }}'s List</h4>
+                            <form action="" method="get">
+                                @csrf
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label for="search">Test Name / Code</label>
+                                        <input type="text" name="search"  id="search"
+                                               class="form-control"
+                                               value="{{ request('search') }}">
+                                    </div>
+                                    <div class="col-md-3 d-flex align-items-end">
+                                        <button type="submit" class="btn btn-primary">Filter</button>
+                                        <a href="{{ route('admin.products.index') }}" class="btn btn-secondary ms-2">Reset</a>
+                                    </div>
+                                </div>
+                            </form>
                             <p class="card-description">
                                 @include('backend.layouts.partials.message')
                             </p>
@@ -30,9 +45,9 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @forelse($datas as $item)
+                                    @forelse($datas as  $key =>$item)
                                         <tr id="table-data{{ $item->id }}">
-                                            <td>{{ $loop->index + 1 }}</td>
+                                            <td>{{\App\Helper\CustomHelper::startIndexDynamic($datas) + $key }}</td>
                                             <td>{{ $item->name }}({{ $item->code }})</td>
                                             <td>{{ $item->price }}</td>
                                             <td>{{ $item->reefer_fee }}</td>

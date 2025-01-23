@@ -17,19 +17,21 @@ class CategoriesSeeder extends Seeder
     public function run()
     {
         $categories = [
-            ['branch_id' =>1,'name' => 'Hematology'],
-            ['branch_id' =>1,'name' => 'Biochemical'],
-            ['branch_id' =>1,'name' => 'Electrolytes'],
-            ['branch_id' =>1,'name' => 'Serology'],
-            ['branch_id' =>1,'name' => 'Urine'],
-            ['branch_id' =>1,'name' => 'Stool'],
-            ['branch_id' =>1,'name' => 'Gram Stain'],
-            ['branch_id' =>1,'name' => 'Hormone Analysis & Others'],
-            ['branch_id' =>1,'name' => 'Orthopantomogram (OPG)'],
-            ['branch_id' =>1,'name' => 'X-Ray DR/CR Contrasol'],
-            ['branch_id' =>1,'name' => 'Ultra Sonogram'],
-            ['branch_id' =>1,'name' => 'Cardiac'],
-            ['branch_id' =>1,'name' => 'Video Endoscopy'],
+            ['branch_id' =>2,'name' => 'Hematology', 'room_no' => 101, 'room_name' => 'ECG'],
+            ['branch_id' =>2,'name' => 'Biochemical', 'room_no' => 101, 'room_name' => 'ECG'],
+            ['branch_id' =>2,'name' => 'Electrolytes', 'room_no' => 101, 'room_name' => 'ECG'],
+            ['branch_id' =>2,'name' => 'Serology', 'room_no' => 101, 'room_name' => 'ECG'],
+            ['branch_id' =>2,'name' => 'Urine', 'room_no' => 102, 'room_name' => 'CBC'],
+            ['branch_id' =>2,'name' => 'Stool', 'room_no' => 102, 'room_name' => 'CBC'],
+            ['branch_id' =>2,'name' => 'Gram Stain', 'room_no' => 102, 'room_name' => 'CBC'],
+            ['branch_id' =>2,'name' => 'Hormone Analysis & Others', 'room_no' => 103, 'room_name' => 'Blood'],
+            ['branch_id' =>2,'name' => 'C/S', 'room_no' => 103, 'room_name' => 'Blood'],
+            ['branch_id' =>2,'name' => 'Orthopantomogram (OPG)', 'room_no' => 103, 'room_name' => 'Blood'],
+            ['branch_id' =>2,'name' => 'X-Ray DR/CR', 'room_no' => 103, 'room_name' => 'Blood'],
+            ['branch_id' =>2,'name' => 'X-Ray DR/CR Contrasol', 'room_no' => 103, 'room_name' => 'Blood'],
+            ['branch_id' =>2,'name' => 'Ultra Sonogram', 'room_no' => 103, 'room_name' => 'Blood'],
+            ['branch_id' =>2,'name' => 'Cardiac', 'room_no' => 101, 'room_name' => 'ECHO'],
+            ['branch_id' =>2,'name' => 'Video Endoscopy', 'room_no' => 101, 'room_name' => 'ECHO'],
         ];
 
         \DB::table('categories')->insert($categories);

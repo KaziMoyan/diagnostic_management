@@ -14,10 +14,18 @@ class ApiController extends Controller
     public function getProducts(Request $request)
     {
         $query = $request->get('query');
-        $products = Product::where('branch_id', auth()->user()->branch_id)
-            ->where('name', 'LIKE', '%' . $query . '%')->orWhere('code', 'LIKE', '%' . $query . '%')->get(['name', 'price', 'reefer_fee', 'id as productID']);
+        $branchId = auth()->user()->branch_id;
+
+        $products = Product::where('branch_id', $branchId) // Always filter by branch
+        ->where(function ($q) use ($query) {
+            $q->where('name', 'LIKE', '%' . $query . '%')
+                ->orWhere('code', 'LIKE', '%' . $query . '%');
+        })
+            ->get(['name', 'price', 'reefer_fee', 'id as productID']);
+
         return response()->json($products);
     }
+
     public function getReefs(Request $request)
     {
         $query = $request->get('query');

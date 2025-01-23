@@ -327,4 +327,13 @@ class CustomHelper {
     }
     return false;
   }
+
+    public static function startIndexDynamic($datas)
+    {
+        $perPage = $datas->perPage(); // Number of items per page
+        $currentPage = $datas->currentPage(); // Current page number
+        return ($currentPage - 1) * $perPage + 1;
+    }
+
+
 }

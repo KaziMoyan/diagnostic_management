@@ -34,6 +34,13 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/clearall', function () {
+    Artisan::call('cache:clear');
+    Artisan::call('route:clear');
+    Artisan::call('view:clear');
+    Artisan::call('config:clear');
+    echo "Cleared all caches successfully.";
+});
 
 //Route::get('/dashboard', function () {
 //    return view('dashboard');
