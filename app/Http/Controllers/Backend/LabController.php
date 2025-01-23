@@ -51,20 +51,29 @@ class LabController extends Controller
         $query = InvoiceList::where('branch_id', auth()->user()->branch_id)
             ->with(['product', 'invoice']);
 
-            if ($request->query('status')) {
-                $query->where('status', $request->get('status'));
-            }else{
-                $query->where('status', InvoiceList::$statusArray[0]);
-                $query->orWhere('status', InvoiceList::$statusArray[1]);
-            }
+//        else {
+//            $query->where('status', InvoiceList::$statusArray[0]);
+//        }
+        if ($request->query('status') == InvoiceList::$statusArray[0]) {
+            $query->where('status', $request->get('status'));
+        }else if ($request->query('status') == InvoiceList::$statusArray[1]) {
+            $query->where('status', $request->get('status'));
+            $query->where('admin_id', auth()->id());
+        }else if ($request->query('status') == InvoiceList::$statusArray[2]) {
+            $query->where('status', $request->get('status'));
+            $query->where('admin_id', auth()->id());
+        }else{
+            $query->where('status', InvoiceList::$statusArray[0]);
+            $query->orWhere('status', InvoiceList::$statusArray[1]);
+        }
 
-                if ($request->filled('start_date') && $request->filled('end_date')) {
-                    $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
-                } elseif ($request->filled('start_date')) {
-                    $query->where('created_at', '>=', $request->start_date);
-                } elseif ($request->filled('end_date')) {
-                    $query->where('created_at', '>=', $request->end_date);
-                }
+        if ($request->filled('start_date') && $request->filled('end_date')) {
+            $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
+        } elseif ($request->filled('start_date')) {
+            $query->where('created_at', '>=', $request->start_date);
+        } elseif ($request->filled('end_date')) {
+            $query->where('created_at', '>=', $request->end_date);
+        }
 
         $query = $query->whereHas('invoice', function ($query) use ($request) {
             if ($request->filled('invoice_number')) {
@@ -77,7 +86,7 @@ class LabController extends Controller
         $query = $query->whereHas('product', function ($query) use ($categoryIds) {
             $query->whereIn('category_id', $categoryIds);
         });
-        $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
+        $data['datas'] = $query->orderBy('id', 'desc')->paginate(20);
 
         return view('backend.pages.labs.index', $data);
     }
@@ -149,7 +158,7 @@ class LabController extends Controller
         $this->checkOwnPermission('labs.edit');
         $data['pageHeader'] = $this->pageHeader;
         if ($data['edited'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
-        ->where('admin_id', auth()->id())
+            ->where('admin_id', auth()->id())
             ->find($id)) {
             return view('backend.pages.labs.edit', $data);
         } else {
