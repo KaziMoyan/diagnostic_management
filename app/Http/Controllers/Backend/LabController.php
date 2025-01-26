@@ -50,22 +50,23 @@ class LabController extends Controller
         $data['pageHeader'] = $this->pageHeader;
         $query = InvoiceList::where('branch_id', auth()->user()->branch_id)
             ->with(['product', 'invoice']);
-
-//        else {
-//            $query->where('status', InvoiceList::$statusArray[0]);
-//        }
         if ($request->query('status') == InvoiceList::$statusArray[0]) {
             $query->where('status', $request->get('status'));
         }else if ($request->query('status') == InvoiceList::$statusArray[1]) {
-            $query->where('status', $request->get('status'));
-            $query->where('admin_id', auth()->id());
+            $query->where('status', InvoiceList::$statusArray[1])
+                ->where('admin_id', auth()->id());
         }else if ($request->query('status') == InvoiceList::$statusArray[2]) {
             $query->where('status', $request->get('status'));
             $query->where('admin_id', auth()->id());
         }else{
-            $query->where('status', InvoiceList::$statusArray[0]);
-            $query->orWhere('status', InvoiceList::$statusArray[1]);
-        }
+            $query->where(function ($q) {
+                $q->where('status', InvoiceList::$statusArray[0])
+                    ->orWhere(function ($q2) {
+                        $q2->where('status', InvoiceList::$statusArray[1])
+                            ->where('admin_id', auth()->id());
+                    });
+            });
+             }
 
         if ($request->filled('start_date') && $request->filled('end_date')) {
             $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
