@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Backend;
 
+use App\Helper\CustomHelper;
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Invoice;
 use App\Models\InvoiceList;
 use App\Models\Lab;
+use App\Models\Setting;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -52,13 +54,13 @@ class LabController extends Controller
             ->with(['product', 'invoice']);
         if ($request->query('status') == InvoiceList::$statusArray[0]) {
             $query->where('status', $request->get('status'));
-        }else if ($request->query('status') == InvoiceList::$statusArray[1]) {
+        } else if ($request->query('status') == InvoiceList::$statusArray[1]) {
             $query->where('status', InvoiceList::$statusArray[1])
                 ->where('admin_id', auth()->id());
-        }else if ($request->query('status') == InvoiceList::$statusArray[2]) {
+        } else if ($request->query('status') == InvoiceList::$statusArray[2]) {
             $query->where('status', $request->get('status'));
             $query->where('admin_id', auth()->id());
-        }else{
+        } else {
             $query->where(function ($q) {
                 $q->where('status', InvoiceList::$statusArray[0])
                     ->orWhere(function ($q2) {
@@ -66,7 +68,7 @@ class LabController extends Controller
                             ->where('admin_id', auth()->id());
                     });
             });
-             }
+        }
 
         if ($request->filled('start_date') && $request->filled('end_date')) {
             $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
@@ -179,14 +181,21 @@ class LabController extends Controller
         $this->checkOwnPermission('labs.edit');
 
         $request->validate([
-            'description' => 'required',
+            'description' => 'nullable',
+            'file' => 'nullable|mimes:jpg,png,pdf,doc,docx,xlsx,csv|max:300',
         ]);
-        try {
+
+//        try {
             if ($row = InvoiceList::where('branch_id', auth()->user()->branch_id)
                 ->find($id)) {
                 $row->test_report = $request->description;
                 $row->status = InvoiceList::$statusArray[2];
                 $row->admin_id = auth()->id();
+                if ($request->hasFile('file')) {
+                    CustomHelper::deleteFile('images/'.auth()->user()->branch_id.'/'.$row->document);
+                    $logoPath = CustomHelper::imageUpload($request->file('file'), 'test-reports'.auth()->user()->branch_id);
+                    $row->document = $logoPath;
+                }
                 if ($row->save()) {
                     return RedirectHelper::routeSuccessWithSubParam($this->index_route, ['status' => \request('status')], '<strong>Congratulations!!!</strong> Lab Created Successfully');
 
@@ -197,10 +206,10 @@ class LabController extends Controller
                 return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
 
             }
-        } catch (QueryException $e) {
-            return $e;
-            return RedirectHelper::backWithInputFromException();
-        }
+//        } catch (QueryException $e) {
+//            return $e;
+//            return RedirectHelper::backWithInputFromException();
+//        }
     }
 
     /**

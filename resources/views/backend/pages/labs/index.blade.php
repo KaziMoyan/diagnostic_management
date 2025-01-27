@@ -83,9 +83,15 @@
                                                     {{ $item->status }}
                                                 </span>
                                                 @if($item->status==\App\Models\InvoiceList::$statusArray[2])
+{{--                                                    <a class="badge bg-danger" target="_blank"--}}
+{{--                                                       href="{{ route('admin.lab.report.pdf-preview',$item->id) }}"><i--}}
+{{--                                                            class="fas fa-file-pdf"></i></a>   --}}
+{{--                                                    --}}
+                                                @if($item->document != null)
                                                     <a class="badge bg-danger" target="_blank"
-                                                       href="{{ route('admin.lab.report.pdf-preview',$item->id) }}"><i
-                                                            class="fas fa-file-pdf"></i></a>
+                                                       href="{{ route('admin.lab.report.file-download',$item->id) }}"><i
+                                                            class="fas fa-download"></i></a>
+                                                    @endif
                                                         <a class="badge bg-info"
                                                            href="{{ route('admin.labs.edit',[$item->id]). '?status=' . request('status') }}"><i
                                                                 class="fas fa-pencil"></i></a>

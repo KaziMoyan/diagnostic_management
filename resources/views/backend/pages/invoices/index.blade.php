@@ -36,7 +36,7 @@
                                     </div>
                                     <div class="col-md-3">
                                         <label for="end_date">Invoice:</label>
-                                        <input type="text" name="invoice_number"  id="invoice_number"
+                                        <input type="text" name="invoice_number" id="invoice_number"
                                                class="form-control"
                                                value="{{ request('invoice_number') }}">
                                     </div>
@@ -47,9 +47,14 @@
                                 </div>
                             </form>
                             <div class="table-responsive">
-                                <p class="text-end"><span
-                                        class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection+$discount_amount }} </span></span>
-                                    | <span
+                                <p class="text-end">
+                                    <span
+                                        class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection }} </span></span>
+                                    |
+                                    <span
+                                        class="bg-success text-white p-1 ">Discount : <span>{{ $discount_amount }} </span></span>
+                                    |
+                                    <span
                                         class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span>
                                 </p>
                                 <table class="table table-striped">
@@ -69,8 +74,7 @@
                                     <tbody>
                                     @forelse($datas as $item)
                                         <tr id="table-data{{ $item->id }}">
-                                            {{--                                            <td>{{ $loop->index + 1 }}</td>--}}
-                                            <td>{{ $item->invoice_number }}</td>
+                                            <td>{{ $loop->index + 1 }}. {{ $item->invoice_number }}</td>
                                             <td>{{ $item->patient_name ?? 'NA'}}</td>
                                             <td>{{ $item->reeferDr->name ?? 'NA' }}</td>
                                             <td>{{ $item->reeferBy->name ?? 'NA' }}
@@ -91,8 +95,8 @@
                                             </td>
                                             <td>
                                                 @if ( $userGuard->can('invoices.edit'))
-                                                <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
-                                                   class="badge bg-info"><i class="fas fa-pen"></i></a>
+                                                    <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
+                                                       class="badge bg-info"><i class="fas fa-pen"></i></a>
                                                 @endif
                                                 <a target="_blank"
                                                    href="{{ route('admin.invoices.pdf-preview',$item->id) }}"

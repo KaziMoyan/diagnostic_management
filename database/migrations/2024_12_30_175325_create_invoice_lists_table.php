@@ -22,6 +22,7 @@ return new class extends Migration
             $table->decimal('price', 15, 2)->nullable();
             $table->decimal('refer_fee', 15, 2)->nullable();
             $table->longText('test_report')->nullable();
+            $table->string('document')->nullable();
             $table->string('status')->default(\App\Models\InvoiceList::$statusArray[0]);
             $table->timestamps();
         });

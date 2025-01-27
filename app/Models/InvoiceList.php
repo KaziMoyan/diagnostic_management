@@ -18,6 +18,7 @@ class InvoiceList extends Model
         'price',
         'refer_fee',
         'test_report',
+        'document',
         'status',
     ];
     public static $statusArray = ['Pending', 'Processing', 'Complete', 'Rejected'];

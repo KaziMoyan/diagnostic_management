@@ -389,9 +389,24 @@ class InvoiceController extends Controller
     }
     public function reportPdfPreview($id)
     {
+        $data['pageHeader'] = $this->pageHeader;
         $data['invoice'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
             ->with('invoice')->find($id);
         return Pdf::loadView('backend.pages.invoices.report-pdf', $data)->stream('preview.pdf');
+    }
+    public function reportfileDownload($id)
+    {
+        $invoice = InvoiceList::where('branch_id', auth()->user()->branch_id)
+            ->with('invoice')->find($id);
+        if (!$invoice) {
+            return back()->with('error', 'Invoice not found.');
+        }
+        $filePath = public_path('images/' . $invoice->document);
+        if (!file_exists($filePath)) {
+            return back()->with('error', 'File not found.');
+        }
+        $customFileName = $invoice->invoice->patient_name . '_Report_' . $invoice->invoice->invoice_number . '.' . pathinfo($invoice->document, PATHINFO_EXTENSION);
+        return response()->download($filePath, $customFileName);
     }
 
     public function invoiceStatus($id)
