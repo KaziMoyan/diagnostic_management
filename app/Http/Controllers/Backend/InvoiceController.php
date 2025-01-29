@@ -168,7 +168,7 @@ class InvoiceController extends Controller
                 $row->discount_amount = $request['paymentDetails']['discount_amount'];
                 if ($request['customerDetails']['refer_id'] !=null){
                     $row->refer_fee_total =
-                        self::refferAmount($request['customerDetails']['refer_id'],$request['paymentDetails']['total_amount'],$request['paymentDetails']['discount_amount']);
+                        self::refferAmount($request['customerDetails']['refer_id'],($request['paymentDetails']['total_amount']+$request['paymentDetails']['discount_amount']),$request['paymentDetails']['discount_amount']);
                 }else{
                     $row->refer_fee_total = 0.00;
                 }
@@ -219,7 +219,8 @@ class InvoiceController extends Controller
     public function refferAmount($refferId,$totalAmount,$discount)
     {
         $ref = Reefer::find($refferId);
-        return round(($ref->percent*$totalAmount)/100)-$discount > 0 ? round(($ref->percent*$totalAmount)/100)-$discount : 0;
+//        dd(round((($ref->percent*$totalAmount)/100)-$discount));
+        return round((($ref->percent*$totalAmount)/100)-$discount) > 0 ? round((($ref->percent*$totalAmount)/100)-$discount) : 0;
     }
     /**
      * Display the specified resource.

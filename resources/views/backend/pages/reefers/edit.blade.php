@@ -29,12 +29,12 @@
                                         @enderror
                                     </div>
                                     <div class="form-group col-md-6">
-                                        <label for="phone">Price<strong
+                                        <label for="phone">Phone<strong
                                                 class="text-danger">*</strong></label>
                                         <input id="phone"
                                                class="form-control @error('phone') is-invalid @enderror"
                                                name="phone" type="number"
-                                               value="{{ old('rice',$edited->phone) }}">
+                                               value="{{ old('phone',$edited->phone) }}">
                                         @error('phone')
                                         <strong class="text-danger">{{ $errors->first('phone') }}</strong>
                                         @enderror

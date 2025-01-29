@@ -46,7 +46,7 @@
                                                             <input type="text" readonly
                                                                    value="{{ $singleData->reeferBy->name ?? 'N/A' }}"
                                                                    class="form-control" name="reefer_name"
-                                                                   id="reefer_name"
+                                                                   id="name"
                                                                    required>
                                                             <input type="hidden" class="form-control"
                                                                    value="{{ $singleData->refer_id }}" name="refer_id"
@@ -55,9 +55,7 @@
                                                             <input type="hidden" class="form-control" name="invoice_id"
                                                                    id="invoice_id"
                                                                    value="{{ $singleData->id }}" required>
-                                                            <input type="hidden" class="form-control" name="name"
-                                                                   id="name"
-                                                                   value="Refer Payment" required>
+
                                                             <input type="hidden" class="form-control" name="reason"
                                                                    id="reason"
                                                                    value=" Refer Payment" required>

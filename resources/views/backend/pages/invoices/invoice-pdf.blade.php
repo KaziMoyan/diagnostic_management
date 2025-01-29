@@ -225,7 +225,7 @@
 
     </div>
 
-    <p style="font-size: 10px;"><strong>Note: The authority will not be held responsible if the report is not collected within 30 days.</strong></p>
+    <img src="{{ public_path('note.png') }}" alt="Logo" style="height: 20px;">
 
     {{--{!! \App\Models\Setting::get('footer_invoice') !!}--}}
     </body>
