@@ -49,8 +49,19 @@ class EmployeeController extends Controller
     {
         $this->checkOwnPermission('employees.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = Employee::where('branch_id', auth()->user()->branch_id)
-            ->orderBy('id', 'DESC')->paginate(10);
+        $currentMonth = Carbon::now()->format('F');
+        $currentYear = Carbon::now()->format('Y');
+        $employees = Employee::with('employeeSalaries')->where('branch_id', auth()->user()->branch_id)
+            ->orderBy('id', 'DESC')->paginate(20);
+
+       $employees->getCollection()->transform(function ($employee) use ($currentMonth, $currentYear) {
+            // Check if any salary record matches the current month and year
+            $employee->salary_paid = $employee->employeeSalaries->contains(function ($salary) use ($currentMonth, $currentYear) {
+                return $salary->month == $currentMonth && $salary->year == $currentYear;
+            });
+            return $employee;
+        });
+        $data['datas'] = $employees;
         return view('backend.pages.employees.index', $data);
     }
 
@@ -219,19 +230,20 @@ class EmployeeController extends Controller
             $row->month = $request->month;
             $row->year = $request->year;
             $row->salary = $request->salary;
+            $row->payment_type = $request->payment_type;
 
             if ($row->save()) {
                 // Create Cost record
-                $cost = new Cost();
-                $row->branch_id = auth()->user()->branch_id;
-                $cost->name = 'Salary';
-                $cost->reason = 'Salary - '.$request->month.'-'.$request->year;
-                $cost->amount = $request->salary;
-                $cost->payment_type = $request->payment_type;
-                $cost->created_at = Carbon::now('Asia/Dhaka');
+//                $cost = new Cost();
+//                $row->branch_id = auth()->user()->branch_id;
+//                $cost->name = 'Salary';
+//                $cost->reason = 'Salary - '.$request->month.'-'.$request->year;
+//                $cost->amount = $request->salary;
+//                $cost->payment_type = $request->payment_type;
+//                $cost->created_at = Carbon::now('Asia/Dhaka');
 
                 // Save Cost record
-                $cost->save();
+//                $cost->save();
 
                 \DB::commit();
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Employee Created Successfully');
@@ -240,7 +252,7 @@ class EmployeeController extends Controller
                 return RedirectHelper::backWithInput();
             }
         } catch (\Exception $e) {
-            dd($e);
+//            dd($e);
             \DB::rollBack();
             return RedirectHelper::backWithInput();
         }

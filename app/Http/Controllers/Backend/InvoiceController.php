@@ -6,6 +6,7 @@ use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Invoice;
 use App\Models\InvoiceList;
+use App\Models\Reefer;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Endroid\QrCode\QrCode;
@@ -77,7 +78,7 @@ class InvoiceController extends Controller
 
 // Paginate results
         $data['datas'] = $query->where('branch_id', auth()->user()->branch_id)
-            ->orderBy('id', 'desc')->paginate(10);
+            ->orderBy('id', 'desc')->paginate(30);
 
 // Add the totals to the response
         $data['total_collection'] = $totalCollection;
@@ -166,7 +167,8 @@ class InvoiceController extends Controller
                 $row->paid_amount = $request['paymentDetails']['paid_amount'];
                 $row->discount_amount = $request['paymentDetails']['discount_amount'];
                 if ($request['customerDetails']['refer_id'] !=null){
-                    $row->refer_fee_total = $request['paymentDetails']['refer_fee_total'];
+                    $row->refer_fee_total =
+                        self::refferAmount($request['customerDetails']['refer_id'],$request['paymentDetails']['total_amount'],$request['paymentDetails']['discount_amount']);
                 }else{
                     $row->refer_fee_total = 0.00;
                 }
@@ -214,6 +216,11 @@ class InvoiceController extends Controller
 
     }
 
+    public function refferAmount($refferId,$totalAmount,$discount)
+    {
+        $ref = Reefer::find($refferId);
+        return round(($ref->percent*$totalAmount)/100)-$discount > 0 ? round(($ref->percent*$totalAmount)/100)-$discount : 0;
+    }
     /**
      * Display the specified resource.
      *
@@ -298,7 +305,7 @@ class InvoiceController extends Controller
                 $row->paid_amount = $request['paymentDetails']['paid_amount'];
                 $row->discount_amount = $request['paymentDetails']['discount_amount'];
                 if ($request['customerDetails']['refer_id'] !=null){
-                $row->refer_fee_total = $request['paymentDetails']['refer_fee_total'];
+                $row->refer_fee_total = self::refferAmount($request['customerDetails']['refer_id'],($request['paymentDetails']['total_amount']+$request['paymentDetails']['discount_amount']),$request['paymentDetails']['discount_amount']);
                 }else{
                     $row->refer_fee_total = 0.00;
                 }

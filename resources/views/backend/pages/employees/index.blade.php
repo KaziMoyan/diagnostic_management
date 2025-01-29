@@ -37,7 +37,7 @@
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->phone }}</td>
                                             <td>{{ $item->designation }}</td>
-                                            <td>{{ $item->salary }}</td>
+                                            <td>{{ $item->salary }} <span class="badge bg-{{ $item->salary_paid == true ? 'info' : 'danger' }}">{{ $item->salary_paid == true ? 'Paid' : 'Due' }}</span></td>
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
                                                    class="badge bg-success"><i class="fas fa-pencil"></i></a>
@@ -68,7 +68,7 @@
 
             </div>
         </div>
-        
+
     </div>
     <!-- main-panel ends -->
 @endsection

@@ -19,8 +19,8 @@
                             <form class="cmxform" method="post" action="{{ route($pageHeader['update_route'], $edited->id) }}">
                                 @method('PUT')
                                 @csrf
-                                <fieldset>
-                                    <div class="form-group">
+                                <fieldset class="row">
+                                    <div class="form-group col-md-6">
                                         <label for="name">Name <strong class="text-danger">*</strong></label>
                                         <input id="name" class="form-control "
                                                name="name" type="text" value="{{ old('name',$edited->name) }}">
@@ -28,24 +28,33 @@
                                         <strong class="text-danger">{{ $errors->first('name') }}</strong>
                                         @enderror
                                     </div>
-                                    <div class="form-group">
-                                        <label for="price">Price<strong
+                                    <div class="form-group col-md-6">
+                                        <label for="phone">Price<strong
                                                 class="text-danger">*</strong></label>
-                                        <input id="price"
-                                               class="form-control @error('price') is-invalid @enderror"
-                                               name="price" type="number"
-                                               value="{{ old('rice',$edited->price) }}">
-                                        @error('price')
-                                        <strong class="text-danger">{{ $errors->first('price') }}</strong>
+                                        <input id="phone"
+                                               class="form-control @error('phone') is-invalid @enderror"
+                                               name="phone" type="number"
+                                               value="{{ old('rice',$edited->phone) }}">
+                                        @error('phone')
+                                        <strong class="text-danger">{{ $errors->first('phone') }}</strong>
                                         @enderror
                                     </div>
-                                    <div class="form-group">
-                                        <label for="description">Description</label>
-                                        <input id="description"
+                                    <div class="form-group col-md-6">
+                                        <label for="designation">Description</label>
+                                        <input id="designation"
                                                class="form-control"
-                                               name="description" type="text" value="{{ old('description',$edited->description) }}">
-                                        @error('description')
-                                        <strong class="text-danger">{{ $errors->first('description') }}</strong>
+                                               name="designation" type="text" value="{{ old('designation',$edited->designation) }}">
+                                        @error('designation')
+                                        <strong class="text-danger">{{ $errors->first('designation') }}</strong>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="percent">Percent</label>
+                                        <input id="percent"
+                                               class="form-control"
+                                               name="percent" type="number" value="{{ old('percent',$edited->percent) }}">
+                                        @error('percent')
+                                        <strong class="text-danger">{{ $errors->first('percent') }}</strong>
                                         @enderror
                                     </div>
 

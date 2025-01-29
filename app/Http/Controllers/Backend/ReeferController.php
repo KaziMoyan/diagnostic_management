@@ -75,6 +75,7 @@ class ReeferController extends Controller
         $this->checkOwnPermission('reefers.create');
         $rules = [
             'name' => 'required|max:200',
+            'percent' => 'required',
         ];
         $request->validate($rules);
         try {
@@ -83,6 +84,7 @@ class ReeferController extends Controller
             $row->name = $request->name;
             $row->phone = $request->phone;
             $row->designation = $request->designation;
+            $row->percent = $request->percent;
 
             if ($row->save()) {
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Reefer Created Successfully');
@@ -140,16 +142,16 @@ class ReeferController extends Controller
 
             $request->validate([
                 'name' => 'required|max:200',
+                'percent' => 'required',
 
             ]);
             try {
                 if($row = Reefer::where('branch_id', auth()->user()->branch_id)
                     ->find($id)){
-
-
-                $row->name = $request->name;
+                    $row->name = $request->name;
                     $row->phone = $request->phone;
                     $row->designation = $request->designation;
+                    $row->percent = $request->percent;
 
                 if ($row->save()) {
                     return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Reefer Created Successfully');

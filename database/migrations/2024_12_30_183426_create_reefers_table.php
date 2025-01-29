@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->string('designation')->nullable();
             $table->string('phone')->nullable();
+            $table->integer('percent')->default(0);
             $table->timestamps();
         });
     }

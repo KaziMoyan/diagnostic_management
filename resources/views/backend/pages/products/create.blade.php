@@ -49,7 +49,7 @@
                                         <input id="code"
                                                class="form-control"
                                                name="code" type="number"
-                                               value="{{ old('code') }}">
+                                               value="{{ old('code',$nextCode) }}">
                                         @error('code')
                                         <strong class="text-danger">{{ $errors->first('code') }}</strong>
                                         @enderror

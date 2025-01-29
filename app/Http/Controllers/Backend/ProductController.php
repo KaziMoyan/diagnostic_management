@@ -53,8 +53,8 @@ class ProductController extends Controller
                 $query->where('name', 'LIKE', '%' . $searchTerm . '%')
                     ->orWhere('code', 'LIKE', '%' . $searchTerm . '%');
             })
-            ->orderBy('code', 'ASC')
-            ->paginate(20);
+            ->orderBy('id', 'DESC')
+            ->paginate(30);
 
         return view('backend.pages.products.index', $data);
     }
@@ -70,6 +70,11 @@ class ProductController extends Controller
         $data['pageHeader'] = $this->pageHeader;
         $data['categories'] = Category::where('branch_id', auth()->user()->branch_id)
             ->get(['id', 'name']);
+        $branchId = auth()->user()->branch_id;
+
+        // Get the latest product code for the same branch
+        $latestProduct = Product::where('branch_id', $branchId)->orderBy('code', 'DESC')->first();
+        $data['nextCode'] = $latestProduct ? $latestProduct->code + 1 : 1001;
         return view('backend.pages.products.create', $data);
     }
 
@@ -82,16 +87,26 @@ class ProductController extends Controller
     public function store(Request $request)
     {
 //        return $request;
+        $branchId = auth()->user()->branch_id;
         $this->checkOwnPermission('products.create');
         $rules = [
             'category_id' => 'required',
             'name' => 'required|max:200',
             'price' => 'required|numeric|min:0',
-            'reefer_fee' => 'required|numeric|min:0',
+            'reefer_fee' => 'nullable|numeric|min:0',
             'description' => 'nullable',
+            'code' => [
+                'required', 'string', 'max:255',
+                function ($attribute, $value, $fail) use ($branchId) {
+                    if (Product::where('code', $value)->where('branch_id', $branchId)->exists()) {
+                        $fail('The product code already exists for this branch.');
+                    }
+                },
+            ],
         ];
         $request->validate($rules);
         try {
+
             $row = new Product();
             $row->branch_id = auth()->user()->branch_id;
             $row->category_id = $request->category_id;
@@ -136,10 +151,10 @@ class ProductController extends Controller
     {
         $this->checkOwnPermission('products.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if($data['edited'] = Product::where('branch_id', auth()->user()->branch_id)
+        if ($data['edited'] = Product::where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
-        return view('backend.pages.products.edit', $data);
-        }else{
+            return view('backend.pages.products.edit', $data);
+        } else {
             return RedirectHelper::backWithInputFromException();
         }
     }
@@ -154,25 +169,35 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         $this->checkOwnPermission('products.edit');
-
-            $request->validate([
+        $branchId = auth()->user()->branch_id;
+        $request->validate([
 //                'category_id' => 'required',
-                'name' => 'required|max:200',
-                'price' => 'required|numeric|min:0',
-                'description' => 'nullable',
-            ]);
-            try {
+            'name' => 'required|max:200',
+            'price' => 'required|numeric|min:0',
+            'description' => 'nullable',
+            'code' => [
+                'required', 'string', 'max:255',
+                function ($attribute, $value, $fail) use ($branchId, $id) {
+                    if (Product::where('code', $value)
+                        ->where('branch_id', $branchId)
+                        ->where('id', '!=', $id) // Ignore current product's ID
+                        ->exists()) {
+                        $fail('The product code already exists for this branch.');
+                    }
+                },
+            ],
+        ]);
+        try {
 //               return $request;
-                if($row = Product::where('branch_id', auth()->user()->branch_id)
-                    ->find($id)){
+            if ($row = Product::where('branch_id', auth()->user()->branch_id)
+                ->find($id)) {
 
 //                    $row->category_id = $request->category_id;
                 $row->name = $request->name;
-                    $row->code = $request->code;
-
-                    $row->price = $request->price;
+                $row->code = $request->code;
+                $row->price = $request->price;
                 $row->description = $request->description;
-                    $row->reefer_fee = $request->reefer_fee ?? 0;
+                $row->reefer_fee = $request->reefer_fee ?? 0;
 
                 if ($row->save()) {
                     return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Product Created Successfully');
@@ -180,14 +205,14 @@ class ProductController extends Controller
                 } else {
                     return RedirectHelper::backWithInput();
                 }
-                }else{
-                    return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
+            } else {
+                return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
 
-                }
-            } catch (QueryException $e) {
-                return $e;
-                return RedirectHelper::backWithInputFromException();
             }
+        } catch (QueryException $e) {
+            return $e;
+            return RedirectHelper::backWithInputFromException();
+        }
     }
 
     /**

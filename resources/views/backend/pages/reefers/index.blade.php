@@ -26,6 +26,7 @@
                                         <th>Name</th>
                                         <th>Phone</th>
                                         <th>Designation</th>
+                                        <th>Percent (%)</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -36,11 +37,12 @@
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->phone }}</td>
                                             <td>{{ $item->designation }}</td>
+                                            <td>{{ $item->percent }} %</td>
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
-                                                   class="badge bg-info">Edit</a>
+                                                   class="badge bg-info"><i class="fas fa-pen"></i></a>
                                                 <a class="badge bg-danger" href="javascript:void(0)"
-                                                   onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')">Delete</a>
+                                                   onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')"><i class="fas fa-trash"></i></a>
                                             </td>
                                         </tr>
                                     @empty

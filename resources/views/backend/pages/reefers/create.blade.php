@@ -17,14 +17,14 @@
                             @include('backend.layouts.partials.message')
                             <form class="cmxform" method="post" action="{{ route($pageHeader['store_route']) }}">
                                 @csrf
-                                <fieldset>
-                                    <div class="form-group">
-                                        <x-default.label required="true" for="name">Name</x-default.label>
+                                <fieldset class="row">
+                                    <div class="form-group col-md-6">
+                                        <x-default.label required="true" for="name">Name <strong class="text-danger">*</strong></x-default.label>
                                         <x-default.input name="name" class="form-control" id="name" type="text"></x-default.input>
                                         <x-default.input-error name="name"></x-default.input-error>
                                     </div>
 
-                                    <div class="form-group">
+                                    <div class="form-group col-md-6">
                                         <label for="designation">Designation</label>
                                         <input id="designation"
                                                class="form-control"
@@ -33,13 +33,22 @@
                                         <strong class="text-danger">{{ $errors->first('designation') }}</strong>
                                         @enderror
                                     </div>
-                                    <div class="form-group">
+                                    <div class="form-group col-md-6">
                                         <label for="phone">Phone</label>
                                         <input id="phone"
                                                class="form-control"
                                                name="phone" type="text" value="{{ old('phone') }}">
                                         @error('phone')
                                         <strong class="text-danger">{{ $errors->first('phone') }}</strong>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="percent">Percent (%) <strong class="text-danger">*</strong></label>
+                                        <input id="percent"
+                                               class="form-control"
+                                               name="percent" type="number" value="{{ old('percent',0) }}">
+                                        @error('percent')
+                                        <strong class="text-danger">{{ $errors->first('percent') }}</strong>
                                         @enderror
                                     </div>
 

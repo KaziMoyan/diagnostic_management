@@ -40,7 +40,7 @@
                                         <th>#</th>
                                         <th>Name</th>
                                         <th>Price</th>
-                                        <th>Ref Amount</th>
+                                        <th>Category</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -51,6 +51,7 @@
                                             <td>{{ $item->name }}({{ $item->code }})</td>
                                             <td>{{ $item->price }}</td>
                                             <td>{{ $item->reefer_fee }}</td>
+                                            <td>{{ $item->category->name }}</td>
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
                                                    class="badge bg-info"><i class="fas fa-pen"></i></a>
