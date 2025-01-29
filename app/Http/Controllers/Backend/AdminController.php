@@ -93,6 +93,7 @@ class AdminController extends Controller
             $user->name = $request->name;
             $user->username = $request->username.$request->branch_id;
             $user->email = $request->email;
+            $user->language = $request->language;
             $user->password = Hash::make($request->password);
 
             if ($user->save()) {
@@ -186,10 +187,10 @@ class AdminController extends Controller
                     $user->branch_id = $request->branch_id;
                     $user->name = $request->name;
                     $user->email = $request->email;
+                    $user->language = $request->language;
                     if ($request->password != null) {
                         $user->password = Hash::make($request->password);
                     }
-
                     $user->roles()->detach();
                     if ($request->roles) {
                         $user->assignRole($request->roles);
@@ -202,22 +203,14 @@ class AdminController extends Controller
                             ->where('admin_id', $user->id)
                             ->pluck('category_id')
                             ->toArray();
-
-                        // Find categories to delete (in DB but not in the input)
                         $categoriesToDelete = array_diff($existingCategoryIds, $inputCategoryIds);
-
-                        // Find categories to add (in input but not in the DB)
                         $categoriesToAdd = array_diff($inputCategoryIds, $existingCategoryIds);
-
-                        // Delete the categories that are not in the request
                         if (!empty($categoriesToDelete)) {
                             Lab::where('branch_id', $user->branch_id)
                                 ->where('admin_id', $user->id)
                                 ->whereIn('category_id', $categoriesToDelete)
                                 ->delete();
                         }
-
-                        // Add the new categories that are in the request but not in the database
                         foreach ($categoriesToAdd as $categoryId) {
                             $lab = new Lab();
                             $lab->branch_id = $user->branch_id;

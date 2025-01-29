@@ -26,6 +26,7 @@ class Admin extends Authenticatable
         'branch_id',
         'name',
         'username',
+        'language',
         'email',
         'password',
     ];
