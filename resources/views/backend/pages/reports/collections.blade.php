@@ -27,6 +27,14 @@
                                         <input type="date" name="end_date" id="end_date" class="form-control"
                                                value="{{ request('end_date') }}">
                                     </div>
+                                    <div class="col-md-3">
+                                        <label for="end_date">Export (PDF)</label>
+                                        <select class="form-control" name="export" id="">
+                                            <option value="">No</option>
+                                            <option value="pdf">PDF</option>
+{{--                                            <option value="csv">CSV</option>--}}
+                                        </select>
+                                    </div>
 
                                     <div class="col-md-3 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
@@ -35,7 +43,7 @@
                                 </div>
                             </form>
                             <p class="text-end"><span
-                                    class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection }} </span></span>
+                                    class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection-$total_due }} </span></span>
                                 | <span class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span>
                                 | <span class="bg-danger text-white p-1 "> Refer Due : <span>{{ $refer_amount_total- $refer_amount_paid }}</span></span>
                             </p>
@@ -46,33 +54,51 @@
                                 <table class="table table-striped mt-3">
                                     <thead>
                                     <tr>
-                                        <th>Id | Invoice</th>
+                                        <th>Id|INV</th>
                                         <th>Patient Name</th>
-                                        <th>Total</th>
-                                        <th>Due</th>
+                                        <th>Age</th>
+                                        <th>Test Names</th>
+                                        <th>Sub Total</th>
                                         <th>Discount</th>
+                                        <th>Due</th>
+                                        <th>Collection</th>
+                                        <th>Refer Amount</th>
                                         <th>Refer</th>
+                                        <th>Doctor</th>
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @foreach($datas as $item)
+                                    @foreach($datas as $date => $items)
+                                        <tr>
+                                            <td colspan="12" class="text-left bg-gray-200 font-bold"><strong> Date: {{ $date }} </strong></td>
+                                        </tr>
+                                    @foreach($items as $item)
                                         <tr>
 
-                                            <td>{{ $item->id ?? 'N/A' }} | {{ $item->invoice_number ?? 'N/A' }}</td>
+                                            <td>{{ $item->id ?? 'N/A' }}|{{ $item->invoice_number ?? 'N/A' }}</td>
                                             <td>{{ $item->patient_name ?? 'N/A' }}</td>
-                                            <td>{{ $item->total_amount ?? 'N/A' }}</td>
-                                            <td>{{ $item->due_amount ?? 'N/A' }}</td>
+                                            <td>{{ $item->patient_age ?? 'N/A' }}</td>
+                                            <td>  @foreach($item->invoiceList as $invoice)
+                                                    {{ $invoice->product->name ?? 'No Product' }},
+                                                    @endforeach
+                                            </td>
+                                            <td>{{ $item->total_amount + $item->discount_amount }}</td>
                                             <td>{{ $item->discount_amount ?? 'N/A' }}</td>
+                                            <td>{{ $item->due_amount ?? 'N/A' }}</td>
+                                            <td>{{ $item->total_amount-$item->due_amount ?? 'N/A' }}</td>
                                             <td>{{ $item->refer_fee_total - ($item->costs->sum('amount')) }}</td>
+                                            <td>{{ $item->reeferDr->name ?? 'N/A' }}</td>
+                                            <td>{{ $item->reeferBy->name ?? 'N/A' }}</td>
                                             <td>
 
                                             </td>
                                         </tr>
                                     @endforeach
+                                    @endforeach
                                     </tbody>
                                 </table>
                                 <div class="d-flex justify-content-end">
-                                    {!! $datas->links() !!}
+                                    {!! $datas->appends(request()->query())->links() !!}
                                 </div>
                             </div>
                         </div>
@@ -81,7 +107,7 @@
 
             </div>
         </div>
-        
+
     </div>
     <!-- main-panel ends -->
 @endsection

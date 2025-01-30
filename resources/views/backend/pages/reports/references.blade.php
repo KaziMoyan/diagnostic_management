@@ -17,6 +17,16 @@
                             <h4 class="card-title">{{ $pageHeader['title'] }}'s List</h4>
                             <form action="" method="GET" class="mb-4">
                                 <div class="row">
+                                    <div class="col-md-2">
+                                        <label for="start_date">Start Date:</label>
+                                        <input type="date" name="start_date" id="start_date" class="form-control"
+                                               value="{{ request('start_date') }}">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label for="end_date">End Date:</label>
+                                        <input type="date" name="end_date" id="end_date" class="form-control"
+                                               value="{{ request('end_date') }}">
+                                    </div>
                                     <div class="col-md-3">
                                         <label for="start_date">Refer by:</label>
                                         <select class="form-control" name="refer_id" id="">
@@ -26,7 +36,14 @@
                                                     @selected(old('refer_id', request('refer_id')) == $item->id) value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select>
-
+                                    </div>
+                                    <div class="col-md-2">
+                                            <label for="end_date">Export (PDF)</label>
+                                            <select class="form-control" name="export" id="">
+                                                <option value="">No</option>
+                                                <option value="pdf">PDF</option>
+                                                {{--                                            <option value="csv">CSV</option>--}}
+                                            </select>
                                     </div>
                                     <div class="col-md-3 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
@@ -46,6 +63,9 @@
                                         <th>Refer By</th>
                                         <th>Dr</th>
                                         <th>Patient Name</th>
+                                        <th>Amount</th>
+                                        <th>Paid</th>
+                                        <th>Unpaid</th>
                                         <th>Status</th>
                                     </tr>
                                     </thead>
@@ -56,6 +76,9 @@
                                             <td>{{ $item->reeferBy->name ?? 'n/a' }}</td>
                                             <td>{{ $item->reeferDr->name ?? 'n/a' }}</td>
                                             <td>{{ $item->patient_name }}</td>
+                                            <td>{{ $item->refer_fee_total  }}</td>
+                                            <td>{{ $item->costs->sum('amount') }}</td>
+                                            <td>{{ $item->refer_fee_total - ($item->costs->sum('amount')) }}</td>
                                             <td>
                                                 @if($item->refer_fee_total - ($item->costs->sum('amount'))>0)
                                                     <strong class="badge bg-danger">Pending</strong>

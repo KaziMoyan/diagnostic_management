@@ -9,6 +9,7 @@ use App\Models\Cost;
 use App\Models\Invoice;
 use App\Models\InvoiceList;
 use App\Models\Reefer;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -66,31 +67,43 @@ class ReportController extends Controller
                 $query->where('creation_date', '<=', $request->end_date);
             }
         }
-$query = $query->where('branch_id', auth()->user()->branch_id);
+        $query = $query->where('branch_id', auth()->user()->branch_id);
 // Paginate results
-        $data['datas'] = $query->orderBy('id', 'desc')->paginate(10);
+        $dataPaginator = $query->orderBy('id', 'desc');
+        if ($request->query('export') == 'pdf') {
+            $dataPaginator = $dataPaginator->get();
+            $groupedDatas = $dataPaginator->groupBy(function ($item) {
+                return \Carbon\Carbon::parse($item->created_at)->format('Y-m-d'); // Group by date
+            });
+            $dataPaginator = $groupedDatas;
+        } else {
+            $dataPaginator = $dataPaginator->paginate(30);
+            $groupedDatas = $dataPaginator->getCollection()->groupBy(function ($item) {
+                return \Carbon\Carbon::parse($item->created_at)->format('Y-m-d'); // Group by date
+            });
+            $dataPaginator->setCollection($groupedDatas);
+        }
 
-// Get the filtered invoice IDs
+        $data['datas'] = $dataPaginator;
         $filteredInvoiceIds = $query->pluck('id');
-
-// Calculate refer-related amounts based on the filtered invoice IDs
         $totalAmount = Cost::where('branch_id', auth()->user()->branch_id)
             ->whereNotNull('refer_id')
             ->whereIn('invoice_id', $filteredInvoiceIds)
             ->sum('amount');
-
 // Calculate other totals
         $totalCollection = $query->sum('total_amount');
         $discountAmount = $query->sum('discount_amount');
         $totalDue = $query->sum('due_amount');
         $referFeeTotal = $query->sum('refer_fee_total');
 
-// Prepare response data
         $data['total_collection'] = $totalCollection;
         $data['total_due'] = $totalDue;
         $data['discount_amount'] = $discountAmount;
         $data['refer_amount_total'] = $referFeeTotal;
         $data['refer_amount_paid'] = $totalAmount;
+        if ($request->query('export') == 'pdf') {
+            return Pdf::loadView('backend.pages.reports.collections-pdf', $data)->stream('reports.pdf');
+        }
         return view('backend.pages.reports.collections', $data);
     }
 
@@ -105,15 +118,38 @@ $query = $query->where('branch_id', auth()->user()->branch_id);
             'base_url' => url('admin/references'),
 
         ];
+        $nowDhaka = Carbon::now('Asia/Dhaka');
         $data['reffers'] = Reefer::where('branch_id', auth()->user()->branch_id)
             ->get();
 
-      $data['datas']  =  Invoice::with('reeferDr','reeferBy','costs')->where('branch_id', auth()->user()->branch_id)
-          ->where('refer_id',$request->refer_id)
-          ->paginate(10);
+        $query = Invoice::with('reeferDr', 'reeferBy', 'costs')->where('branch_id', auth()->user()->branch_id);
+        if ($request->filled('refer_id')) {
+            $query->where('refer_id', $request->refer_id);
+
+        }
+
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            $query->whereDate('creation_date', $nowDhaka->toDateString());
+        } else {
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $query->where('creation_date', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $query->where('creation_date', '<=', $request->end_date);
+            }
+        }
+
+        if ($request->query('export') == 'pdf') {
+            $data['datas'] = $query->get();
+            return Pdf::loadView('backend.pages.reports.references-pdf', $data)->stream('reports.pdf');
+        }else{
+            $data['datas'] = $query->paginate(20);
+        }
 
         return view('backend.pages.reports.references', $data);
     }
+
     public function categories(Request $request)
     {
         $this->checkOwnPermission('reports.index');
@@ -128,15 +164,11 @@ $query = $query->where('branch_id', auth()->user()->branch_id);
 
         $nowDhaka = Carbon::now('Asia/Dhaka');
 
-        // Start the query for invoice lists
         $query = InvoiceList::with('product.category');
 
-        // Apply date filters if provided in the request
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
-            // If no date range is provided, get records for today
             $query->whereDate('created_at', $nowDhaka->toDateString());
         } else {
-            // If date range is provided, apply the necessary filters
             if ($request->filled('start_date') && $request->filled('end_date')) {
                 $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
             } elseif ($request->filled('start_date')) {
@@ -152,9 +184,9 @@ $query = $query->where('branch_id', auth()->user()->branch_id);
         $data['datas'] = $invoiceLists->groupBy(function ($invoiceList) {
             return $invoiceList->product->category->name; // Group by category name (or use category_id)
         });
-
-
-
+        if ($request->query('export') == 'pdf') {
+            return Pdf::loadView('backend.pages.reports.categories-pdf', $data)->stream('reports.pdf');
+        }
         return view('backend.pages.reports.categories', $data);
     }
 }

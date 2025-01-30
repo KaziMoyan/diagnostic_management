@@ -144,7 +144,7 @@
                                             <div class="form-group">
                                                 <div class="form-group">
                                                     <x-default.label required="true" for="delivery_at">Delivery At</x-default.label>
-                                                    <x-default.input name="delivery_at" class="form-control" id="delivery_at" value="{{ date('Y-m-d\TH:i', strtotime('+4 hours')) }}" type="datetime-local"> ></x-default.input>
+                                                    <x-default.input name="delivery_at" class="form-control" id="delivery_at" value="{{ date('Y-m-d\TH:i', strtotime('+2 hours')) }}" type="datetime-local"> ></x-default.input>
                                                     <x-default.input-error name="delivery_at"></x-default.input-error>
                                                 </div>
                                             </div>

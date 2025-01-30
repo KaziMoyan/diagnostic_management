@@ -94,23 +94,18 @@ class InvoiceController extends Controller
      */
     public function generateInvoiceNumber()
     {
-        $currentYearMonth = Carbon::now('Asia/Dhaka')->format('Y-m');
         $latestInvoice = Invoice::where('branch_id', auth()->user()->branch_id)
             ->whereYear('creation_date', Carbon::now('Asia/Dhaka')->year)
             ->whereMonth('creation_date', Carbon::now('Asia/Dhaka')->month)
             ->latest('invoice_number')
             ->first();
 //dd($latestInvoice);
-        // Determine the invoice number
         if ($latestInvoice) {
-            // Extract the numeric part of the last invoice number and increment it
-            $lastNumber = (int)substr($latestInvoice->invoice_number, 4); // Assuming 'INV-' prefix
+            $lastNumber = (int)substr($latestInvoice->invoice_number, 4);
             $invoiceNumber = 'INV-' . str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);
         } else {
-            // Start with INV-0001 if no invoice exists for the current month
             $invoiceNumber = 'INV-0001';
         }
-//dd($invoiceNumber);
         return $invoiceNumber;
     }
 
@@ -391,9 +386,7 @@ class InvoiceController extends Controller
         $result = $writer->write($qrCode);
         $data['qrcode'] = base64_encode($result->getString());
 
-
-
-        return Pdf::loadView('backend.pages.invoices.invoice-pdf', $data)->stream('preview.pdf');
+        return Pdf::loadView('backend.pages.invoices.invoice-pdf', $data)->stream($data['invoice']->patient_name.'.pdf');
     }
     public function reportPdfPreview($id)
     {

@@ -27,6 +27,14 @@
                                         <input type="date" name="end_date" id="end_date" class="form-control"
                                                value="{{ request('end_date') }}">
                                     </div>
+                                    <div class="col-md-3">
+                                        <label for="end_date">Export (PDF)</label>
+                                        <select class="form-control" name="export" id="">
+                                            <option value="">No</option>
+                                            <option value="pdf">PDF</option>
+                                            {{--                                            <option value="csv">CSV</option>--}}
+                                        </select>
+                                    </div>
 
                                     <div class="col-md-3 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
@@ -45,7 +53,7 @@
                                             <th>Category</th>
                                             <th>Product Name</th>
                                             <th>Amount</th>
-                                            <th>Refer Fee</th>
+                                            <th>Creation Date</th>
                                         </tr>
                                         </thead>
                                         <tbody>
@@ -58,7 +66,8 @@
                                                     <td></td> <!-- Empty cell for alignment -->
                                                     <td>{{ $invoiceList->product->name }}</td>
                                                     <td>{{ $invoiceList->price }}</td>
-                                                    <td>{{ $invoiceList->refer_fee }}</td>
+                                                    <td>{{ \Carbon\Carbon::parse($invoiceList->created_at)->format('d F Y') }}
+                                                        </td>
                                                 </tr>
                                             @endforeach
                                         @endforeach
@@ -74,7 +83,7 @@
 
             </div>
         </div>
-        
+
     </div>
     <!-- main-panel ends -->
 @endsection
