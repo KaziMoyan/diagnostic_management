@@ -44,8 +44,8 @@
                     <th>Due</th>
                     <th>Collection</th>
                     <th>Refer Amount</th>
-                    <th>Refer</th>
                     <th>Doctor</th>
+                    <th>Refer</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -59,7 +59,7 @@
                         <tr>
                             <td>{{ $item->id ?? 'N/A' }}|{{ $item->invoice_number ?? 'N/A' }}</td>
                             <td>{{ $item->patient_name ?? 'N/A' }}</td>
-                            <td>{{ $item->patient_age ?? 'N/A' }}</td>
+                            <td>{{ $item->patient_age_year ?? 'N/A' }}</td>
                             <td>
                                 @foreach($item['invoiceList'] as $invoice)
                                     {{ $invoice->product->name ?? 'No Product' }},
