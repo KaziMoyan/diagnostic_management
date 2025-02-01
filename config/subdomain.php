@@ -8,6 +8,12 @@ return [
             'password' => 'dreammak_bho',
             'host' => '127.0.0.1',
         ],
+        'demo' => [
+            'database' => 'dreammak_demo',
+            'username' => 'dreammak_demo',
+            'password' => 'dreammak_demo',
+            'host' => '127.0.0.1',
+        ],
         '127' => [
             'database' => 'admin_panel_v1',
             'username' => 'root',

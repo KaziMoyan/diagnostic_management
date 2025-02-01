@@ -50,15 +50,15 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="form-group col-md-6">
-                                        <label>Category<strong class="text-danger"></strong></label>
-                                        <select class="form-control select4" id="categories" multiple name="category_ids[]" >
-                                            <option value="">Choose Role</option>
-                                            @foreach ($categories as $item)
-                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
+{{--                                    <div class="form-group col-md-6">--}}
+{{--                                        <label>Category<strong class="text-danger"></strong></label>--}}
+{{--                                        <select class="form-control select4" id="categories" multiple name="category_ids[]" >--}}
+{{--                                            <option value="">Choose Category</option>--}}
+{{--                                            @foreach ($categories as $item)--}}
+{{--                                                <option value="{{ $item->id }}">{{ $item->name }}</option>--}}
+{{--                                            @endforeach--}}
+{{--                                        </select>--}}
+{{--                                    </div>--}}
                                     <div class="form-group col-md-6">
                                         <label>Branch<strong class="text-danger">*</strong></label>
                                         <select class="form-control" id="branch_id" name="branch_id" >

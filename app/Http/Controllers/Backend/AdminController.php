@@ -154,8 +154,8 @@ class AdminController extends Controller
         $data['pageHeader'] = $this->pageHeader;
         if($data['edited'] = Admin::find($id)) {
         $data['roles'] = Role::all();
-            $data['isLabCategory'] = Lab::where('branch_id', $data['edited']->branch_id)->pluck('category_id')->toArray();
-            $data['categories'] = Category::orderBy('id', 'DESC')->get();
+            $data['isLabCategory'] = Lab::where('branch_id', $data['edited']->branch_id)->where('admin_id', $data['edited']->id)->pluck('category_id')->toArray();
+            $data['categories'] = Category::where('branch_id', $data['edited']->branch_id)->orderBy('id', 'DESC')->get();
             $data['branches'] = Branch::orderBy('id', 'DESC')->get();
             return view('backend.pages.admins.edit', $data);
         }else{
