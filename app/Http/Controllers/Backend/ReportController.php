@@ -69,7 +69,7 @@ class ReportController extends Controller
         }
         $query = $query->where('branch_id', auth()->user()->branch_id);
 // Paginate results
-        $dataPaginator = $query->orderBy('id', 'desc');
+        $dataPaginator = $query->orderBy('id', 'asc');
         if ($request->query('export') == 'pdf') {
             $dataPaginator = $dataPaginator->get();
             $groupedDatas = $dataPaginator->groupBy(function ($item) {
