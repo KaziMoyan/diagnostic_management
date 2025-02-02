@@ -48,7 +48,7 @@
                 @foreach($datas as $item)
                     <tr id="table-data{{ $item->id }}">
                         <td>{{ $loop->index + 1 }}</td>
-                        <td>{{ $item->name }}</td>
+                        <td>{{ $item->name ?? $item->reeferBy->name }}</td>
                         <td>{{ $item->reason }}</td>
                         <td>{{ $item->amount }}</td>
                     </tr>

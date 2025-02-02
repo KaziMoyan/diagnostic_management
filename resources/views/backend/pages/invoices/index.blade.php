@@ -49,13 +49,13 @@
                             <div class="table-responsive">
                                 <p class="text-end">
                                     <span
-                                        class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection }} </span></span>
+                                            class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection }} </span></span>
                                     |
                                     <span
-                                        class="bg-success text-white p-1 ">Discount : <span>{{ $discount_amount }} </span></span>
+                                            class="bg-success text-white p-1 ">Discount : <span>{{ $discount_amount }} </span></span>
                                     |
                                     <span
-                                        class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span>
+                                            class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span>
                                 </p>
                                 <table class="table table-striped">
                                     <thead>
@@ -84,19 +84,21 @@
                                             <td>{{ $item->due_amount }}</td>
                                             <td>
                                                 <strong
-                                                    class="badge  {{ $item->isFullyProcessed() ? 'bg-success' : 'bg-warning' }}">{{ $item->isFullyProcessed() ? 'Complete' : 'Pending' }}</strong>
+                                                        class="badge  {{ $item->isFullyProcessed() ? 'bg-success' : 'bg-warning' }}">{{ $item->isFullyProcessed() ? 'Complete' : 'Pending' }}</strong>
                                             </td>
                                             <td>
                                                 <span
-                                                    class="badge bg-{{ $item->status==\App\Models\Invoice::$deliveryStatusArray[0] ? 'danger' : 'success' }}">
+                                                        class="badge bg-{{ $item->status==\App\Models\Invoice::$deliveryStatusArray[0] ? 'danger' : 'success' }}">
                                                     {{ $item->status }}
 
                                                 </span>
                                             </td>
                                             <td>
                                                 @if ( $userGuard->can('invoices.edit'))
-                                                    <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
-                                                       class="badge bg-info"><i class="fas fa-pen"></i></a>
+                                                    @if (\Carbon\Carbon::parse($item->creation_date)->setTimezone('Asia/Dhaka')->isToday())
+                                                        <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
+                                                           class="badge bg-info"><i class="fas fa-pen"></i></a>
+                                                    @endif
                                                 @endif
                                                 <a target="_blank"
                                                    href="{{ route('admin.invoices.pdf-preview',$item->id) }}"
@@ -106,7 +108,7 @@
                                                 @if ( $userGuard->can('invoices.delete'))
                                                     <a class="badge bg-danger" href="javascript:void(0)"
                                                        onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')"><i
-                                                            class="fas fa-trash"></i></a>
+                                                                class="fas fa-trash"></i></a>
                                                 @endif
 
                                             </td>

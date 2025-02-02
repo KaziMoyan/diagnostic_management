@@ -12,6 +12,7 @@ class Invoice extends Model
     protected $table = 'invoices';
     protected $fillable = [
         'branch_id',
+        'admin_id',
         'dr_refer_id',
         'refer_id',
         'invoice_number',
@@ -35,7 +36,7 @@ class Invoice extends Model
         'discount_by',
     ];
 
-    public static $paymentArray = ['Cash'];
+    public static $paymentArray = ['Cash','Bkash','Nagad','Bank'];
     public static $deliveryStatusArray = ['Pending','Complete'];
 
     public function admin()

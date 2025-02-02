@@ -333,6 +333,17 @@
                 $("#product_id").val(item.productID);
             });
 
+            // Configure doctors autocomplete
+            configureAutocomplete("dr_refer_name", "/admin/get-doctors", function (item) {
+                $("#dr_refer_id").val(item.referID);
+                $("#dr_refer_name").val(item.name);
+            });
+
+            // Configure referrals autocomplete
+            configureAutocomplete("refer_name", "/admin/get-referrals", function (item) {
+                $("#refer_id").val(item.referID);
+                $("#refer_name").val(item.name);
+            });
             // Handle radio button change for discount type (percent or taka)
             $("input[name='discount-type']").on("change", function () {
                 const selectedDiscountType = $("input[name='discount-type']:checked").val();
