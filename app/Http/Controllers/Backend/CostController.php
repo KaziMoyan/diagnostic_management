@@ -6,6 +6,7 @@ use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Cost;
 use App\Models\Invoice;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -62,10 +63,18 @@ class CostController extends Controller
                 $query->where('creation_date', '<=', $request->end_date);
             }
         }
-        $data['datas'] = $query->where('branch_id', auth()->user()->branch_id)
-            ->orderBy('id', 'desc')->paginate(10);
+        $costQuery = $query->where('branch_id', auth()->user()->branch_id)
+            ->orderBy('id', 'desc');
+        if ($request->query('export') == 'pdf') {
+            $data['datas'] = $costQuery->get();
+        } else {
+            $data['datas'] = $costQuery->paginate(10);
+        }
         $data['totalAmount'] = $query->where('branch_id', auth()->user()->branch_id)
             ->sum('amount');
+        if ($request->query('export') == 'pdf') {
+            return view('backend.pages.costs.export-pdf', $data);
+        }
         return view('backend.pages.costs.index', $data);
     }
 

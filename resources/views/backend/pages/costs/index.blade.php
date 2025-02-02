@@ -27,9 +27,18 @@
                                         <input type="date" name="end_date" id="end_date" class="form-control"
                                                value="{{ request('end_date') }}">
                                     </div>
+                                    <div class="col-md-2">
+                                        <label for="end_date">Export (PDF)</label>
+                                        <select class="form-control" name="export" id="">
+                                            <option value="">No</option>
+                                            <option value="pdf">PDF</option>
+                                            {{--                                            <option value="csv">CSV</option>--}}
+                                        </select>
+                                    </div>
                                     <div class="col-md-3 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
-                                        <a href="{{ route('admin.costs.index') }}" class="btn btn-secondary ms-2">Reset</a>
+                                        <a href="{{ route('admin.costs.index') }}"
+                                           class="btn btn-secondary ms-2">Reset</a>
                                     </div>
                                 </div>
                             </form>
@@ -58,10 +67,17 @@
                                             <td>{{ $item->amount }}</td>
 
                                             <td>
-                                                <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
-                                                   class="badge bg-info">Edit</a>
+
+                                                @if (\Carbon\Carbon::parse($item->created_at)->setTimezone('Asia/Dhaka')->isToday())
+                                                    <a href="{{ route($pageHeader['edit_route'], $item->id) }}"
+                                                       class="badge bg-info">
+                                                        <i class="fas fa-pen"></i>
+                                                    </a>
+                                                @endif
+
                                                 <a class="badge bg-danger" href="javascript:void(0)"
-                                                   onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')">Delete</a>
+                                                   onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')"><i
+                                                        class="fas fa-trash"></i></a>
                                             </td>
                                         </tr>
                                     @empty
@@ -85,7 +101,7 @@
 
             </div>
         </div>
-        
+
     </div>
     <!-- main-panel ends -->
 @endsection
