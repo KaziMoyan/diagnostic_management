@@ -154,7 +154,11 @@ class CostController extends Controller
         $data['pageHeader'] = $this->pageHeader;
         if ($data['edited'] = Cost::where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
+            if(\Carbon\Carbon::parse($data['edited']->created_at)->setTimezone('Asia/Dhaka')->isToday()){
             return view('backend.pages.costs.edit', $data);
+            }else{
+                return RedirectHelper::backWithInputFromException();
+            }
         } else {
             return RedirectHelper::backWithInputFromException();
         }
