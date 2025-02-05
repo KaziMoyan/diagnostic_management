@@ -15,7 +15,7 @@ return [
             'host' => '127.0.0.1',
         ],
         '127' => [
-            'database' => 'admin_panel_v1',
+            'database' => 'diagnostic',
             'username' => 'root',
             'password' => '',
             'host' => '127.0.0.1',
@@ -23,7 +23,7 @@ return [
         // Add more subdomains as needed...
     ],
     'default' => [
-        'database' => 'admin_panel_v1',
+        'database' => 'diagnostic',
         'username' => 'root',
         'password' => '',
         'host' => '127.0.0.1',
