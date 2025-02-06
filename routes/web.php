@@ -8,6 +8,7 @@ use App\Http\Controllers\Backend\BranchController;
 use App\Http\Controllers\Backend\CategoryController;
 use App\Http\Controllers\Backend\CostController;
 use App\Http\Controllers\Backend\DashboardController;
+use App\Http\Controllers\Backend\DoctorSerialController;
 use App\Http\Controllers\Backend\EmployeeController;
 use App\Http\Controllers\Backend\InvoiceController;
 use App\Http\Controllers\Backend\InvoiceListController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\Backend\ReportController;
 use App\Http\Controllers\Backend\RolesController;
 use App\Http\Controllers\Backend\UserController;
 use App\Http\Controllers\Backend\SettingController;
+use App\Http\Controllers\SerialController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -30,7 +32,8 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-
+Route::get('/serials/{id}',[SerialController::class,'index']);
+Route::get('/serials/list/{id}',[SerialController::class,'serialLists']);
 Route::get('/', function () {
     return view('welcome');
 });
@@ -95,6 +98,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('costs', CostController::class, ['names' => 'costs']);
     Route::resource('labs', LabController::class, ['names' => 'labs']);
     Route::get('/labs/status/{id}', [LabController::class, 'labTestStatus'])->name('lab.test.status');
+    Route::resource('doctor-serials',DoctorSerialController::class, ['names' => 'doctor_serials']);
 //    Reports
     Route::get('/reports/collections', [ReportController::class, 'collections'])->name('reports.collections');
     Route::get('/reports/categories', [ReportController::class, 'categories'])->name('reports.categories');
@@ -109,6 +113,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::get('/get-products',[ApiController::class,'getProducts']);
     Route::get('/get-doctors',[ApiController::class,'getReefs']);
     Route::get('/get-referrals',[ApiController::class,'getReefs']);
+
 });
 
 

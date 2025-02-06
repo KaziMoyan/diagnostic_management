@@ -336,6 +336,34 @@
                 </li>
             @endif
 
+            {{--   DoctorSerial's   --}}
+            @if ( $userGuard->can('doctor_serials.index') || $userGuard->can('doctor_serials.create') || $userGuard->can('doctor_serials.edit') || $userGuard->can('doctor_serials.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.doctor_serials.create') || Route::is('admin.doctor_serials.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarDoctorSerial" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarDoctorSerial">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> Doctor Serial's </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.doctor_serials.create') || Route::is('admin.doctor_serials.index') ? 'active' : 'collapse' }}"
+                        id="sidebarDoctorSerial">
+                        <ul class="nav sub-navbar-nav">
+                                                        <li class="sub-nav-item">
+                                                            <a class="sub-nav-link" href="{{ route('admin.doctor_serials.create') }}">{{ __('languagecreatecategory') }}</a>
+                                                        </li>
+                            @if ($userGuard->can('doctor_serials.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link" href="{{ route('admin.doctor_serials.index') }}">{{ __('language.list') }}</a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
 
             {{--   Report's   --}}
             @if ( $userGuard->can('reports.index'))

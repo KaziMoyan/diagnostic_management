@@ -170,6 +170,17 @@ class RolePermissionSeeder extends Seeder
                     'labs.delete',
                 ]
             ],
+
+            //            doctor_serials
+            [
+                'group_name' => 'doctor_serials',
+                'permissions' => [
+                    'doctor_serials.index',
+                    'doctor_serials.create',
+                    'doctor_serials.edit',
+                    'doctor_serials.delete',
+                ]
+            ],
  //            labs
             [
                 'group_name' => 'reports',
