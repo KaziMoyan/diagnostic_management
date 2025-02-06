@@ -4,238 +4,232 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Voice Calling System</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <style>
-        body {
-            background-color: #f4f7fa;
-        }
-        .container {
-            max-width: 600px;
-        }
-        .header {
-            background-color: #007bff;
-            color: white;
-            padding: 15px;
-            border-radius: 5px;
-        }
-        .card {
-            margin-top: 20px;
-        }
-        .call-button {
-            background-color: #28a745;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            font-size: 16px;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
-        }
-        .call-button:hover {
-            background-color: #218838;
-        }
-        .call-status {
-            font-size: 18px;
-            font-weight: bold;
-            color: #6c757d;
-        }
-        .user-list {
-            background-color: #ffffff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            margin-top: 20px;
-        }
-        .user-item {
-            padding: 10px 0;
-            border-bottom: 1px solid #ddd;
-        }
-        .user-item:last-child {
-            border-bottom: none;
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Optional Bootstrap Icons (if needed) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
-<body>
+<body class="bg-light text-center py-4">
+<style>
+    strong{
+        font-size: 40px;
+    }
+</style>
+<div class="container">
+    <h2 class="text-primary mb-4">Voice Calling System</h2>
+    <p id="current-user" class="alert alert-info">Waiting for the first call...</p>
 
-<div class="container mt-5">
-    <div class="header text-center">
-        <h2>Voice Calling System</h2>
-        <p class="call-status" id="current-user">Waiting for the first call...</p>
+    <button id="start-call" class="btn btn-success mb-4">Start Calling</button>
+
+    <div id="rooms-container" class="row">
+        <!-- Dynamically populated rooms will go here -->
     </div>
-
-    <div class="card">
-        <div class="card-body text-center">
-            <button id="start-call" class="call-button">Start Calling</button>
-        </div>
-    </div>
-
-    <div class="user-list" id="user-list"></div>
 </div>
 
-<!-- Bootstrap JS and Popper.js -->
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+<!-- Bootstrap JS CDN (necessary for interactive components) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pzjw8f+ua7Kw1TIq0pRlgVhQOg5DvhO4jYfdrq+fUodV6p5J6JJd4OxttCuLk4R6" crossorigin="anonymous"></script>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     $(document).ready(function () {
-        let serials = []; // This will hold the serial data
-
-        // Trigger the fetch and call process when user clicks "Start Calling"
-        $("#start-call").click(function () {
-            fetchSerials(); // Fetch serials and start calling
-        });
-
-        // Fetch serials from the backend (Laravel API)
-        function fetchSerials() {
-            console.log("Fetching serials..."); // Debugging log for API call
+        let serials = {};
+        let roomQueue = [];
+        let currentRoomIndex = 0;
+        function checkApiTrigger() {
+            console.log('Checking API trigger...');  // Debugging log
             $.ajax({
-                url: '/serials/list/' + {{ $branchId }}, // Ensure branchId is being passed correctly
+                url: '/serials/check-trigger/' + {{ $branchId }},
                 method: 'GET',
-                dataType: 'json',
                 success: function (data) {
-                    console.log("Fetched data:", data); // Debugging log to see the data
-                    if (data.length === 0) {
-                        console.log("No data returned from API.");
-                        $("#current-user").text("No users found.");
-                    } else {
-                        serials = data; // Store fetched serials in an array
-                        displayUsers(serials); // Display the first 10 users in the list
-                        $("#current-user").text("Calling..."); // Set initial text
-                        startCalling(); // Automatically start calling when serials are fetched
+                    console.log('API Response:', data);
+                    if (data.trigger === 1) {
+                        console.log('Trigger detected. Starting call...');
+                        triggerStartCall();
                     }
                 },
                 error: function (xhr, status, error) {
-                    console.error("Error fetching serials:", error); // Show the error in the console
+                    console.error("Error checking API trigger:", error);
+                }
+            });
+        }
+
+
+
+
+        function triggerStartCall() {
+            $("#start-call").trigger('click');
+        }
+
+        // Start the call when the button is clicked (by default or triggered)
+        $("#start-call").click(function () {
+            fetchSerials();
+        });
+
+        // Fetch serial data from server
+        function fetchSerials() {
+            console.log("Fetching serials...");
+
+            $.ajax({
+                url: '/serials/list/' + {{ $branchId }},
+                method: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    console.log("Fetched data:", data);
+
+                    // Ensure the response is not empty or in an unexpected format
+                    if (typeof data !== 'object' || $.isEmptyObject(data)) {
+                        console.error("Invalid response format:", data);
+                        $("#current-user").text("Invalid response format.");
+                        return;
+                    }
+
+                    // Process the data, assuming it's grouped by rooms
+                    serials = data;
+                    roomQueue = Object.keys(serials);
+                    currentRoomIndex = 0;
+
+                    $("#current-user").text("Calling started...");
+                    renderRooms(serials);
+                    callNextRoom();  // Start calling rooms
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error fetching serials:", error);
                     $("#current-user").text("Error fetching serials.");
                 }
             });
         }
 
-        // Display users on the page
-        function displayUsers(users) {
-            const userList = $("#user-list");
-            userList.empty(); // Clear any existing data
+        // Function to render rooms and users
+        function renderRooms(data) {
+            let container = $("#rooms-container");
+            container.empty();
 
-            users.forEach(user => {
-                const listItem = $("<div>").addClass("user-item")
-                    .text(`User ID: ${user.serial_number}, Status: ${user.status}`);
-                userList.append(listItem);
-            });
+            for (let room in data) {
+                let users = data[room];
+
+                let roomHtml = `
+                    <div class="col-md-4">
+                        <div class="card border-primary mb-3">
+                            <div class="card-header bg-primary text-white">Room ${room}</div>
+                            <div class="card-body">
+                                <ul class="list-group room-${room}">
+                                    ${users.map(user => `<li class="list-group-item user-${user.id}">
+                                        <strong>${user.serial_number}</strong> - ${user.status}
+                                    </li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.append(roomHtml);
+            }
         }
 
-        // Play audio for the current user
-        function callUser(serialNumber, roomNumber) {
-            $("#current-user").text("Calling: " + serialNumber);
-
-            const digits = serialNumber.toString().split('');
-            const rooms = roomNumber.toString().split('');
-
-            // Helper function to play audio and return a promise
-            function playAudio(filePath) {
-                return new Promise((resolve, reject) => {
-                    let audio = new Audio(filePath);
-                    audio.play();
-                    audio.onended = resolve; // Resolve when audio ends
-                    audio.onerror = reject; // Reject if an error occurs
-                });
+        // Function to start calling users in sequence for each room
+        async function callNextRoom() {
+            if (currentRoomIndex >= roomQueue.length) {
+                console.log("All rooms processed.");
+                $("#current-user").text("All calls completed.");
+                return;
             }
 
-            // Step 1: Play the "now.mp3" sound
-            playAudio("{{ asset('voice') }}/now.mp3").then(() => {
-                console.log("Playing now sound: now.mp3");
+            let currentRoom = roomQueue[currentRoomIndex];
+            let users = serials[currentRoom];
 
-                // Step 2: Play the serial number digits (e.g., 107)
-                let serialDelay = 0;
-                const playSerialDigits = async () => {
-                    for (let i = 0; i < digits.length; i++) {
-                        await new Promise(resolve => {
-                            setTimeout(() => {
-                                playAudio("{{ asset('voice') }}/" + digits[i] + ".mp3").then(() => {
-                                    console.log(`Playing digit: ${digits[i]}`);
-                                    resolve();
-                                }).catch(error => {
-                                    console.error(`Error playing digit ${digits[i]}:`, error);
-                                    resolve(); // Continue even if there's an error
-                                });
-                            }, serialDelay);
-                            serialDelay += 250; // 1 second delay between digits
-                        });
-                    }
+            if (!users || users.length === 0) {
+                currentRoomIndex++; // Skip to next room if no users
+                callNextRoom(); // Recurse to next room
+                return;
+            }
 
-                    // Step 3: Play the "next.mp3" separator sound
+            // Call all users in the current room
+            await callRoomUsers(currentRoom);
+        }
+
+        // Function to call all users in the current room
+        async function callRoomUsers(roomNo) {
+            let users = serials[roomNo];
+
+            // Announce the room
+            $("#current-user").text(`Calling Room ${roomNo}`);
+            await playAudio("{{ asset('voice') }}/room.mp3");
+            await playRoomNumber(roomNo); // Play room number audio
+            await playAudio("{{ asset('voice') }}/now.mp3");
+
+            // Call each user in the room
+            for (let i = 0; i < users.length; i++) {
+                let user = users[i];
+                console.log(`Calling User ${user.serial_number} in Room ${roomNo}`);
+                $(".user-" + user.id).addClass("bg-warning");
+
+                // Play audio sequence for each user
+                await playCallAudio(user.serial_number, roomNo);
+
+                $(".user-" + user.id).removeClass("bg-warning").addClass("bg-success text-white");
+
+                if (i < users.length - 1) {
+                    // Play "Next" audio after each user except the last one
                     await playAudio("{{ asset('voice') }}/next.mp3");
-                    console.log("Playing separator sound: next.mp3");
+                }
+            }
 
-                    // Step 4: Play the next serial number
-                    let nextSerial = serials[1].serial_number; // Get next serial dynamically
-                    const nextDigits = nextSerial.toString().split('');
-                    let nextSerialDelay = serialDelay;
-
-                    for (let i = 0; i < nextDigits.length; i++) {
-                        await new Promise(resolve => {
-                            setTimeout(() => {
-                                playAudio("{{ asset('voice') }}/" + nextDigits[i] + ".mp3").then(() => {
-                                    console.log(`Playing next serial digit: ${nextDigits[i]}`);
-                                    resolve();
-                                }).catch(error => {
-                                    console.error(`Error playing next serial digit ${nextDigits[i]}:`, error);
-                                    resolve(); // Continue even if there's an error
-                                });
-                            }, nextSerialDelay);
-                            nextSerialDelay += 250; // 1 second delay between digits
-                        });
-                    }
-
-                    // Step 5: Play the "room.mp3" sound
-                    await playAudio("{{ asset('voice') }}/room.mp3");
-                    console.log("Playing room sound: room.mp3");
-
-                    // Step 6: Play the room number
-                    let roomDelay = nextSerialDelay;
-                    for (let i = 0; i < rooms.length; i++) {
-                        await new Promise(resolve => {
-                            setTimeout(() => {
-                                playAudio("{{ asset('voice') }}/" + rooms[i] + ".mp3").then(() => {
-                                    console.log(`Playing room digit: ${rooms[i]}`);
-                                    resolve();
-                                }).catch(error => {
-                                    console.error(`Error playing room digit ${rooms[i]}:`, error);
-                                    resolve(); // Continue even if there's an error
-                                });
-                            }, roomDelay);
-                            roomDelay += 250; // 1 second delay between room digits
-                        });
-                    }
-                };
-
-                // Start playing serial digits
-                playSerialDigits().catch(error => {
-                    console.error("Error during playback:", error);
-                });
-            }).catch(error => {
-                console.error("Error playing now.mp3:", error);
-            });
+            currentRoomIndex++;  // Move to the next room
+            callNextRoom();  // Proceed to the next room
         }
 
-
-        // Start calling logic
-        function startCalling() {
-            if (serials.length === 0) return; // No serials to process
-
-            // Find the first user with status "pending"
-            const firstPendingUser = serials.find(user => user.status === 'Pending');
-
-            if (firstPendingUser) {
-                console.log("First pending user found:", firstPendingUser); // Debugging log
-                callUser(firstPendingUser.serial_number, firstPendingUser.room_no);
-                $("#current-user").text(`Calling: ${firstPendingUser.serial_number}`); // Display the current calling user
-            } else {
-                console.log("No users with pending status."); // Log if no pending user is found
-                $("#current-user").text("No users with pending status.");
+        // Function to play the audio for the room number
+        async function playRoomNumber(roomNumber) {
+            let rooms = roomNumber.toString().split('');
+            for (let room of rooms) {
+                await playAudio("{{ asset('voice') }}/" + room + ".mp3");
             }
         }
+
+        // Function to play call audio for the user in a room
+        async function playCallAudio(serialNumber, roomNumber) {
+            let digits = serialNumber.toString().split('');
+
+            // Sequence of audio files to be played
+            let audioFiles = [
+
+                ...digits.map(digit => `{{ asset('voice') }}/${digit}.mp3`), // User's serial number
+            ];
+
+            // Play the audio files in sequence with a small delay
+            for (let i = 0; i < audioFiles.length; i++) {
+                await playAudio(audioFiles[i]);
+                // Adding a small delay between each audio file (adjust as needed)
+                await delay(300);  // Delay in milliseconds (300ms = 0.3 seconds)
+            }
+        }
+
+        // Function to play audio and return a promise
+        function playAudio(filePath) {
+            return new Promise(resolve => {
+                let audio = new Audio(filePath);
+
+                // Ensure that audio starts playing
+                audio.play().then(() => {
+                    audio.onended = resolve;
+                    audio.onerror = (err) => {
+                        console.error('Audio error:', err);
+                        resolve();  // Resolve in case of error, to avoid blocking the sequence
+                    };
+                }).catch((err) => {
+                    console.error('Playback failed:', err);
+                    resolve();  // Resolve if playback fails
+                });
+            });
+        }
+        setInterval(checkApiTrigger, 5000);
+        // Delay function (returns a promise that resolves after a given time)
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+
     });
 </script>
 

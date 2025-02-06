@@ -34,6 +34,7 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/serials/{id}',[SerialController::class,'index']);
 Route::get('/serials/list/{id}',[SerialController::class,'serialLists']);
+Route::get('/serials/check-trigger/{id}',[SerialController::class,'checkTrigger']);
 Route::get('/', function () {
     return view('welcome');
 });
