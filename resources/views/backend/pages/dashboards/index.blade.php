@@ -25,7 +25,7 @@
     <div class="main-panel">
         @include('backend.layouts.partials.message')
         <div class="content-wrapper">
-            @if ( $userGuard->can('dashboard.view') )
+            @if ($userGuard->can('dashboards.view'))
             <div class="row">
                 <h4>Collection Summery</h4>
                 <div class="col-md-6 col-lg-6 col-xl-3 grid-margin stretch-card">
