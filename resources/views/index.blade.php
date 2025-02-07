@@ -4,232 +4,185 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Voice Calling System</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <!-- Optional Bootstrap Icons (if needed) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
-
-    <!-- jQuery -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 <body class="bg-light text-center py-4">
 <style>
-    strong{
-        font-size: 40px;
-    }
+    strong { font-size: 40px; cursor: pointer; }
 </style>
+
 <div class="container">
     <h2 class="text-primary mb-4">Voice Calling System</h2>
     <p id="current-user" class="alert alert-info">Waiting for the first call...</p>
-
     <button id="start-call" class="btn btn-success mb-4">Start Calling</button>
+    <div id="users-container" class="row"></div>
+</div>
 
-    <div id="rooms-container" class="row">
-        <!-- Dynamically populated rooms will go here -->
+<!-- Status Update Modal -->
+<div class="modal fade" id="updateStatusModal" tabindex="-1" aria-labelledby="updateStatusLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateStatusLabel">Update Serial Status</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="updateStatusForm">
+                    <input type="hidden" id="serialId">
+                    <p><strong>Serial Number:</strong> <span id="serialNumberText"></span></p>
+                    <label for="statusSelect" class="form-label">Select New Status</label>
+                    <select id="statusSelect" class="form-select">
+                        @foreach(\App\Models\DoctorSerial::$statusArray as $item)
+                            <option value="{{ $item }}">{{ $item }}</option>
+                        @endforeach
+                    </select>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="saveStatus" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
     </div>
 </div>
 
-<!-- Bootstrap JS CDN (necessary for interactive components) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pzjw8f+ua7Kw1TIq0pRlgVhQOg5DvhO4jYfdrq+fUodV6p5J6JJd4OxttCuLk4R6" crossorigin="anonymous"></script>
-
 <script>
     $(document).ready(function () {
-        let serials = {};
-        let roomQueue = [];
-        let currentRoomIndex = 0;
-        function checkApiTrigger() {
-            console.log('Checking API trigger...');  // Debugging log
-            $.ajax({
-                url: '/serials/check-trigger/' + {{ $branchId }},
-                method: 'GET',
-                success: function (data) {
-                    console.log('API Response:', data);
-                    if (data.trigger === 1) {
-                        console.log('Trigger detected. Starting call...');
-                        triggerStartCall();
-                    }
-                },
-                error: function (xhr, status, error) {
-                    console.error("Error checking API trigger:", error);
-                }
-            });
-        }
+        let users = [];
+        let roomNumber = null;
 
-
-
-
-        function triggerStartCall() {
-            $("#start-call").trigger('click');
-        }
-
-        // Start the call when the button is clicked (by default or triggered)
         $("#start-call").click(function () {
             fetchSerials();
         });
 
-        // Fetch serial data from server
         function fetchSerials() {
-            console.log("Fetching serials...");
-
             $.ajax({
-                url: '/serials/list/' + {{ $branchId }},
+                url: '/serials/list/' + {{ $reeferId }} + '/' + {{ $branchId }},
                 method: 'GET',
                 dataType: 'json',
                 success: function (data) {
-                    console.log("Fetched data:", data);
-
-                    // Ensure the response is not empty or in an unexpected format
-                    if (typeof data !== 'object' || $.isEmptyObject(data)) {
-                        console.error("Invalid response format:", data);
-                        $("#current-user").text("Invalid response format.");
+                    if (!data.serials || data.serials.length === 0) {
+                        $("#current-user").text("No pending calls.");
                         return;
                     }
 
-                    // Process the data, assuming it's grouped by rooms
-                    serials = data;
-                    roomQueue = Object.keys(serials);
-                    currentRoomIndex = 0;
-
-                    $("#current-user").text("Calling started...");
-                    renderRooms(serials);
-                    callNextRoom();  // Start calling rooms
-                },
-                error: function (xhr, status, error) {
-                    console.error("Error fetching serials:", error);
-                    $("#current-user").text("Error fetching serials.");
+                    users = data.serials.slice(0, 10);
+                    roomNumber = data.available_room;
+                    renderUsers(users);
+                    // Call the first two users after fetching data
+                    if (users.length > 0) {
+                        callUsers(users.slice(0, 2));
+                    }
                 }
             });
         }
 
-        // Function to render rooms and users
-        function renderRooms(data) {
-            let container = $("#rooms-container");
+        function renderUsers(data) {
+            let container = $("#users-container");
             container.empty();
-
-            for (let room in data) {
-                let users = data[room];
-
-                let roomHtml = `
+            data.forEach(user => {
+                let userHtml = `
                     <div class="col-md-4">
                         <div class="card border-primary mb-3">
-                            <div class="card-header bg-primary text-white">Room ${room}</div>
                             <div class="card-body">
-                                <ul class="list-group room-${room}">
-                                    ${users.map(user => `<li class="list-group-item user-${user.id}">
-                                        <strong>${user.serial_number}</strong> - ${user.status}
-                                    </li>`).join('')}
-                                </ul>
+                                <p class="list-group-item user-${user.id}">
+                                    <strong class="serial-number" data-id="${user.id}" data-serial="${user.serial_number}" data-status="${user.status}">
+                                        ${user.serial_number}
+                                    </strong> - ${user.status}
+                                </p>
                             </div>
                         </div>
-                    </div>
-                `;
-                container.append(roomHtml);
-            }
+                    </div>`;
+                container.append(userHtml);
+            });
+
+            $(".serial-number").click(function () {
+                let userId = $(this).data("id");
+                let serialNumber = $(this).data("serial");
+                let currentStatus = $(this).data("status");
+
+                $("#serialId").val(userId);
+                $("#serialNumberText").text(serialNumber);
+                $("#statusSelect").val(currentStatus);
+                $("#updateStatusModal").modal("show");
+            });
         }
 
-        // Function to start calling users in sequence for each room
-        async function callNextRoom() {
-            if (currentRoomIndex >= roomQueue.length) {
-                console.log("All rooms processed.");
-                $("#current-user").text("All calls completed.");
-                return;
-            }
+        $("#saveStatus").click(function () {
+            let serialId = $("#serialId").val();
+            let newStatus = $("#statusSelect").val();
+            updateStatus(serialId, newStatus);
+        });
 
-            let currentRoom = roomQueue[currentRoomIndex];
-            let users = serials[currentRoom];
-
-            if (!users || users.length === 0) {
-                currentRoomIndex++; // Skip to next room if no users
-                callNextRoom(); // Recurse to next room
-                return;
-            }
-
-            // Call all users in the current room
-            await callRoomUsers(currentRoom);
+        function updateStatus(userId, newStatus) {
+            $.ajax({
+                url: '/update-serial-status',
+                method: 'POST',
+                data: {
+                    id: userId,
+                    status: newStatus,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function () {
+                    toastr.success("Status updated successfully!");
+                    $("#updateStatusModal").modal("hide");
+                    fetchSerials();
+                },
+                error: function () {
+                    toastr.error("Failed to update status.");
+                }
+            });
         }
 
-        // Function to call all users in the current room
-        async function callRoomUsers(roomNo) {
-            let users = serials[roomNo];
+        async function callUsers(userList) {
+            for (let i = 0; i < userList.length; i++) {
+                let user = userList[i];
+                if (i < userList.length - 1) {
+                    $(".user-" + user.id).addClass("bg-warning");
+                if (roomNumber) {
+                    await playAudio(`{{ asset('voice') }}/room.mp3`);
+                    await playRoomNumber(roomNumber);
+                }
+                await playAudio("{{ asset('voice') }}/now.mp3");
 
-            // Announce the room
-            $("#current-user").text(`Calling Room ${roomNo}`);
-            await playAudio("{{ asset('voice') }}/room.mp3");
-            await playRoomNumber(roomNo); // Play room number audio
-            await playAudio("{{ asset('voice') }}/now.mp3");
-
-            // Call each user in the room
-            for (let i = 0; i < users.length; i++) {
-                let user = users[i];
-                console.log(`Calling User ${user.serial_number} in Room ${roomNo}`);
-                $(".user-" + user.id).addClass("bg-warning");
-
-                // Play audio sequence for each user
-                await playCallAudio(user.serial_number, roomNo);
-
+                await playSerialNumber(user.serial_number);
                 $(".user-" + user.id).removeClass("bg-warning").addClass("bg-success text-white");
 
-                if (i < users.length - 1) {
-                    // Play "Next" audio after each user except the last one
+
                     await playAudio("{{ asset('voice') }}/next.mp3");
+                }else{
+                    await playSerialNumber(user.serial_number);
                 }
             }
-
-            currentRoomIndex++;  // Move to the next room
-            callNextRoom();  // Proceed to the next room
         }
 
-        // Function to play the audio for the room number
         async function playRoomNumber(roomNumber) {
-            let rooms = roomNumber.toString().split('');
-            for (let room of rooms) {
-                await playAudio("{{ asset('voice') }}/" + room + ".mp3");
+            let digits = roomNumber.toString().split('');
+            for (let digit of digits) {
+                await playAudio(`{{ asset('voice') }}/${digit}.mp3`);
             }
         }
 
-        // Function to play call audio for the user in a room
-        async function playCallAudio(serialNumber, roomNumber) {
+        async function playSerialNumber(serialNumber) {
             let digits = serialNumber.toString().split('');
-
-            // Sequence of audio files to be played
-            let audioFiles = [
-
-                ...digits.map(digit => `{{ asset('voice') }}/${digit}.mp3`), // User's serial number
-            ];
-
-            // Play the audio files in sequence with a small delay
-            for (let i = 0; i < audioFiles.length; i++) {
-                await playAudio(audioFiles[i]);
-                // Adding a small delay between each audio file (adjust as needed)
-                await delay(300);  // Delay in milliseconds (300ms = 0.3 seconds)
+            for (let digit of digits) {
+                await playAudio(`{{ asset('voice') }}/${digit}.mp3`);
             }
         }
 
-        // Function to play audio and return a promise
         function playAudio(filePath) {
             return new Promise(resolve => {
                 let audio = new Audio(filePath);
-
-                // Ensure that audio starts playing
                 audio.play().then(() => {
                     audio.onended = resolve;
-                    audio.onerror = (err) => {
-                        console.error('Audio error:', err);
-                        resolve();  // Resolve in case of error, to avoid blocking the sequence
-                    };
-                }).catch((err) => {
-                    console.error('Playback failed:', err);
-                    resolve();  // Resolve if playback fails
-                });
+                    audio.onerror = resolve;
+                }).catch(() => resolve());
             });
         }
-        setInterval(checkApiTrigger, 5000);
-        // Delay function (returns a promise that resolves after a given time)
-        function delay(ms) {
-            return new Promise(resolve => setTimeout(resolve, ms));
-        }
-
-
     });
 </script>
 

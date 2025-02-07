@@ -352,11 +352,40 @@
                         id="sidebarDoctorSerial">
                         <ul class="nav sub-navbar-nav">
                                                         <li class="sub-nav-item">
-                                                            <a class="sub-nav-link" href="{{ route('admin.doctor_serials.create') }}">{{ __('languagecreatecategory') }}</a>
+                                                            <a class="sub-nav-link" href="{{ route('admin.doctor_serials.create') }}">{{ __('language.create') }}</a>
                                                         </li>
                             @if ($userGuard->can('doctor_serials.index'))
                                 <li class="sub-nav-item">
                                     <a class="sub-nav-link" href="{{ route('admin.doctor_serials.index') }}">{{ __('language.list') }}</a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+
+            {{--   DoctorRoom's   --}}
+            @if ( $userGuard->can('doctor_rooms.index') || $userGuard->can('doctor_rooms.create') || $userGuard->can('doctor_rooms.edit') || $userGuard->can('doctor_rooms.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.doctor_rooms.create') || Route::is('admin.doctor_rooms.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarDoctorRoom" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarDoctorRoom">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> Doctor Room's </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.doctor_rooms.create') || Route::is('admin.doctor_rooms.index') ? 'active' : 'collapse' }}"
+                        id="sidebarDoctorRoom">
+                        <ul class="nav sub-navbar-nav">
+                                                        <li class="sub-nav-item">
+                                                            <a class="sub-nav-link" href="{{ route('admin.doctor_rooms.create') }}">{{ __('language.create') }}</a>
+                                                        </li>
+                            @if ($userGuard->can('doctor_rooms.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link" href="{{ route('admin.doctor_rooms.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>

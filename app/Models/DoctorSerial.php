@@ -20,7 +20,6 @@ class DoctorSerial extends Model
         'patient_blood_group',
         'patient_address',
         'serial_number',
-        'room_no',
         'amount',
         'date',
         'status',

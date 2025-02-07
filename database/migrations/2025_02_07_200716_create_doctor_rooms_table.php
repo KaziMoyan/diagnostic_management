@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('serial_triggers', function (Blueprint $table) {
+        Schema::create('doctor_rooms', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('branch_id');
-            $table->integer('status')->default(0);
-            $table->integer('timeout')->nullable();
+            $table->unsignedBigInteger('reefer_id');
+            $table->string('room_no');
             $table->timestamps();
         });
     }
@@ -25,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('serial_triggers');
+        Schema::dropIfExists('doctor_rooms');
     }
 };

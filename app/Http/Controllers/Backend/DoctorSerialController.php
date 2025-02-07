@@ -34,7 +34,7 @@ class DoctorSerialController extends Controller
             'store_route' => $this->store_route,
             'edit_route' => $this->edit_route,
             'update_route' => $this->update_route,
-            'base_url' => url('admin/dictor-serials'),
+            'base_url' => url('admin/doctor-serials'),
 
         ];
     }
@@ -79,7 +79,6 @@ class DoctorSerialController extends Controller
         $this->checkOwnPermission('doctor_serials.create');
         $rules = [
             'reefer_id' => 'required',
-            'room_no' => 'required',
             'patient_name' => 'required',
         ];
         $request->validate($rules);
@@ -94,11 +93,10 @@ class DoctorSerialController extends Controller
             $row->patient_gender = $request->patient_gender;
             $row->patient_blood_group = $request->patient_blood_group;
             $row->patient_address = $request->patient_address;
-            $row->serial_number = self::generateSerialNumber($request->room_no);
-            $row->room_no = $request->room_no;
+            $row->serial_number = self::generateSerialNumber($request->reefer_id);
             $row->amount = $request->amount;
             $row->date = $request->date;
-            $row->status = $request->status;
+            $row->status = DoctorSerial::$statusArray[0];
 
             if ($row->save()) {
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> DoctorSerial Created Successfully');
@@ -118,7 +116,7 @@ class DoctorSerialController extends Controller
 
         // Get the latest invoice for the current date and the user's branch
         $latestInvoice = DoctorSerial::where('branch_id', auth()->user()->branch_id)
-            ->where('room_no',$room)
+            ->where('reefer_id',$room)
             ->whereDate('date', $currentDate) // Filter by today's date
             ->latest('serial_number')
             ->first();
@@ -188,7 +186,6 @@ class DoctorSerialController extends Controller
                     $row->patient_gender = $request->patient_gender;
                     $row->patient_blood_group = $request->patient_blood_group;
                     $row->patient_address = $request->patient_address;
-                    $row->room_no = $request->room_no;
                     $row->amount = $request->amount;
                     $row->date = $request->date;
                     $row->status = $request->status;

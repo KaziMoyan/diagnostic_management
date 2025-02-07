@@ -23,7 +23,6 @@ return new class extends Migration
             $table->string('patient_gender')->nullable();
             $table->string('patient_blood_group')->nullable();
             $table->string('patient_address')->nullable();
-            $table->string('room_no')->nullable();
             $table->string('serial_number')->nullable();
             $table->decimal('amount', 15, 2)->nullable();
             $table->string('date')->default(DB::raw('CURRENT_DATE'));
