@@ -4,35 +4,51 @@ namespace App\Http\Controllers;
 
 use App\Models\DoctorRoom;
 use App\Models\DoctorSerial;
+use App\Models\Reefer;
 use App\Models\SerialTrigger;
 use Illuminate\Http\Request;
 
 class SerialController extends Controller
 {
-    public function index($reeferId,$branchId)
+    public function index($uniqueCode)
     {
-        return view('index',compact('reeferId','branchId'));
+        if ($data = DoctorRoom::where('secret_unique_code', $uniqueCode)->first()) {
+            $reeferId = $data->reefer_id;
+            $branchId=$data->branch_id;
+        return view('index',compact('reeferId','branchId','uniqueCode'));
+        }else{
+            return redirect()->route('admin.home');
+        }
+    }
+    public function indexPublic($uniqueCode)
+    {
+        if ($data = DoctorRoom::where('secret_unique_code', $uniqueCode)->first()) {
+            $reeferId = $data->reefer_id;
+            $branchId=$data->branch_id;
+        return view('public-view',compact('reeferId','branchId','uniqueCode'));
+        }else{
+            return redirect()->route('admin.home');
+        }
     }
 
-    public function serialLists($reeferId,$branchId)
+    public function serialLists($reeferId, $branchId)
     {
-        // Get the latest one from status 1
+        // Get the latest one from status 1 (Processing)
         $latestOne = DoctorSerial::where('branch_id', $branchId)
-            ->where('status', DoctorSerial::$statusArray[1]) // Status 1
+            ->where('status',DoctorSerial::$statusArray[1]) // Ensure only "Processing"
             ->where('reefer_id', $reeferId)
-            ->orderBy('serial_number', 'DESC')
+            ->orderByRaw('CAST(serial_number AS UNSIGNED) DESC') // Numeric sorting
             ->first();
 
-
-        // Get the next 9 from status 0 (Ascending order)
+// Get the next 9 from status 0 (Pending) in ascending order
         $remainingNine = DoctorSerial::where('branch_id', $branchId)
-            ->where('status', DoctorSerial::$statusArray[0]) // Status 0
+            ->where('status',DoctorSerial::$statusArray[0]) // Ensure only "Pending"
             ->where('reefer_id', $reeferId)
-            ->orderBy('serial_number', 'ASC')
+            ->orderByRaw('CAST(serial_number AS UNSIGNED) ASC') // Numeric sorting
             ->limit(9)
             ->get();
 
-        // Combine both results
+// Combine both results
         $serials = collect($latestOne ? [$latestOne] : [])->merge($remainingNine);
 
         // Fetch available room
@@ -47,7 +63,8 @@ class SerialController extends Controller
     }
 
 
-public function updateSerialStatus(Request $request)
+
+    public function updateSerialStatus(Request $request)
 {
 
     $serial = DoctorSerial::find($request->id);
@@ -57,7 +74,10 @@ public function updateSerialStatus(Request $request)
 
     $serial->status = $request->status;
     $serial->save();
-
+    DoctorSerial::where('reefer_id', $serial->reefer_id)
+        ->where('id', '!=', $serial->id)
+        ->where('status',  DoctorSerial::$statusArray[1])
+        ->update(['status' => DoctorSerial::$statusArray[2]]);
     return response()->json(['message' => 'Status updated successfully']);
 }
 

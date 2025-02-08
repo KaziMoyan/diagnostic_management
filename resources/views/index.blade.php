@@ -155,6 +155,8 @@
 
                     await playAudio("{{ asset('voice') }}/next.mp3");
                 }else{
+                    $(".user-" + user.id).removeClass("bg-warning").addClass("bg-success text-white");
+
                     await playSerialNumber(user.serial_number);
                 }
             }

@@ -85,6 +85,7 @@ class ReeferController extends Controller
             $row->phone = $request->phone;
             $row->designation = $request->designation;
             $row->percent = $request->percent;
+            $row->type = $request->type;
 
             if ($row->save()) {
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Reefer Created Successfully');
@@ -152,6 +153,7 @@ class ReeferController extends Controller
                     $row->phone = $request->phone;
                     $row->designation = $request->designation;
                     $row->percent = $request->percent;
+                    $row->type = $request->type;
 
                 if ($row->save()) {
                     return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Reefer Created Successfully');

@@ -23,6 +23,16 @@
                                         <x-default.input name="name" class="form-control" id="name" type="text"></x-default.input>
                                         <x-default.input-error name="name"></x-default.input-error>
                                     </div>
+                                    <div class="form-group">
+                                        <x-default.label required="true" for="type">Type</x-default.label>
+                                        <select class="form-control" name="type" id="type">
+                                            <option value="">--Choose--</option>
+                                            @foreach(\App\Models\Reefer::$typeArray as $item)
+                                                <option value="{{ $item }}">{{ $item }}</option>
+                                            @endforeach
+                                        </select>
+                                        <x-default.input-error name="type"></x-default.input-error>
+                                    </div>
 
                                     <div class="form-group col-md-6">
                                         <label for="designation">Designation</label>

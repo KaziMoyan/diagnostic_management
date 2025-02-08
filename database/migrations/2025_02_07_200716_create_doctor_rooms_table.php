@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('branch_id');
             $table->unsignedBigInteger('reefer_id');
             $table->string('room_no');
+            $table->string('secret_unique_code');
             $table->timestamps();
         });
     }

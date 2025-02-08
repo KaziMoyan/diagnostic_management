@@ -62,7 +62,8 @@ class DoctorRoomController extends Controller
     {
         $this->checkOwnPermission('doctor_rooms.create');
         $data['pageHeader'] = $this->pageHeader;
-        $data['reefers'] = Reefer::where('branch_id',auth()->user()->branch_id)->get();
+        $data['reefers'] = Reefer::where('branch_id',auth()->user()->branch_id)
+            ->where('type',Reefer::$typeArray[0])->get();
 
         return view('backend.pages.doctor_rooms.create', $data);
     }
@@ -87,6 +88,9 @@ class DoctorRoomController extends Controller
             $row->branch_id = auth()->user()->branch_id;
             $row->reefer_id = $request->reefer_id;
             $row->room_no = $request->room_no;
+            $randomNumber = str_pad(rand(0, 99), 2, '0', STR_PAD_LEFT); // Ensures 2 digits (00-99)
+            $secretCode = str_pad($request->reefer_id, 2, '0', STR_PAD_LEFT) . $randomNumber; // Ensures 4 digits
+            $row->secret_unique_code = $secretCode;
 
 
             if ($row->save()) {
@@ -148,10 +152,7 @@ class DoctorRoomController extends Controller
             try {
                 if($row = DoctorRoom::where('branch_id', auth()->user()->branch_id)
                     ->find($id)){
-                    $row->reefer_id = $request->reefer_id;
                     $row->room_no = $request->room_no;
-
-
                 if ($row->save()) {
                     return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> DoctorRoom Created Successfully');
 

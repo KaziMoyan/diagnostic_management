@@ -20,56 +20,19 @@
                                 @method('PUT')
                                 @csrf
                                 <fieldset>
+
                                     <div class="form-group">
-                                        <label for="name">Name <strong class="text-danger">*</strong></label>
-                                        <input id="name" class="form-control "
-                                               name="name" type="text" value="{{ old('name',$edited->name) }}">
-                                        @error('name')
-                                        <strong class="text-danger">{{ $errors->first('name') }}</strong>
-                                        @enderror
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="code">Code<strong
+                                        <label for="room_no">Room<strong
                                                 class="text-danger">*</strong></label>
-                                        <input id="code"
-                                               class="form-control @error('code') is-invalid @enderror"
-                                               name="code" type="number"
-                                               value="{{ old('rice',$edited->code) }}">
-                                        @error('code')
-                                        <strong class="text-danger">{{ $errors->first('code') }}</strong>
-                                        @enderror
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="price">Price<strong
-                                                class="text-danger">*</strong></label>
-                                        <input id="price"
-                                               class="form-control @error('price') is-invalid @enderror"
-                                               name="price" type="number"
-                                               value="{{ old('price',$edited->price) }}">
-                                        @error('price')
-                                        <strong class="text-danger">{{ $errors->first('price') }}</strong>
+                                        <input id="room_no"
+                                               class="form-control @error('room_no') is-invalid @enderror"
+                                               name="room_no" type="number"
+                                               value="{{ old('rice',$edited->room_no) }}">
+                                        @error('room_no')
+                                        <strong class="text-danger">{{ $errors->first('room_no') }}</strong>
                                         @enderror
                                     </div>
 
-
-                                    <div class="form-group">
-                                        <label for="reefer_fee">Reefer Fee<strong
-                                                class="text-danger">*</strong></label>
-                                        <input id="reefer_fee"
-                                               class="form-control @error('reefer_fee') is-invalid @enderror"
-                                               name="reefer_fee" type="number"
-                                               value="{{ old('reefer_fee',$edited->reefer_fee) }}">
-                                        @error('reefer_fee')
-                                        <strong class="text-danger">{{ $errors->first('reefer_fee') }}</strong>
-                                        @enderror
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="description">Description</label>
-                                        <textarea name="description" id="description" cols="30" rows="10">{{ old('description',$edited->description) }}</textarea>
-                                        @error('description')
-                                        <strong class="text-danger">{{ $errors->first('description') }}</strong>
-                                        @enderror
-                                    </div>
 
                                     <x-default.button class="float-end mt-2 btn-success">Update</x-default.button>
                                 </fieldset>

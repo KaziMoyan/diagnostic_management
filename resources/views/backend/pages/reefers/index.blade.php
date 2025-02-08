@@ -27,6 +27,7 @@
                                         <th>Phone</th>
                                         <th>Designation</th>
                                         <th>Percent (%)</th>
+                                        <th>Type</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -38,6 +39,7 @@
                                             <td>{{ $item->phone }}</td>
                                             <td>{{ $item->designation }}</td>
                                             <td>{{ $item->percent }} %</td>
+                                            <td><strong>{{ $item->type ?? 'N/a' }}</strong></td>
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
                                                    class="badge bg-info"><i class="fas fa-pen"></i></a>

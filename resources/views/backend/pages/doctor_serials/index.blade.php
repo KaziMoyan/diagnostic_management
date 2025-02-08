@@ -19,10 +19,24 @@
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-3">
-                                        <label for="search">Test Name / Code</label>
-                                        <input type="text" name="search"  id="search"
-                                               class="form-control"
-                                               value="{{ request('search') }}">
+                                        <div class="form-group">
+                                            <x-default.label required="reefer_id" for="reefer_id">Type</x-default.label>
+                                            <select class="form-control" name="reefer_id" id="reefer_id">
+                                                <option value="">--Choose--</option>
+                                                @foreach($reefers as $item)
+                                                    <option @selected(old('reefer_id', request('reefer_id')) == $item->id) value="{{ $item->id }}">{{ $item->name }}</option>
+                                                @endforeach
+                                            </select>
+                                            <x-default.input-error name="reefer_id"></x-default.input-error>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <x-default.label required="date" for="date">Date</x-default.label>
+                                            <x-text-input value="{{ request('date') }}" class="form-control" type="date" name="date" ></x-text-input>
+                                            <x-default.input-error name="reefer_id"></x-default.input-error>
+                                        </div>
                                     </div>
                                     <div class="col-md-3 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
@@ -39,18 +53,19 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Doctor</th>
+                                        <th>Date</th>
                                         <th>Patient</th>
-                                        <th>Room</th>
+                                        <th>Serial</th>
                                         <th>Status</th>
                                     </tr>
                                     </thead>
                                     <tbody>
                                     @forelse($datas as  $key =>$item)
                                         <tr id="table-data{{ $item->id }}">
-                                            <td>{{\App\Helper\CustomHelper::startIndexDynamic($datas) + $key }}</td>
+                                            <td>{{ $key+1 }}</td>
                                             <td>{{ $item->doctor->name }}</td>
+                                            <td>{{ $item->date }}</td>
                                             <td>{{ $item->patient_name }}</td>
-                                            <td>{{ $item->room_no }}</td>
                                             <td>{{ $item->serial_number   }}</td>
                                             <td>{{ $item->status }}</td>
                                             <td>
@@ -73,7 +88,7 @@
                                     </tbody>
                                 </table>
                                 <div class="d-flex justify-content-end">
-                                    {!! $datas->links() !!}
+{{--                                    {!! $datas->links() !!}--}}
                                 </div>
                             </div>
                         </div>

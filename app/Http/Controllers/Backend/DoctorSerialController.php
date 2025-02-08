@@ -25,7 +25,7 @@ class DoctorSerialController extends Controller
         $this->checkGuard();
         Paginator::useBootstrapFive();
         $this->pageHeader = [
-            'title' => "Invoices",
+            'title' => "Doctor Serials",
             'sub_title' => "",
             'plural_name' => "doctor_serials",
             'singular_name' => "DoctorSerial",
@@ -47,9 +47,20 @@ class DoctorSerialController extends Controller
     public function index()
     {
         $this->checkOwnPermission('doctor_serials.index');
+        $reefer_id = \request()->query('reefer_id');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = DoctorSerial::where('branch_id', auth()->user()->branch_id)
-            ->orderBy('id', 'DESC')->paginate(10);
+        $data['reefers'] = Reefer::where('branch_id', auth()->user()->branch_id)
+            ->where('type',Reefer::$typeArray[0])->get(['id','name']);
+        $query = DoctorSerial::where('branch_id', auth()->user()->branch_id)
+            ->where('reefer_id', $reefer_id);
+        if (request()->input('date') != null){
+        $date = request()->input('date');
+        $query->whereDate('date', $date);
+        }else{
+        $date = now()->toDateString();
+        $query->whereDate('date', $date);
+        }
+        $data['datas'] = $query->orderBy('id', 'DESC')->get();
         return view('backend.pages.doctor_serials.index', $data);
     }
 
@@ -62,7 +73,8 @@ class DoctorSerialController extends Controller
     {
         $this->checkOwnPermission('doctor_serials.create');
         $data['pageHeader'] = $this->pageHeader;
-        $data['reefers'] = Reefer::where('branch_id',auth()->user()->branch_id)->get();
+        $data['reefers'] = Reefer::where('branch_id',auth()->user()->branch_id)
+            ->where('type',Reefer::$typeArray[0])->get();
 
         return view('backend.pages.doctor_serials.create', $data);
     }
@@ -110,25 +122,25 @@ class DoctorSerialController extends Controller
         }
 
     }
-    public function generateSerialNumber($room)
+    public function generateSerialNumber($reeferId)
     {
         $currentDate = Carbon::now('Asia/Dhaka')->toDateString();
-
-        // Get the latest invoice for the current date and the user's branch
-        $latestInvoice = DoctorSerial::where('branch_id', auth()->user()->branch_id)
-            ->where('reefer_id',$room)
-            ->whereDate('date', $currentDate) // Filter by today's date
-            ->latest('serial_number')
+        $latestSerial = DoctorSerial::where('branch_id', auth()->user()->branch_id)
+            ->where('reefer_id', $reeferId)
+            ->whereDate('date', $currentDate)
+            ->latest('created_at')
             ->first();
 
-        if ($latestInvoice) {
-            $invoiceNumber = $latestInvoice->serial_number + 1; // Simple increment
+//        dd($latestSerial);
+        if ($latestSerial) {
+            $serial = (int) $latestSerial->serial_number + 1;
         } else {
-            $invoiceNumber = 1;
+            $serial = 1;
         }
-
-        return $invoiceNumber;
+//        dd($serial);
+        return $serial;
     }
+
     /**
      * Display the specified resource.
      *

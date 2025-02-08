@@ -28,6 +28,16 @@
                                         <strong class="text-danger">{{ $errors->first('name') }}</strong>
                                         @enderror
                                     </div>
+                                    <div class="form-group">
+                                        <x-default.label required="true" for="type">Type</x-default.label>
+                                        <select class="form-control" name="type" id="type">
+                                            <option value="">--Choose--</option>
+                                            @foreach(\App\Models\Reefer::$typeArray as $item)
+                                                <option @selected(old('type', $edited->type) == $item) value="{{ $item }}">{{ $item }}</option>
+                                            @endforeach
+                                        </select>
+                                        <x-default.input-error name="type"></x-default.input-error>
+                                    </div>
                                     <div class="form-group col-md-6">
                                         <label for="phone">Phone<strong
                                                 class="text-danger">*</strong></label>

@@ -9,6 +9,7 @@ class Reefer extends Model
 {
     use HasFactory;
 
+    public static $typeArray = ['Doctor','Other'];
     public function branch()
     {
         return $this->belongsTo(Branch::class, 'branch_id', 'id');

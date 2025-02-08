@@ -34,7 +34,8 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-Route::get('/serials/{dr}/{branchId}',[SerialController::class,'index'])->name('doctor.serials.index');
+Route::get('/serials/public/{uniqueCode}',[SerialController::class,'indexPublic'])->name('doctor.serials.indexPublic');
+Route::get('/serials/{uniqueCode}',[SerialController::class,'index'])->name('doctor.serials.index');
 Route::get('/serials/list/{dr}/{branchId}',[SerialController::class,'serialLists']);
 Route::get('/', function () {
     return view('welcome');
