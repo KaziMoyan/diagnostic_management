@@ -386,7 +386,8 @@ class InvoiceController extends Controller
         $result = $writer->write($qrCode);
         $data['qrcode'] = base64_encode($result->getString());
 
-        return Pdf::loadView('backend.pages.invoices.invoice-pdf', $data)->stream($data['invoice']->patient_name.'.pdf');
+//        return Pdf::loadView('backend.pages.invoices.invoice-pdf', $data)->stream($data['invoice']->patient_name.'.pdf');
+        return  view('backend.pages.invoices.invoice-regular', $data);
     }
     public function reportPdfPreview($id)
     {

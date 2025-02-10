@@ -26,6 +26,15 @@ class ApiController extends Controller
         return response()->json($products);
     }
 
+    public function getDoctors(Request $request)
+    {
+        $query = $request->get('query');
+        $products = Reefer::where('branch_id', auth()->user()->branch_id)
+            ->where('type',Reefer::$typeArray[0])
+            ->where('name', 'LIKE', '%' . $query . '%')->get(['name','id as referID']);
+        return response()->json($products);
+    }
+
     public function getReefs(Request $request)
     {
         $query = $request->get('query');

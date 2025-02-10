@@ -42,6 +42,7 @@
                     <th>Name</th>
                     <th>Reason</th>
                     <th>Amount</th>
+                    <th>Date</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -51,6 +52,7 @@
                         <td>{{ $item->name ?? $item->reeferBy->name }}</td>
                         <td>{{ $item->reason }}</td>
                         <td>{{ $item->amount }}</td>
+                        <td>{{ $item->creation_date }}</td>
                     </tr>
                 @endforeach
                 <tr>

@@ -57,7 +57,7 @@ class DoctorSerialController extends Controller
         $date = request()->input('date');
         $query->whereDate('date', $date);
         }else{
-        $date = now()->toDateString();
+            $date = now()->setTimezone('Asia/Dhaka')->toDateString();
         $query->whereDate('date', $date);
         }
         $data['datas'] = $query->orderBy('id', 'DESC')->get();

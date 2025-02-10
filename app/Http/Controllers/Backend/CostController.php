@@ -115,7 +115,7 @@ class CostController extends Controller
             $row->account_details = $request->account_details ?? null;
             $row->account_type = $request->account_type ?? null;
             $row->payment_type = $request->payment_type ?? Cost::$paymentArray[0];
-            $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
+            $row->creation_date = $request->date ?? Carbon::now('Asia/Dhaka')->format('Y-m-d');
 
             if ($row->save()) {
                 return RedirectHelper::back('<strong>Congratulations!!!</strong> Cost Created Successfully');

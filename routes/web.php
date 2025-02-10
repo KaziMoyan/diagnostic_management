@@ -117,7 +117,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
 //    API FOR AJAX
 
     Route::get('/get-products',[ApiController::class,'getProducts']);
-    Route::get('/get-doctors',[ApiController::class,'getReefs']);
+    Route::get('/get-doctors',[ApiController::class,'getDoctors']);
     Route::get('/get-referrals',[ApiController::class,'getReefs']);
 
 });

@@ -185,7 +185,7 @@
                     <h1 style="text-align: center; border: 2px solid black; border-radius: 25%;">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</h1>
                 </div>
             </td>
-            <th style="text-align: right;">Discount [-]</th>
+            <th style="text-align: right;">Less [-]</th>
             <th style="text-align: right;">{{ $invoice->discount_amount }}</th>
         </tr>
         <tr>

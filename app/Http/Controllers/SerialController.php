@@ -34,9 +34,12 @@ class SerialController extends Controller
     public function serialLists($reeferId, $branchId)
     {
         // Get the latest one from status 1 (Processing)
+        $date = now()->setTimezone('Asia/Dhaka')->toDateString();
+
         $latestOne = DoctorSerial::where('branch_id', $branchId)
             ->where('status',DoctorSerial::$statusArray[1]) // Ensure only "Processing"
             ->where('reefer_id', $reeferId)
+        ->whereDate('date', $date)
             ->orderByRaw('CAST(serial_number AS UNSIGNED) DESC') // Numeric sorting
             ->first();
 
@@ -44,6 +47,7 @@ class SerialController extends Controller
         $remainingNine = DoctorSerial::where('branch_id', $branchId)
             ->where('status',DoctorSerial::$statusArray[0]) // Ensure only "Pending"
             ->where('reefer_id', $reeferId)
+            ->whereDate('date', $date)
             ->orderByRaw('CAST(serial_number AS UNSIGNED) ASC') // Numeric sorting
             ->limit(9)
             ->get();
