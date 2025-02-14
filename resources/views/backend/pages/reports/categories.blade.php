@@ -18,16 +18,26 @@
                             <form action="" method="GET" class="mb-4">
                                 <div class="row">
                                     <div class="col-md-3">
+                                        <label for="start_date">Choose Category</label>
+                                              <select class="form-control" name="category_id" id="category_id">
+                                                <option value="">--Choose--</option>
+                                                @foreach($categories as $item)
+                                                    <option @selected(old('category_id', request('category_id')) == $item->id) value="{{ $item->id }}">{{ $item->name }}</option>
+                                                @endforeach
+                                            </select>
+
+                                    </div>
+                                    <div class="col-md-2">
                                         <label for="start_date">Start Date:</label>
                                         <input type="date" name="start_date" id="start_date" class="form-control"
                                                value="{{ request('start_date') }}">
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-2">
                                         <label for="end_date">End Date:</label>
                                         <input type="date" name="end_date" id="end_date" class="form-control"
                                                value="{{ request('end_date') }}">
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-2">
                                         <label for="end_date">Export (PDF)</label>
                                         <select class="form-control" name="export" id="">
                                             <option value="">No</option>

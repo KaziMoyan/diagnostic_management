@@ -42,7 +42,8 @@ class Invoice extends Model
     public function admin()
     {
         return $this->belongsTo(Admin::class, 'admin_id', 'id');
-    }    public function reeferDr()
+    }
+    public function reeferDr()
     {
         return $this->belongsTo(Reefer::class, 'dr_refer_id', 'id');
     }

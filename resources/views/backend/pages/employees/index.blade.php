@@ -16,8 +16,38 @@
                         <div class="card-body">
                             <h4 class="card-title">{{ $pageHeader['title'] }}'s List</h4>
                             <p class="card-description">
-                                @include('backend.layouts.partials.message')
+                            @include('backend.layouts.partials.message')
                             </p>
+
+                            <form method="get" class="row">
+                                <div class="col-md-3">
+                                    <label for="month" class="form-label">Month(Choose Salary Month)</label>
+                                    <select class="form-select" name="month"
+                                            id="month" required>
+                                        <option value="" disabled selected>Select what was the month</option>
+                                        @foreach(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as $month)
+                                            <option value="{{ $month }}"
+                                                    @if($month == ucfirst(date("F"))) selected @endif>{{ $month }}</option>
+                                        @endforeach
+
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="year" class="form-label">Choose Year</label>
+                                    <select class="form-select" name="year"
+                                            id="year" required>
+                                        <option value="" disabled selected>Select what was the year</option>
+                                        <option value="{{ date('Y')-1 }}">{{ date('Y')-1 }}</option>
+                                        <option selected
+                                                value="{{ date('Y') }}">{{ date('Y') }}</option>
+                                        <option value="{{ date('Y')+1 }}">{{ date('Y')+1 }}</option>
+
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mt-4">
+                                    <button type="submit" class="btn btn-info">Export Sheet</button>
+                                </div>
+                            </form>
                             <div class="table-responsive">
                                 <table class="table table-striped">
                                     <thead>
@@ -37,7 +67,9 @@
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->phone }}</td>
                                             <td>{{ $item->designation }}</td>
-                                            <td>{{ $item->salary }} <span class="badge bg-{{ $item->salary_paid == true ? 'info' : 'danger' }}">{{ $item->salary_paid == true ? 'Paid' : 'Due' }}</span></td>
+                                            <td>{{ $item->salary }} <span
+                                                    class="badge bg-{{ $item->salary_paid == true ? 'info' : 'danger' }}">{{ $item->salary_paid == true ? 'Paid' : 'Due' }}</span>
+                                            </td>
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
                                                    class="badge bg-success"><i class="fas fa-pencil"></i></a>

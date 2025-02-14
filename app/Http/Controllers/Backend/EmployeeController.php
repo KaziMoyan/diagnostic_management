@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Cost;
 use App\Models\Employee;
 use App\Models\EmployeeSalary;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -45,7 +46,7 @@ class EmployeeController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
         $this->checkOwnPermission('employees.index');
         $data['pageHeader'] = $this->pageHeader;
@@ -54,7 +55,7 @@ class EmployeeController extends Controller
         $employees = Employee::with('employeeSalaries')->where('branch_id', auth()->user()->branch_id)
             ->orderBy('id', 'DESC')->paginate(20);
 
-       $employees->getCollection()->transform(function ($employee) use ($currentMonth, $currentYear) {
+        $employees->getCollection()->transform(function ($employee) use ($currentMonth, $currentYear) {
             // Check if any salary record matches the current month and year
             $employee->salary_paid = $employee->employeeSalaries->contains(function ($salary) use ($currentMonth, $currentYear) {
                 return $salary->month == $currentMonth && $salary->year == $currentYear;
@@ -62,6 +63,21 @@ class EmployeeController extends Controller
             return $employee;
         });
         $data['datas'] = $employees;
+
+//        For Salary sheet only
+        $emp = EmployeeSalary::with('employee')
+            ->where('month', $request->month)
+            ->where('year', $request->year);
+        $employeeSalaries = $emp->get();
+        $data['groupedSalaries'] = $employeeSalaries->groupBy(function ($salary) {
+            return $salary->employee->name;
+        });
+        if ($request->query('month') != null && $request->query('month') != null) {
+            return Pdf::loadView('backend.pages.employees.sheet', $data)->stream('sheet.pdf');
+
+
+        }
+
         return view('backend.pages.employees.index', $data);
     }
 
@@ -124,9 +140,9 @@ class EmployeeController extends Controller
     public function show($id)
     {
         $data['pageHeader'] = $this->pageHeader;
-            $data['singleData'] = Employee::where('branch_id', auth()->user()->branch_id)
-                ->with('employeeSalaries')->find($id);
-            return view('backend.pages.employees.show',$data);
+        $data['singleData'] = Employee::where('branch_id', auth()->user()->branch_id)
+            ->with('employeeSalaries')->find($id);
+        return view('backend.pages.employees.show', $data);
     }
 
     /**
@@ -159,32 +175,32 @@ class EmployeeController extends Controller
         $this->checkOwnPermission('employees.edit');
 
 
-            $request->validate([
-                'name' => 'required|max:200',
-            ]);
-            try {
-                if ($row = Employee::find($id)) {
-                    $row->branch_id = auth()->user()->branch_id;
-                    $row->name = $request->name;
-                    $row->designation = $request->designation;
-                    $row->phone = $request->phone;
-                    $row->salary = $request->salary;
-                    $row->rfid = $request->rfid;
+        $request->validate([
+            'name' => 'required|max:200',
+        ]);
+        try {
+            if ($row = Employee::find($id)) {
+                $row->branch_id = auth()->user()->branch_id;
+                $row->name = $request->name;
+                $row->designation = $request->designation;
+                $row->phone = $request->phone;
+                $row->salary = $request->salary;
+                $row->rfid = $request->rfid;
 
-                    if ($row->save()) {
-                        return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Employee Created Successfully');
+                if ($row->save()) {
+                    return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Employee Created Successfully');
 
-                    } else {
-                        return RedirectHelper::backWithInput();
-                    }
                 } else {
-                    return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
-
+                    return RedirectHelper::backWithInput();
                 }
-            } catch (QueryException $e) {
-                return $e;
-                return RedirectHelper::backWithInputFromException();
+            } else {
+                return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
+
             }
+        } catch (QueryException $e) {
+            return $e;
+            return RedirectHelper::backWithInputFromException();
+        }
     }
 
     /**
@@ -209,19 +225,18 @@ class EmployeeController extends Controller
         }
     }
 
-    public function salary(Request $request,$id)
+    public function salary(Request $request, $id)
     {
         $this->checkOwnPermission('employees.edit');
         try {
-            $existingSalary = EmployeeSalary::where('employee_id', $id)
-                ->where('month', $request->month)
-                ->where('year', $request->year)
-                ->first();
-
-            // If an existing record is found, return a message
-            if ($existingSalary) {
-                return RedirectHelper::backWithInput('<strong>Error: Salary record for this employee in '.$request->month.'-'.$request->year.' already exists.</strong>');
-            }
+//            $existingSalary = EmployeeSalary::where('employee_id', $id)
+//                ->where('month', $request->month)
+//                ->where('year', $request->year)
+//                ->first();
+//
+//            if ($existingSalary) {
+//                return RedirectHelper::backWithInput('<strong>Error: Salary record for this employee in '.$request->month.'-'.$request->year.' already exists.</strong>');
+//            }
             \DB::beginTransaction();
 
             // Create EmployeeSalary record
@@ -256,7 +271,6 @@ class EmployeeController extends Controller
             \DB::rollBack();
             return RedirectHelper::backWithInput();
         }
-
 
 
     }

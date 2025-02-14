@@ -39,12 +39,10 @@
                                                 <div class="modal-body">
 
                                                     <div class="mb-3">
-                                                        <label for="month" class="form-label">Payment
-                                                            Method</label>
+                                                        <label for="month" class="form-label">Month(Choose Salary Month)</label>
                                                         <select class="form-select" name="month"
                                                                 id="month" required>
-                                                            <option value="" disabled selected>Select a method
-                                                            </option>
+                                                            <option value="" disabled selected>Select what was the month</option>
                                                             @foreach(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as $month)
                                                                 <option value="{{ $month }}"
                                                                         @if($month == ucfirst(date("F"))) selected @endif>{{ $month }}</option>
@@ -54,12 +52,10 @@
                                                     </div>
 
                                                     <div class="mb-3">
-                                                        <label for="year" class="form-label">Payment
-                                                            Method</label>
+                                                        <label for="year" class="form-label">Choose Year</label>
                                                         <select class="form-select" name="year"
                                                                 id="year" required>
-                                                            <option value="" disabled selected>Select a method
-                                                            </option>
+                                                            <option value="" disabled selected>Select what was the year</option>
                                                             <option value="{{ date('Y')-1 }}">{{ date('Y')-1 }}</option>
                                                             <option selected
                                                                     value="{{ date('Y') }}">{{ date('Y') }}</option>
@@ -69,7 +65,7 @@
                                                     </div>
 
                                                     <div class="mb-3">
-                                                        <label for="salary" class="form-label">Amount</label>
+                                                        <label for="salary" class="form-label">Amount you want to pay</label>
                                                         <input type="number" class="form-control" name="salary"
                                                                id="salary"
                                                                value="{{ $singleData->salary }}"
@@ -121,6 +117,7 @@
                                         <th>Month</th>
                                         <th>Year</th>
                                         <th>Amount</th>
+                                        <th>Payment Date</th>
                                         <th>Payment Type</th>
                                     </tr>
                                     </thead>
@@ -130,6 +127,7 @@
                                             <td>{{ $item->month }}</td>
                                             <td>{{ $item->year }}</td>
                                             <td>{{ $item->salary }} TK</td>
+                                            <td>{{ $item->created_at }} </td>
                                             <td class="badge bg-success text-white">
                                                 {{ $item->payment_type }}
                                             </td>

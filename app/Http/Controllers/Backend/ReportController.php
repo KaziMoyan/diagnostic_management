@@ -161,7 +161,8 @@ class ReportController extends Controller
             'base_url' => url('admin/categories'),
 
         ];
-
+        $data['categories'] = Category::where('branch_id', auth()->user()->branch_id)
+            ->get(['id', 'name']);
         $nowDhaka = Carbon::now('Asia/Dhaka');
 
         $query = InvoiceList::with('product.category');
@@ -176,6 +177,11 @@ class ReportController extends Controller
             } elseif ($request->filled('end_date')) {
                 $query->where('created_at', '<=', $request->end_date);
             }
+        }
+        if ($request->filled('category_id')) {
+            $query->whereHas('product.category', function ($q) use ($request) {
+                $q->where('id', $request->category_id);
+            });
         }
 
         $invoiceLists = $query->where('branch_id', auth()->user()->branch_id)
