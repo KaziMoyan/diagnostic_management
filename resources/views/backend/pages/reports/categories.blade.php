@@ -57,11 +57,13 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        @foreach ($datas as $categoryName => $invoiceLists)
+                                        @foreach ($datas as $categoryName => $categoryData)
                                             <tr>
-                                                <td colspan="4" style="background-color: #f2f2f2; font-weight: bold;">{{ $categoryName }}</td>
+                                                <td colspan="4" style="background-color: #f2f2f2; font-weight: bold;">
+                                                    {{ $categoryName }} (Total Items: {{ $categoryData['total_count'] }})
+                                                </td>
                                             </tr>
-                                            @foreach ($invoiceLists as $invoiceList)
+                                            @foreach ($categoryData['invoices'] as $invoiceList)
                                                 <tr>
                                                     <td></td> <!-- Empty cell for alignment -->
                                                     <td>{{ $invoiceList->product->name }}</td>
@@ -70,6 +72,11 @@
                                                         </td>
                                                 </tr>
                                             @endforeach
+                                            <tr>
+                                                <td colspan="2" style="text-align: right; font-weight: bold;">Total for {{ $categoryName }}:</td>
+                                                <td style="font-weight: bold;">{{ $categoryData['total_price'] }}</td>
+                                                <td></td>
+                                            </tr>
                                         @endforeach
                                         </tbody>
                                     </table>

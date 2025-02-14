@@ -49,7 +49,7 @@
                             <div class="table-responsive">
                                 <p class="text-end">
                                     <span
-                                            class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection }} </span></span>
+                                            class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection-$total_due }} </span></span>
                                     |
                                     <span
                                             class="bg-success text-white p-1 ">Discount : <span>{{ $discount_amount }} </span></span>
@@ -65,6 +65,7 @@
                                         <th>DR</th>
                                         <th>Reefer By</th>
                                         <th>Total</th>
+                                        <th>Discount</th>
                                         <th>Due</th>
                                         <th>LAB</th>
                                         <th>Status</th>
@@ -81,6 +82,7 @@
                                                 ({{ $item->refer_fee_total - ($item->costs->sum('amount')) }})
                                             </td>
                                             <td>{{ $item->total_amount }}</td>
+                                            <td>{{ $item->discount_amount }}</td>
                                             <td>{{ $item->due_amount }}</td>
                                             <td>
                                                 <strong

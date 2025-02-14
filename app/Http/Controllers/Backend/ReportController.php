@@ -143,7 +143,7 @@ class ReportController extends Controller
         if ($request->query('export') == 'pdf') {
             $data['datas'] = $query->get();
             return Pdf::loadView('backend.pages.reports.references-pdf', $data)->stream('reports.pdf');
-        }else{
+        } else {
             $data['datas'] = $query->paginate(20);
         }
 
@@ -183,6 +183,12 @@ class ReportController extends Controller
 
         $data['datas'] = $invoiceLists->groupBy(function ($invoiceList) {
             return $invoiceList->product->category->name; // Group by category name (or use category_id)
+        })->map(function ($groupedInvoices) {
+            return [
+                'invoices' => $groupedInvoices,
+                'total_price' => $groupedInvoices->sum('price'),
+                'total_count' => $groupedInvoices->count()
+            ];
         });
         if ($request->query('export') == 'pdf') {
             return Pdf::loadView('backend.pages.reports.categories-pdf', $data)->stream('reports.pdf');
