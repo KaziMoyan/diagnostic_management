@@ -233,7 +233,7 @@
                                     <!-- Paid Amount Section -->
                                     <tr>
                                         <td colspan="2"><strong>Paid</strong></td>
-                                        <td colspan="3"><input type="number" id="paid-amount" value="" class="form-control"></td>
+                                        <td colspan="3"><input type="number" id="paid-amount" value="{{ $edited->paid_amount_sum_paid_amount ?? 0 }}" class="form-control"></td>
                                     </tr>
 
                                     <!-- Due Amount Section -->

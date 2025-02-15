@@ -55,12 +55,9 @@
                                     <thead>
                                     <tr>
                                         <th>Id|INV</th>
-                                        <th>Patient Name</th>
-                                        <th>Age</th>
                                         <th>Test Names</th>
                                         <th>Sub Total</th>
                                         <th>Discount</th>
-                                        <th>Due</th>
                                         <th>Collection</th>
                                         <th>Refer Amount</th>
                                         <th>Doctor</th>
@@ -68,32 +65,28 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @foreach($datas as $date => $items)
-                                        <tr>
-                                            <td colspan="12" class="text-left bg-gray-200 font-bold"><strong> Date: {{ $date }} </strong></td>
-                                        </tr>
-                                    @foreach($items as $item)
-                                        <tr>
+                                    @foreach($datas as $date => $group)
+                                        <tr class="table-info">
+                                            <td colspan="3"><strong>Date: {{ $date }}</strong></td>
+                                            <td><strong>Total Amount: {{ $group['total_amount'] }}</strong></td>
+                                            <td><strong>Total Discount: {{ $group['total_discount'] }}</strong></td>
+                                            <td colspan="3"><strong>Total Collection: {{ $group['total_collection'] }}</strong></td>
 
-                                            <td>{{ $item->id ?? 'N/A' }}|{{ $item->invoice_number ?? 'N/A' }}</td>
-                                            <td>{{ $item->patient_name ?? 'N/A' }}</td>
-                                            <td>{{ $item->patient_age_year ?? 'N/A' }}</td>
-                                            <td>  @foreach($item->invoiceList as $invoice)
-                                                    {{ $invoice->product->name ?? 'No Product' }},
-                                                    @endforeach
-                                            </td>
-                                            <td>{{ $item->total_amount + $item->discount_amount }}</td>
-                                            <td>{{ $item->discount_amount ?? 'N/A' }}</td>
-                                            <td>{{ $item->total_amount ?? 'N/A' }}</td>
-                                            <td>{{ $item->refer_fee_total - ($item->costs->sum('amount')) }}</td>
-                                            <td>{{ $item->reeferDr->name ?? 'N/A' }}</td>
-                                            <td>{{ $item->reeferBy->name ?? 'N/A' }}</td>
-                                            <td>
-
-                                            </td>
                                         </tr>
+                                        @foreach($group['data'] as $item)
+                                            <tr>
+                                                <td>{{ $loop->index + 1 }}</td>
+                                                <td>{{ $item->invoice->invoice_number ?? 'NA' }}</td>
+                                                <td>{{ $item->invoice->total_amount ?? 0 }}</td>
+                                                <td>{{ $item->invoice->discount_amount ?? 0 }}</td>
+                                                <td>{{ $item->paid_amount }}</td>
+                                                <td>{{ $item->invoice->refer_fee_total - ($item->invoice->costs->sum('amount')) }}</td>
+                                                <td>{{ $item->invoice->reeferDr->name ?? 'N/A' }}</td>
+                                                <td>{{ $item->invoice->reeferBy->name ?? 'N/A' }}</td>
+                                            </tr>
+                                        @endforeach
                                     @endforeach
-                                    @endforeach
+
                                     </tbody>
                                 </table>
                                 <div class="d-flex justify-content-end">

@@ -15,7 +15,7 @@
         <div class="header"
              style="display: table; width: 100%; border-bottom: 2px solid black; padding-bottom: 10px; border: 1px solid black;">
             <div style="display: table-cell; width: 40%; vertical-align: middle;">
-                <img src="{{ public_path('images/'.\App\Models\Setting::get('logo')) }}" alt="Logo" style="height: 80px;">
+                <img src="{{ asset('images/'.\App\Models\Setting::get('logo')) }}" alt="Logo" style="height: 80px;">
             </div>
             <div style=" display: table-cell; width: 60%; text-align: left; vertical-align: middle; color:#000;">
                 <h1 style="margin: 0; font-size: 20px;">{{ \App\Models\Setting::get('company_name') }}</h1>
@@ -26,22 +26,19 @@
             </div>
         </div>
             <h4 class="card-title" style="font-size: 20px; font-weight: bold; text-align: center; margin-top:10px;">{{ $pageHeader['title'] }}'s Report</h4>
-        <p class="text-end" style="font-size: 14px; margin: 20px 5px;">
-            <span style=" border: 1px solid black;border-radius: 10px;" class="text-white p-1 ">Collection : <span>{{ $total_collection-$total_due }} </span></span>
-            | <span style=" border: 1px solid black;border-radius: 10px;" class="text-white p-1 "> Due : <span>{{ $total_due }}</span></span>
-            | <span style=" border: 1px solid black;border-radius: 10px;" class="text-white p-1 "> Refer Due : <span>{{ $refer_amount_total- $refer_amount_paid }}</span></span>
+        <p class="text-end" style="font-size: 14px; margin: 20px 150px;">
+            <span style=" border: 1px solid black;border-radius: 10px;" class="text-white p-1 ">Collection : <span>{{ $overall_total_collection }} </span></span>
+            | <span style=" border: 1px solid black;border-radius: 10px;" class="text-white p-1 "> Discount : <span>{{ $overall_total_discount }}</span></span>
+            | <span style=" border: 1px solid black;border-radius: 10px;" class="text-white p-1 ">  Due : <span>{{ $overall_total_amount- $overall_total_collection }}</span></span>
         </p>
         <div class="table-responsive">
-            <table class="table table-striped mt-3" style="font-size: 12px; width: 100%; border-collapse: collapse;">
+            <table class="table table-striped mt-3">
                 <thead>
                 <tr>
                     <th>Id|INV</th>
-                    <th>Patient Name</th>
-                    <th>Age</th>
                     <th>Test Names</th>
                     <th>Sub Total</th>
                     <th>Discount</th>
-                    <th>Due</th>
                     <th>Collection</th>
                     <th>Refer Amount</th>
                     <th>Doctor</th>
@@ -49,34 +46,31 @@
                 </tr>
                 </thead>
                 <tbody>
-                @foreach($datas as $date => $items)
-                    <tr>
-                        <td colspan="12" class="text-left bg-gray-200 font-bold" style="font-size: 14px; background-color: #f8f9fa;">
-                            <strong> Date: {{ $date }} </strong>
-                        </td>
+                @foreach($datas as $date => $group)
+                    <tr class="table-info">
+                        <td colspan="3"><strong>Date: {{ $date }}</strong></td>
+                        <td><strong>Total Amount: {{ $group['total_amount'] }}</strong></td>
+                        <td><strong>Total Discount: {{ $group['total_discount'] }}</strong></td>
+                        <td colspan="3"><strong>Total Collection: {{ $group['total_collection'] }}</strong></td>
+
                     </tr>
-                    @foreach($items as $item)
+                    @foreach($group['data'] as $item)
                         <tr>
-                            <td>{{ $item->id ?? 'N/A' }}|{{ $item->invoice_number ?? 'N/A' }}</td>
-                            <td>{{ $item->patient_name ?? 'N/A' }}</td>
-                            <td>{{ $item->patient_age_year ?? 'N/A' }}</td>
-                            <td>
-                                @foreach($item['invoiceList'] as $invoice)
-                                    {{ $invoice->product->name ?? 'No Product' }},
-                                @endforeach
-                            </td>
-                            <td>{{ $item->total_amount + $item->discount_amount }}</td>
-                            <td>{{ $item->discount_amount ?? 'N/A' }}</td>
-                            <td>{{ $item ?? 'N/A' }}</td>
-                            <td>{{ $item->total_amount ?? 'N/A' }}</td>
-                            <td>{{ $item->refer_fee_total - ($item->costs->sum('amount')) }}</td>
-                            <td>{{ $item->reeferDr->name ?? 'N/A' }}</td>
-                            <td>{{ $item->reeferBy->name ?? 'N/A' }}</td>
+                            <td>{{ $loop->index + 1 }}</td>
+                            <td>{{ $item->invoice->invoice_number ?? 'NA' }}</td>
+                            <td>{{ $item->invoice->total_amount ?? 0 }}</td>
+                            <td>{{ $item->invoice->discount_amount ?? 0 }}</td>
+                            <td>{{ $item->paid_amount }}</td>
+                            <td>{{ $item->invoice->refer_fee_total - ($item->invoice->costs->sum('amount')) }}</td>
+                            <td>{{ $item->invoice->reeferDr->name ?? 'N/A' }}</td>
+                            <td>{{ $item->invoice->reeferBy->name ?? 'N/A' }}</td>
                         </tr>
                     @endforeach
                 @endforeach
+
                 </tbody>
             </table>
+
         </div>
     </div>
 </div>

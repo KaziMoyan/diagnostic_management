@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Cost;
 use App\Models\Invoice;
 use App\Models\InvoiceList;
+use App\Models\InvoicePayment;
 use App\Models\Reefer;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -55,54 +56,68 @@ class ReportController extends Controller
 
         ];
         $nowDhaka = Carbon::now('Asia/Dhaka');
-        $query = Invoice::query();
+        $query = InvoicePayment::with('invoice')
+            ->whereHas('invoice', function ($q) {
+                $q->where('branch_id', auth()->user()->branch_id);
+            });
+        $invQuery = Invoice::where('branch_id', auth()->user()->branch_id);
+// Apply date filters
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
             $query->whereDate('creation_date', $nowDhaka->toDateString());
+            $invQuery->whereDate('creation_date', $nowDhaka->toDateString());
         } else {
             if ($request->filled('start_date') && $request->filled('end_date')) {
                 $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
+                $invQuery->whereBetween('creation_date', [$request->start_date, $request->end_date]);
             } elseif ($request->filled('start_date')) {
                 $query->where('creation_date', '>=', $request->start_date);
+                $invQuery->where('creation_date', '>=', $request->start_date);
             } elseif ($request->filled('end_date')) {
                 $query->where('creation_date', '<=', $request->end_date);
+                $invQuery->where('creation_date', '<=', $request->end_date);
             }
         }
-        $query = $query->where('branch_id', auth()->user()->branch_id);
-// Paginate results
+
+        $overallTotalCollection = $query->sum('paid_amount');
+        $overallTotalAmount = $invQuery->sum('total_amount');
+        $overallTotalDiscount = $invQuery->sum('discount_amount');
+
+// Fetch data
         $dataPaginator = $query->orderBy('id', 'asc');
+
         if ($request->query('export') == 'pdf') {
             $dataPaginator = $dataPaginator->get();
-            $groupedDatas = $dataPaginator->groupBy(function ($item) {
-                return \Carbon\Carbon::parse($item->created_at)->format('Y-m-d'); // Group by date
-            });
-            $dataPaginator = $groupedDatas;
         } else {
             $dataPaginator = $dataPaginator->paginate(30);
-            $groupedDatas = $dataPaginator->getCollection()->groupBy(function ($item) {
-                return \Carbon\Carbon::parse($item->created_at)->format('Y-m-d'); // Group by date
-            });
-            $dataPaginator->setCollection($groupedDatas);
         }
 
-        $data['datas'] = $dataPaginator;
-        $filteredInvoiceIds = $query->pluck('id');
-        $totalAmount = Cost::where('branch_id', auth()->user()->branch_id)
-            ->whereNotNull('refer_id')
-            ->whereIn('invoice_id', $filteredInvoiceIds)
-            ->sum('amount');
-// Calculate other totals
-        $totalCollection = $query->sum('total_amount');
-        $discountAmount = $query->sum('discount_amount');
+// Ensure $dataPaginator is not null
+        $groupedDatas = collect($dataPaginator)->groupBy(function ($item) {
+            return \Carbon\Carbon::parse($item->creation_date)->format('Y-m-d'); // Group by date
+        })->map(function ($group) {
+            return [
+                'data' => $group,
+                'total_collection' => $group->sum('paid_amount'), // Sum of paid_amount for the date
+                'total_amount' => $group->sum(fn($item) => $item->invoice->total_amount ?? 0), // Sum of total_amount from invoice
+                'total_discount' => $group->sum(fn($item) => $item->invoice->discount_amount ?? 0), // Sum of discount_amount from invoice
+            ];
+        });
 
-        $referFeeTotal = $query->sum('refer_fee_total');
+// Ensure $groupedDatas is never null
+        $groupedDatas = $groupedDatas ?? collect();
 
-        $data['total_collection'] = $totalCollection;
+// If paginated, set the modified grouped collection
+        if ($request->query('export') != 'pdf') {
+            $dataPaginator->setCollection(collect($groupedDatas));
+        }
 
-        $data['discount_amount'] = $discountAmount;
-        $data['refer_amount_total'] = $referFeeTotal;
-        $data['refer_amount_paid'] = $totalAmount;
+        $data['datas'] = $groupedDatas ?? collect();
+        $data['overall_total_collection'] = $overallTotalCollection;
+        $data['overall_total_amount'] = $overallTotalAmount;
+        $data['overall_total_discount'] = $overallTotalDiscount;
+
         if ($request->query('export') == 'pdf') {
-            return Pdf::loadView('backend.pages.reports.collections-pdf', $data)->stream('reports.pdf');
+            return view('backend.pages.reports.collections-pdf', $data);
         }
         return view('backend.pages.reports.collections', $data);
     }

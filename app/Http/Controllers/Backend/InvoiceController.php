@@ -258,7 +258,7 @@ class InvoiceController extends Controller
     {
         $this->checkOwnPermission('invoices.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if ($data['edited'] = Invoice::where('branch_id', auth()->user()->branch_id)
+        if ($data['edited'] = Invoice::withSum('paidAmount', 'paid_amount')->where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
             $data['products'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
                 ->where('invoice_id', $id)
@@ -445,6 +445,7 @@ class InvoiceController extends Controller
         $request->validate($rules);
         $row = Invoice::with('paidAmount')->find($id);
         $duePaid = new InvoicePayment();
+        $duePaid->branch_id = auth()->user()->branch_id;
         $duePaid->paid_amount = $request->due_pay;
         $duePaid->invoice_id = $id;
         $duePaid->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');

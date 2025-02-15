@@ -11,7 +11,9 @@ class InvoicePayment extends Model
     protected $table = 'invoice_payments';
     protected $fillable = [
         'invoice_id',
+        'branch_id',
         'paid_amount',
+        'creation_date',
     ];
     public function invoice()
     {
