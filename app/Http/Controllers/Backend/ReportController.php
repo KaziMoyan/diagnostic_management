@@ -83,16 +83,22 @@ class ReportController extends Controller
         $overallTotalDiscount = $invQuery->sum('discount_amount');
 
 // Fetch data
+        // Fetch data
         $dataPaginator = $query->orderBy('id', 'asc');
 
+// If the request is for PDF export, fetch all the data
         if ($request->query('export') == 'pdf') {
             $dataPaginator = $dataPaginator->get();
         } else {
             $dataPaginator = $dataPaginator->paginate(30);
         }
 
-// Ensure $dataPaginator is not null
-        $groupedDatas = collect($dataPaginator)->groupBy(function ($item) {
+// Ensure dataPaginator is not null and group data only for collection objects
+// Use items() for paginated data to get an array of items
+        $groupedDatas = collect($dataPaginator instanceof \Illuminate\Pagination\LengthAwarePaginator
+            ? $dataPaginator->items()  // Paginated case: Use items
+            : $dataPaginator            // Non-paginated case: Directly use the collection
+        )->groupBy(function ($item) {
             return \Carbon\Carbon::parse($item->creation_date)->format('Y-m-d'); // Group by date
         })->map(function ($group) {
             return [
@@ -103,10 +109,7 @@ class ReportController extends Controller
             ];
         });
 
-// Ensure $groupedDatas is never null
-        $groupedDatas = $groupedDatas ?? collect();
-
-// If paginated, set the modified grouped collection
+// If the request is not for PDF export, set the modified grouped collection to paginated results
         if ($request->query('export') != 'pdf') {
             $dataPaginator->setCollection(collect($groupedDatas));
         }

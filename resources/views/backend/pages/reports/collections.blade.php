@@ -42,11 +42,11 @@
                                     </div>
                                 </div>
                             </form>
-                            <p class="text-end"><span
-                                    class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection-$total_due }} </span></span>
-                                | <span class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span>
-                                | <span class="bg-danger text-white p-1 "> Refer Due : <span>{{ $refer_amount_total- $refer_amount_paid }}</span></span>
-                            </p>
+{{--                            <p class="text-end"><span--}}
+{{--                                    class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection-$total_due }} </span></span>--}}
+{{--                                | <span class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span>--}}
+{{--                                | <span class="bg-danger text-white p-1 "> Refer Due : <span>{{ $refer_amount_total- $refer_amount_paid }}</span></span>--}}
+{{--                            </p>--}}
                             <p class="card-description">
                                 @include('backend.layouts.partials.message')
                             </p>
@@ -89,9 +89,7 @@
 
                                     </tbody>
                                 </table>
-                                <div class="d-flex justify-content-end">
-                                    {!! $datas->appends(request()->query())->links() !!}
-                                </div>
+
                             </div>
                         </div>
                     </div>
