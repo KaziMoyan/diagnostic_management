@@ -84,8 +84,7 @@
                                             </td>
                                             <td>{{ $item->total_amount + $item->discount_amount }}</td>
                                             <td>{{ $item->discount_amount ?? 'N/A' }}</td>
-                                            <td>{{ $item->due_amount ?? 'N/A' }}</td>
-                                            <td>{{ $item->total_amount-$item->due_amount ?? 'N/A' }}</td>
+                                            <td>{{ $item->total_amount ?? 'N/A' }}</td>
                                             <td>{{ $item->refer_fee_total - ($item->costs->sum('amount')) }}</td>
                                             <td>{{ $item->reeferDr->name ?? 'N/A' }}</td>
                                             <td>{{ $item->reeferBy->name ?? 'N/A' }}</td>

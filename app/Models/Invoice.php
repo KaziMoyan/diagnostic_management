@@ -17,8 +17,6 @@ class Invoice extends Model
         'refer_id',
         'invoice_number',
         'total_amount',
-        'due_amount',
-        'paid_amount',
         'discount_amount',
         'refer_fee_total',
         'refer_fee_total_agent',
@@ -69,6 +67,11 @@ class Invoice extends Model
     public function branch()
     {
         return $this->belongsTo(Branch::class, 'branch_id', 'id');
+    }
+
+    public function paidAmount()
+    {
+        return $this->hasMany(InvoicePayment::class, 'invoice_id', 'id');
     }
 
 }

@@ -37,7 +37,7 @@
                                 </div>
                                 <div class="flex-right-height">
                                     <p class="font-weight-bold mb-1">Today's Collection</p>
-                                    <h2>{{ $todaysTotal->sum('total_amount')-$todaysTotal->sum('due_amount') }}</h2>
+                                    <h2>{{ $todaysTotal->sum('total_amount') }}</h2>
 
                                 </div>
                             </div>
@@ -53,7 +53,7 @@
                                 </div>
                                 <div class="flex-right-height">
                                     <p class="font-weight-bold mb-1">Last Week's Collection</p>
-                                    <h2>{{ $lastWeekTotal->sum('total_amount')-$lastWeekTotal->sum('discount_amount')-$lastWeekTotal->sum('due_amount') }}</h2>
+                                    <h2>{{ $lastWeekTotal->sum('total_amount')-$lastWeekTotal->sum('discount_amount') }}</h2>
 
                                 </div>
                             </div>
@@ -69,7 +69,7 @@
                                 </div>
                                 <div class="flex-right-height">
                                     <p class="font-weight-bold mb-1">Last Month's Collection</p>
-                                    <h2>{{ $lastMonthTotal->sum('total_amount')-$lastMonthTotal->sum('discount_amount')-$lastMonthTotal->sum('due_amount') }}</h2>
+                                    <h2>{{ $lastMonthTotal->sum('total_amount')-$lastMonthTotal->sum('discount_amount') }}</h2>
 
                                 </div>
                             </div>
@@ -85,7 +85,7 @@
                                 </div>
                                 <div class="flex-right-height">
                                     <p class="font-weight-bold mb-1">Last Year's Collection</p>
-                                    <h2>{{ $lastYearTotal->sum('total_amount')-$lastYearTotal->sum('discount_amount')-$lastYearTotal->sum('due_amount') }}</h2>
+                                    <h2>{{ $lastYearTotal->sum('total_amount')-$lastYearTotal->sum('discount_amount') }}</h2>
 
                                 </div>
                             </div>

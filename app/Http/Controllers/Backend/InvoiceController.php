@@ -6,6 +6,7 @@ use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Invoice;
 use App\Models\InvoiceList;
+use App\Models\InvoicePayment;
 use App\Models\Reefer;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -53,7 +54,7 @@ class InvoiceController extends Controller
         $this->checkOwnPermission('invoices.index');
         $data['pageHeader'] = $this->pageHeader;
         $nowDhaka = Carbon::now('Asia/Dhaka');
-        $query = Invoice::query();
+        $query = Invoice::query()->withSum('paidAmount', 'paid_amount');
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
             $query->whereDate('creation_date', $nowDhaka->toDateString());
         } else {
@@ -73,17 +74,25 @@ class InvoiceController extends Controller
             ->sum('total_amount');
         $discountAmount = $query->where('branch_id', auth()->user()->branch_id)
             ->sum('discount_amount');
-        $totalDue = $query->where('branch_id', auth()->user()->branch_id)
-            ->sum('due_amount'); //
+        $totalPaidAmount = InvoicePayment::whereHas('invoice', function ($query) {
+            $query->where('branch_id', auth()->user()->branch_id);
+        })
+            ->when(request('start_date') && request('end_date'), function ($query) {
+                $query->whereBetween('creation_date', [request('start_date'), request('end_date')]);
+            })
+            ->sum('paid_amount');
+
+
 
 // Paginate results
         $data['datas'] = $query->where('branch_id', auth()->user()->branch_id)
             ->orderBy('id', 'desc')->paginate(30);
 
-// Add the totals to the response
-        $data['total_collection'] = $totalCollection;
-        $data['total_due'] = $totalDue;
+        $data['totalAmount'] = $totalCollection;
         $data['discount_amount'] = $discountAmount;
+        $data['total_paid_amount'] = $totalPaidAmount;
+        $data['total_due_amount'] = $totalCollection- $totalPaidAmount;
+//return $data;
         return view('backend.pages.invoices.index', $data);
     }
 
@@ -108,8 +117,6 @@ class InvoiceController extends Controller
         }
         return $invoiceNumber;
     }
-
-
 
 
     public function create()
@@ -145,7 +152,6 @@ class InvoiceController extends Controller
 //            'customerDetails.name' => 'required|string|max:255',
 //            'customerDetails.patient_age_year' => 'required|max:3',
 //            'customerDetails.phone' => 'required|string',
-//            'paymentDetails.paid_amount' => 'required|numeric',
 //            'paymentDetails.final_amount' => 'required|numeric',
             ];
             $request->validate($rules);
@@ -158,13 +164,11 @@ class InvoiceController extends Controller
                 $row->invoice_number = self::generateInvoiceNumber();
                 $row->discount_by = $request['customerDetails']['discount_by'];
                 $row->total_amount = $request['paymentDetails']['total_amount'];
-                $row->due_amount = $request['paymentDetails']['total_amount'] - $request['paymentDetails']['paid_amount'];
-                $row->paid_amount = $request['paymentDetails']['paid_amount'];
                 $row->discount_amount = $request['paymentDetails']['discount_amount'];
-                if ($request['customerDetails']['refer_id'] !=null){
+                if ($request['customerDetails']['refer_id'] != null) {
                     $row->refer_fee_total =
-                        self::refferAmount($request['customerDetails']['refer_id'],($request['paymentDetails']['total_amount']+$request['paymentDetails']['discount_amount']),$request['paymentDetails']['discount_amount']);
-                }else{
+                        self::refferAmount($request['customerDetails']['refer_id'], ($request['paymentDetails']['total_amount'] + $request['paymentDetails']['discount_amount']), $request['paymentDetails']['discount_amount']);
+                } else {
                     $row->refer_fee_total = 0.00;
                 }
                 $row->refer_fee_total_agent = $request->refer_fee_total_agent ?? 0.00;
@@ -180,6 +184,10 @@ class InvoiceController extends Controller
                 $row->patient_address = $request['customerDetails']['patient_address'];
                 $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
                 $row->save();
+                $duePaid = new InvoicePayment();
+                $duePaid->paid_amount = $request['paymentDetails']['paid_amount'];
+                $duePaid->invoice_id = $row->id;
+                $duePaid->save();
 //                return $row;
                 // Save products
                 foreach ($request['products'] as $product) {
@@ -198,8 +206,8 @@ class InvoiceController extends Controller
 //            dd($invoiceId);
             return response()->json(
                 [
-                    'invoice_id' =>  $invoiceId->id,
-                    'customer_name' =>  $invoiceId->patient_name,
+                    'invoice_id' => $invoiceId->id,
+                    'customer_name' => $invoiceId->patient_name,
                 ]
             );
         } catch (QueryException $e) {
@@ -211,12 +219,13 @@ class InvoiceController extends Controller
 
     }
 
-    public function refferAmount($refferId,$totalAmount,$discount)
+    public function refferAmount($refferId, $totalAmount, $discount)
     {
         $ref = Reefer::find($refferId);
 //        dd(round((($ref->percent*$totalAmount)/100)-$discount));
-        return round((($ref->percent*$totalAmount)/100)-$discount) > 0 ? round((($ref->percent*$totalAmount)/100)-$discount) : 0;
+        return round((($ref->percent * $totalAmount) / 100) - $discount) > 0 ? round((($ref->percent * $totalAmount) / 100) - $discount) : 0;
     }
+
     /**
      * Display the specified resource.
      *
@@ -251,8 +260,8 @@ class InvoiceController extends Controller
         $data['pageHeader'] = $this->pageHeader;
         if ($data['edited'] = Invoice::where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
-           $data['products'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
-               ->where('invoice_id', $id)
+            $data['products'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
+                ->where('invoice_id', $id)
                 ->get()
                 ->map(function ($product) {
                     return [
@@ -288,7 +297,7 @@ class InvoiceController extends Controller
                 'products.*.ref_amount' => 'required|numeric',
             ];
             $request->validate($rules);
-            \DB::transaction(function () use ($rules, $request,$id) {
+            \DB::transaction(function () use ($rules, $request, $id) {
 
                 $row = Invoice::where('branch_id', auth()->user()->branch_id)
                     ->findOrFail($id);
@@ -297,12 +306,10 @@ class InvoiceController extends Controller
                 $row->admin_id = auth()->id();
                 $row->invoice_number = $request['customerDetails']['invoice_number'];
                 $row->total_amount = $request['paymentDetails']['total_amount'];
-                $row->due_amount = $request['paymentDetails']['total_amount'] - $request['paymentDetails']['paid_amount'];
-                $row->paid_amount = $request['paymentDetails']['paid_amount'];
                 $row->discount_amount = $request['paymentDetails']['discount_amount'];
-                if ($request['customerDetails']['refer_id'] !=null){
-                $row->refer_fee_total = self::refferAmount($request['customerDetails']['refer_id'],($request['paymentDetails']['total_amount']+$request['paymentDetails']['discount_amount']),$request['paymentDetails']['discount_amount']);
-                }else{
+                if ($request['customerDetails']['refer_id'] != null) {
+                    $row->refer_fee_total = self::refferAmount($request['customerDetails']['refer_id'], ($request['paymentDetails']['total_amount'] + $request['paymentDetails']['discount_amount']), $request['paymentDetails']['discount_amount']);
+                } else {
                     $row->refer_fee_total = 0.00;
                 }
                 $row->refer_fee_total_agent = $request->refer_fee_total_agent ?? 0.00;
@@ -318,7 +325,7 @@ class InvoiceController extends Controller
                 $row->patient_blood_group = $request['customerDetails']['patient_blood_group'];
                 $row->patient_address = $request['customerDetails']['patient_address'];
                 $row->save();
-//                return $row;
+
                 // Save products
                 foreach ($request['products'] as $product) {
                     InvoiceList::updateOrCreate(
@@ -338,7 +345,7 @@ class InvoiceController extends Controller
 
                 InvoiceList::where('invoice_id', $row->id)
                     ->whereNotIn('product_id', $productIdsInRequest)
-                    ->where('status',InvoiceList::$statusArray[0])
+                    ->where('status', InvoiceList::$statusArray[0])
                     ->delete();
             });
 
@@ -387,8 +394,9 @@ class InvoiceController extends Controller
         $data['qrcode'] = base64_encode($result->getString());
 
 //        return Pdf::loadView('backend.pages.invoices.invoice-pdf', $data)->stream($data['invoice']->patient_name.'.pdf');
-        return  view('backend.pages.invoices.invoice-regular', $data);
+        return view('backend.pages.invoices.invoice-regular', $data);
     }
+
     public function reportPdfPreview($id)
     {
         $data['pageHeader'] = $this->pageHeader;
@@ -396,6 +404,7 @@ class InvoiceController extends Controller
             ->with('invoice')->find($id);
         return Pdf::loadView('backend.pages.invoices.report-pdf', $data)->stream('preview.pdf');
     }
+
     public function reportfileDownload($id)
     {
         $invoice = InvoiceList::where('branch_id', auth()->user()->branch_id)
@@ -416,7 +425,7 @@ class InvoiceController extends Controller
         $this->checkOwnPermission('invoices.edit');
         $row = Invoice::where('branch_id', auth()->user()->branch_id)
             ->find($id);
-        if (Invoice::$deliveryStatusArray[0] == $row->status){
+        if (Invoice::$deliveryStatusArray[0] == $row->status) {
             $row->status = Invoice::$deliveryStatusArray[1];
         }
         if (($row->save())) {
@@ -428,6 +437,30 @@ class InvoiceController extends Controller
     }
 
 
+    public function invoiceDuePay(Request $request, $id)
+    {
+        $rules = [
+            'due_pay' => 'required|numeric',
+        ];
+        $request->validate($rules);
+        $row = Invoice::with('paidAmount')->find($id);
+        $duePaid = new InvoicePayment();
+        $duePaid->paid_amount = $request->due_pay;
+        $duePaid->invoice_id = $id;
+        $duePaid->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
+        if ($row->total_amount > $row->paidAmount->sum('paid_amount')) {
+            if ($duePaid->save()) {
+                return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong>Due paid');
+            } else {
+                return RedirectHelper::backWithInputFromException();
+
+            }
+        } else {
+            return RedirectHelper::backWithInputFromException();
+
+        }
+
+    }
 
 
 }

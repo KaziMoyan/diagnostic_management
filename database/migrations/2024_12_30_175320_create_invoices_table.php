@@ -21,8 +21,6 @@ return new class extends Migration
             $table->unsignedBigInteger('refer_id')->nullable();
             $table->string('invoice_number')->nullable();
             $table->decimal('total_amount', 15, 2)->nullable();
-            $table->decimal('due_amount', 15, 2)->nullable();
-            $table->decimal('paid_amount', 15, 2)->nullable();
             $table->decimal('discount_amount', 15, 2)->default(0.00);
             $table->decimal('refer_fee_total', 15, 2)->default(0.00);
             $table->decimal('refer_fee_total_agent', 15, 2)->default(0.00);

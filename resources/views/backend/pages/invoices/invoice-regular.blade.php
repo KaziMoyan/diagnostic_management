@@ -97,7 +97,6 @@
     <body>
         <button onclick="window.print()" class="btn btn-primary no-print" style="background-color: #00a5bb; color: white;">Print Report</button>
 
-    {{--<div class="watermark">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</div>--}}
     <div class="header"
          style="display: table; width: 100%; border-bottom: 2px solid black; padding-bottom: 10px; border: 1px solid black; margin-top:5px;">
         <style>
@@ -192,7 +191,7 @@
         <tr>
             <td style="height: 5px; border: none;">
                 <div style="width: 100px; float: right;">
-                    <h1 style="text-align: center; border: 2px solid black; border-radius: 25%;">{{ $invoice->due_amount > 0 ? 'DUE' : 'PAID' }}</h1>
+                    <h1 style="text-align: center; border: 2px solid black; border-radius: 25%;"></h1>
                 </div>
             </td>
             <th style="text-align: right;">Less [-]</th>
@@ -201,12 +200,12 @@
         <tr>
             <td style="height: 5px; border: none;"></td>
             <th style="text-align: right;">Received Amount</th>
-            <th style="text-align: right;">{{ $invoice->paid_amount }}</th>
+            <th style="text-align: right;"></th>
         </tr>
         <tr>
             <td style="height: 5px; border: none;"></td>
             <th style="text-align: right;">Due</th>
-            <th style="text-align: right;">{{ $invoice->due_amount }}</th>
+            <th style="text-align: right;"></th>
         </tr>
 
         </tfoot>

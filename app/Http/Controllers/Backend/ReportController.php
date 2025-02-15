@@ -93,11 +93,11 @@ class ReportController extends Controller
 // Calculate other totals
         $totalCollection = $query->sum('total_amount');
         $discountAmount = $query->sum('discount_amount');
-        $totalDue = $query->sum('due_amount');
+
         $referFeeTotal = $query->sum('refer_fee_total');
 
         $data['total_collection'] = $totalCollection;
-        $data['total_due'] = $totalDue;
+
         $data['discount_amount'] = $discountAmount;
         $data['refer_amount_total'] = $referFeeTotal;
         $data['refer_amount_paid'] = $totalAmount;

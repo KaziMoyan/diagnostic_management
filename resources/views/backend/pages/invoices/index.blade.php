@@ -49,13 +49,13 @@
                             <div class="table-responsive">
                                 <p class="text-end">
                                     <span
-                                            class="bg-info text-white p-1 ">Collection : <span>{{ $total_collection-$total_due }} </span></span>
+                                        class="bg-info text-white p-1 ">Collection : <span>{{ $total_paid_amount }} </span></span>
                                     |
                                     <span
-                                            class="bg-success text-white p-1 ">Discount : <span>{{ $discount_amount }} </span></span>
+                                        class="bg-success text-white p-1 ">Discount : <span>{{ $discount_amount }} </span></span>
                                     |
                                     <span
-                                            class="bg-danger text-white p-1 "> Due : <span>{{ $total_due }}</span></span>
+                                        class="bg-danger text-white p-1 "> Due : <span>{{ $total_due_amount }}</span></span>
                                 </p>
                                 <table class="table table-striped">
                                     <thead>
@@ -66,6 +66,7 @@
                                         <th>Reefer By</th>
                                         <th>Total</th>
                                         <th>Discount</th>
+                                        <th>Paid</th>
                                         <th>Due</th>
                                         <th>LAB</th>
                                         <th>Status</th>
@@ -83,24 +84,32 @@
                                             </td>
                                             <td>{{ $item->total_amount }}</td>
                                             <td>{{ $item->discount_amount }}</td>
-                                            <td>{{ $item->due_amount }}</td>
+                                            <td>{{ $item->paid_amount_sum_paid_amount ?? 0 }}</td>
+                                            <td>{{ $item->total_amount - $item->paid_amount_sum_paid_amount }}</td>
+
                                             <td>
                                                 <strong
-                                                        class="badge  {{ $item->isFullyProcessed() ? 'bg-success' : 'bg-warning' }}">{{ $item->isFullyProcessed() ? 'Complete' : 'Pending' }}</strong>
+                                                    class="badge  {{ $item->isFullyProcessed() ? 'bg-success' : 'bg-warning' }}">{{ $item->isFullyProcessed() ? 'Complete' : 'Pending' }}</strong>
                                             </td>
                                             <td>
                                                 <span
-                                                        class="badge bg-{{ $item->status==\App\Models\Invoice::$deliveryStatusArray[0] ? 'danger' : 'success' }}">
+                                                    class="badge bg-{{ $item->status==\App\Models\Invoice::$deliveryStatusArray[0] ? 'danger' : 'success' }}">
                                                     {{ $item->status }}
 
                                                 </span>
                                             </td>
                                             <td>
                                                 @if ( $userGuard->can('invoices.edit'))
-                                                    @if (\Carbon\Carbon::parse($item->creation_date)->setTimezone('Asia/Dhaka')->isToday())
-                                                        <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
-                                                           class="badge bg-info"><i class="fas fa-pen"></i></a>
-                                                    @endif
+                                                    {{--                                                    @if (\Carbon\Carbon::parse($item->creation_date)->setTimezone('Asia/Dhaka')->isToday())--}}
+                                                    <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
+                                                       class="badge bg-info"><i class="fas fa-pen"></i></a>
+                                                    {{--                                                    @endif--}}
+                                                @endif
+                                                @if($item->total_amount - $item->paid_amount_sum_paid_amount>0)
+                                                    <a type="button" class="badge bg-primary" data-bs-toggle="modal"
+                                                       data-bs-target="#addEmployeeSalaryModal{{$item->id}}"><i
+                                                            class="fas fa-dollar"></i>
+                                                    </a>
                                                 @endif
                                                 <a target="_blank"
                                                    href="{{ route('admin.invoices.pdf-preview',$item->id) }}"
@@ -110,8 +119,40 @@
                                                 @if ( $userGuard->can('invoices.delete'))
                                                     <a class="badge bg-danger" href="javascript:void(0)"
                                                        onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')"><i
-                                                                class="fas fa-trash"></i></a>
+                                                            class="fas fa-trash"></i></a>
                                                 @endif
+
+
+                                                <div class="modal fade" id="addEmployeeSalaryModal{{$item->id}}" tabindex="-1"
+                                                     aria-labelledby="modalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h5 class="modal-title" id="modalLabel">Pay Due</h5>
+                                                                <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Close"></button>
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                <form method="post"
+                                                                      action="{{ route('admin.invoices.due-pay',$item->id) }}">
+                                                                    @csrf
+                                                                    <div class="mb-3">
+                                                                        <label for="month"
+                                                                               class="form-label">Amount</label>
+                                                                        <input type="number" step="0.1"
+                                                                               class="form-control"
+                                                                               value="{{ $item->total_amount - $item->paid_amount_sum_paid_amount }}" max="{{ $item->total_amount - $item->paid_amount_sum_paid_amount }}" min="1"
+                                                                               id="due_pay" name="due_pay" required>
+                                                                    </div>
+                                                                    <button type="submit" class="btn btn-success">Save
+                                                                    </button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
 
                                             </td>
                                         </tr>
