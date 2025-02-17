@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Cost;
+use App\Models\CostCategory;
 use App\Models\Invoice;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -87,6 +88,7 @@ class CostController extends Controller
     {
         $this->checkOwnPermission('costs.create');
         $data['pageHeader'] = $this->pageHeader;
+        $data['categories'] = CostCategory::where('branch_id', auth()->user()->branch_id)->get();
         return view('backend.pages.costs.create', $data);
     }
 
@@ -107,7 +109,7 @@ class CostController extends Controller
         try {
             $row = new Cost();
             $row->branch_id = auth()->user()->branch_id;
-            $row->name = $request->name;
+            $row->cost_category_id = $request->cost_category_id;
             $row->reason = $request->reason;
             $row->amount = $request->amount;
             $row->invoice_id = $request->invoice_id ?? null;
@@ -152,11 +154,12 @@ class CostController extends Controller
     {
         $this->checkOwnPermission('costs.edit');
         $data['pageHeader'] = $this->pageHeader;
+        $data['categories'] = CostCategory::where('branch_id', auth()->user()->branch_id)->get();
         if ($data['edited'] = Cost::where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
-            if(\Carbon\Carbon::parse($data['edited']->created_at)->setTimezone('Asia/Dhaka')->isToday()){
-            return view('backend.pages.costs.edit', $data);
-            }else{
+                return view('backend.pages.costs.edit', $data);
+            if (\Carbon\Carbon::parse($data['edited']->created_at)->setTimezone('Asia/Dhaka')->isToday()) {
+            } else {
                 return RedirectHelper::backWithInputFromException();
             }
         } else {
@@ -176,12 +179,12 @@ class CostController extends Controller
         $this->checkOwnPermission('costs.edit');
 
         $request->validate([
-            'name' => 'required',
+            'cost_category_id' => 'required',
         ]);
         try {
             if ($row = Cost::where('branch_id', auth()->user()->branch_id)
                 ->find($id)) {
-                $row->name = $request->name;
+                $row->cost_category_id = $request->cost_category_id;
                 $row->reason = $request->reason;
                 $row->amount = $request->amount;
 

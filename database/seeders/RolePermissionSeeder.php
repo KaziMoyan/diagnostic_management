@@ -149,6 +149,17 @@ class RolePermissionSeeder extends Seeder
             ],
 
 
+            //            cost_categories
+            [
+                'group_name' => 'cost_categories',
+                'permissions' => [
+                    'cost_categories.index',
+                    'cost_categories.create',
+                    'cost_categories.edit',
+                    'cost_categories.delete',
+                ]
+            ],
+
             //            costs
             [
                 'group_name' => 'costs',

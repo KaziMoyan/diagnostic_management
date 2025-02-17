@@ -16,8 +16,8 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('branch_id');
             $table->unsignedBigInteger('invoice_id')->nullable();
+            $table->unsignedBigInteger('cost_category_id')->nullable();
             $table->unsignedBigInteger('refer_id')->nullable();
-            $table->string('name')->nullable();
             $table->string('reason')->nullable();
             $table->decimal('amount', 15, 2);
             $table->string('account_details')->nullable();

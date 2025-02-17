@@ -21,9 +21,16 @@
                                 @csrf
                                 <fieldset>
                                     <div class="form-group">
-                                        <x-default.label  for="name">Name</x-default.label>
-                                        <x-default.input name="name" class="form-control" id="name" value="{{ old('name',$edited->name) }}" type="text"></x-default.input>
-                                        <x-default.input-error name="name"></x-default.input-error>
+                                        <div class="form-group">
+                                            <x-default.label required="true" for="cost_category_id">Category</x-default.label>
+                                            <select class="form-control" name="cost_category_id" id="cost_category_id">
+                                                <option value="">--Choose--</option>
+                                                @foreach($categories as $item)
+                                                    <option @selected(old('cost_category_id', $edited->cost_category_id) == $item->id)  value="{{ $item->id }}">{{ $item->name }}</option>
+                                                @endforeach
+                                            </select>
+                                            <x-default.input-error name="cost_category_id"></x-default.input-error>
+                                        </div>
                                     </div>
                                     <div class="form-group">
                                         <x-default.label required="true" for="reason">Reason</x-default.label>

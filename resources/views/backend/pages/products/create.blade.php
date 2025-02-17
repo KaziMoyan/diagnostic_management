@@ -19,7 +19,7 @@
                                 @csrf
                                 <fieldset>
                                         <div class="form-group">
-                                            <x-default.label required="true" for="category_id">Gender</x-default.label>
+                                            <x-default.label required="true" for="category_id">Category</x-default.label>
                                             <select class="form-control" name="category_id" id="category_id">
                                                 <option value="">--Choose--</option>
                                                 @foreach($categories as $item)

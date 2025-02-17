@@ -10,7 +10,10 @@ class Cost extends Model
     use HasFactory;
 
     public static $paymentArray = ['Cash','Bkash','Nagad','Bank'];
-    public function branch()
+    public function category()
+    {
+        return $this->belongsTo(CostCategory::class, 'cost_category_id', 'id');
+    }    public function branch()
     {
         return $this->belongsTo(Branch::class, 'branch_id', 'id');
     }

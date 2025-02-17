@@ -277,6 +277,37 @@
                 </li>
             @endif
 
+            {{--   CostCategory's   --}}
+            @if ( $userGuard->can('cost_categories.index') || $userGuard->can('cost_categories.create') || $userGuard->can('cost_categories.edit') || $userGuard->can('cost_categories.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.cost_categories.create') || Route::is('admin.cost_categories.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarCostCategory" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarCostCategory">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> {{ __('language.cost') }} {{ __('language.category') }} </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.cost_categories.create') || Route::is('admin.cost_categories.index') ? 'active' : 'collapse' }}"
+                        id="sidebarCostCategory">
+                        <ul class="nav sub-navbar-nav">
+                            @if ($userGuard->can('cost_categories.create'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link" href="{{ route('admin.cost_categories.create') }}">{{ __('language.create') }}</a>
+                                </li>
+                            @endif
+                            @if ($userGuard->can('cost_categories.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link" href="{{ route('admin.cost_categories.index') }}">{{ __('language.list') }}</a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+
             {{--   Cost's   --}}
             @if ( $userGuard->can('costs.index') || $userGuard->can('costs.create') || $userGuard->can('costs.edit') || $userGuard->can('costs.delete'))
                 <li class="nav-item">

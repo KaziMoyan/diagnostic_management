@@ -6,6 +6,7 @@ use App\Http\Controllers\Backend\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Backend\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Backend\BranchController;
 use App\Http\Controllers\Backend\CategoryController;
+use App\Http\Controllers\Backend\CostCategoryController;
 use App\Http\Controllers\Backend\CostController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\DoctorRoomController;
@@ -101,6 +102,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('reefers', ReeferController::class, ['names' => 'reefers']);
     Route::resource('employees', EmployeeController::class, ['names' => 'employees']);
     Route::post('admin/employees/salary/{id}',[EmployeeController::class,'salary'])->name('employees.salary');
+    Route::resource('cost-categories',CostCategoryController::class, ['names' => 'cost_categories']);
     Route::resource('costs', CostController::class, ['names' => 'costs']);
     Route::resource('labs', LabController::class, ['names' => 'labs']);
     Route::get('/labs/status/{id}', [LabController::class, 'labTestStatus'])->name('lab.test.status');
