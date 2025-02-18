@@ -50,8 +50,7 @@
                                                                    required>
                                                             <input type="hidden" class="form-control"
                                                                    value="{{ $singleData->refer_id }}" name="refer_id"
-                                                                   id="refer_id"
-                                                                   value="{{ $singleData->id }}" required>
+                                                                   id="refer_id" required>
                                                             <input type="hidden" class="form-control" name="invoice_id"
                                                                    id="invoice_id"
                                                                    value="{{ $singleData->id }}" required>
@@ -72,12 +71,13 @@
                                                                 </div>
                                                             @endif
                                                         </div>
-                                                        {{--                                                    <div class="mb-3">--}}
-                                                        {{--                                                        <label for="created_at" class="form-label">Payment Date</label>--}}
-                                                        {{--                                                        <input type="date" class="form-control" id="created_at"--}}
-                                                        {{--                                                               name="created_at"--}}
-                                                        {{--                                                               required>--}}
-                                                        {{--                                                    </div>--}}
+                                                        <div class="mb-3">
+                                                            <label for="account_no" class="form-label">Account No
+                                                                Date</label>
+                                                            <input type="text" class="form-control" id="account_no"
+                                                                   name="account_no"
+                                                                   required>
+                                                        </div>
                                                         <div class="mb-3">
                                                             <label for="paymentMethod" class="form-label">Payment
                                                                 Method</label>

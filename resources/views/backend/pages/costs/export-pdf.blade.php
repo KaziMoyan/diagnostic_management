@@ -49,7 +49,7 @@
                 @foreach($datas as $item)
                     <tr id="table-data{{ $item->id }}">
                         <td>{{ $loop->index + 1 }}</td>
-                        <td>{{ $item->name ?? $item->reeferBy->name }}</td>
+                        <td>{{ $item->name ?? ($item->reeferBy->name ?? ($item->category->name ?? 'N/A')) }}</td>
                         <td>{{ $item->reason }}</td>
                         <td>{{ $item->amount }}</td>
                         <td>{{ $item->creation_date }}</td>
@@ -58,6 +58,7 @@
                 <tr>
                     <th colspan="3" style="text-align: right;">Total: </th>
                     <th>{{ $totalAmount }}</th>
+                    <td></td>
                 </tr>
                 </tbody>
             </table>

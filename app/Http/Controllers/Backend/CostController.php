@@ -110,7 +110,11 @@ class CostController extends Controller
             $row = new Cost();
             $row->branch_id = auth()->user()->branch_id;
             $row->cost_category_id = $request->cost_category_id;
-            $row->reason = $request->reason;
+            if ($request->account_no) {
+                $row->reason = $request->reason . "(account-" . $request->account_no . ")";
+            } else {
+                $row->reason = $request->reason;
+            }
             $row->amount = $request->amount;
             $row->invoice_id = $request->invoice_id ?? null;
             $row->refer_id = $request->refer_id ?? null;
@@ -157,7 +161,7 @@ class CostController extends Controller
         $data['categories'] = CostCategory::where('branch_id', auth()->user()->branch_id)->get();
         if ($data['edited'] = Cost::where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
-                return view('backend.pages.costs.edit', $data);
+            return view('backend.pages.costs.edit', $data);
             if (\Carbon\Carbon::parse($data['edited']->created_at)->setTimezone('Asia/Dhaka')->isToday()) {
             } else {
                 return RedirectHelper::backWithInputFromException();
