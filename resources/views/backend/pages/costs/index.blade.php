@@ -63,19 +63,19 @@
                                     @forelse($datas as $item)
                                         <tr id="table-data{{ $item->id }}">
                                             <td>{{ $loop->index + 1 }}</td>
-                                            <td>{{ $item->name ?? ($item->reeferBy->name ?? ($item->category->name ?? 'N/A')) }}</td>
+                                            <td>{{ $item->reeferBy->name ?? ($item->category->name ?? 'N/A') }}</td>
                                             <td>{{ $item->reason }}</td>
                                             <td>{{ $item->amount }}</td>
                                             <td>{{ $item->creation_date }}</td>
 
                                             <td>
 
-                                                @if (\Carbon\Carbon::parse($item->created_at)->setTimezone('Asia/Dhaka')->isToday())
+{{--                                                @if (\Carbon\Carbon::parse($item->created_at)->setTimezone('Asia/Dhaka')->isToday())--}}
                                                     <a href="{{ route($pageHeader['edit_route'], $item->id) }}"
                                                        class="badge bg-info">
                                                         <i class="fas fa-pen"></i>
                                                     </a>
-                                                @endif
+{{--                                                @endif--}}
 
                                                 <a class="badge bg-danger" href="javascript:void(0)"
                                                    onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')"><i
@@ -94,7 +94,7 @@
                                     </tbody>
                                 </table>
                                 <div class="d-flex justify-content-end">
-                                    {!! $datas->links() !!}
+                                    {!! $datas->appends(request()->query())->links() !!}
                                 </div>
                             </div>
                         </div>
