@@ -100,12 +100,12 @@
                                             </td>
                                             <td>
                                                 @if ( $userGuard->can('invoices.edit'))
-                                                    {{--                                                    @if (\Carbon\Carbon::parse($item->creation_date)->setTimezone('Asia/Dhaka')->isToday())--}}
+                                                    @if (\Carbon\Carbon::parse($item->creation_date)->setTimezone('Asia/Dhaka')->isToday())
                                                     <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
                                                        class="badge bg-info"><i class="fas fa-pen"></i></a>
-                                                    {{--                                                    @endif--}}
+                                                    @endif
                                                 @endif
-                                                @if($item->total_amount - $item->paid_amount_sum_paid_amount>0)
+                                                @if(($item->total_amount - $item->paid_amount_sum_paid_amount)!= 0)
                                                     <a type="button" class="badge bg-primary" data-bs-toggle="modal"
                                                        data-bs-target="#addEmployeeSalaryModal{{$item->id}}"><i
                                                             class="fas fa-dollar"></i>
@@ -142,7 +142,7 @@
                                                                                class="form-label">Amount</label>
                                                                         <input type="number" step="0.1"
                                                                                class="form-control"
-                                                                               value="{{ $item->total_amount - $item->paid_amount_sum_paid_amount }}" max="{{ $item->total_amount - $item->paid_amount_sum_paid_amount }}" min="1"
+                                                                               value="{{ $item->total_amount - $item->paid_amount_sum_paid_amount }}"
                                                                                id="due_pay" name="due_pay" required>
                                                                     </div>
                                                                     <button type="submit" class="btn btn-success">Save

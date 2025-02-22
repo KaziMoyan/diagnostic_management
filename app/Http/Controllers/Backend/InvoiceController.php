@@ -53,12 +53,17 @@ class InvoiceController extends Controller
     {
         $this->checkOwnPermission('invoices.index');
         $data['pageHeader'] = $this->pageHeader;
-        $nowDhaka = Carbon::now('Asia/Dhaka');
-        $query = Invoice::query()->withSum('paidAmount', 'paid_amount');
+        $nowDhaka = Carbon::now('Asia/Dhaka')->toDateString();
+
+        // Start building the query
+        $query = Invoice::withSum('paidAmount', 'paid_amount')
+            ->where('branch_id', auth()->user()->branch_id);
+
+        // Date Filtering
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
-            $query->whereDate('creation_date', $nowDhaka->toDateString());
+            // Show today's data if no filter is applied
+            $query->whereDate('creation_date', $nowDhaka);
         } else {
-            // Filter by date range if provided
             if ($request->filled('start_date') && $request->filled('end_date')) {
                 $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
             } elseif ($request->filled('start_date')) {
@@ -67,34 +72,37 @@ class InvoiceController extends Controller
                 $query->where('creation_date', '<=', $request->end_date);
             }
         }
+
+        // Invoice number filtering
         if ($request->filled('invoice_number')) {
             $query->where('invoice_number', $request->invoice_number);
         }
-        $totalCollection = $query->where('branch_id', auth()->user()->branch_id)
-            ->sum('total_amount');
-        $discountAmount = $query->where('branch_id', auth()->user()->branch_id)
-            ->sum('discount_amount');
-        $totalPaidAmount = InvoicePayment::whereHas('invoice', function ($query) {
-            $query->where('branch_id', auth()->user()->branch_id);
-        })
-            ->when(request('start_date') && request('end_date'), function ($query) {
-                $query->whereBetween('creation_date', [request('start_date'), request('end_date')]);
-            })
-            ->sum('paid_amount');
 
+        // Clone the query before executing
+        $queryTotal = clone $query;
 
+        // Get paginated results
+        $data['datas'] = $query->orderBy('id', 'desc')->paginate(30);
 
-// Paginate results
-        $data['datas'] = $query->where('branch_id', auth()->user()->branch_id)
-            ->orderBy('id', 'desc')->paginate(30);
+        // Calculate summary amounts **only for filtered invoices**
+        $totalCollection = $queryTotal->sum('total_amount');
+        $discountAmount = $queryTotal->sum('discount_amount');
 
+        // Get total paid amount efficiently
+        $invoiceIds = $queryTotal->pluck('id')->toArray(); // Avoid direct DB query inside another query
+
+        $totalPaidAmount = InvoicePayment::whereIn('invoice_id', $invoiceIds)->sum('paid_amount');
+
+        // Store summary data
         $data['totalAmount'] = $totalCollection;
         $data['discount_amount'] = $discountAmount;
         $data['total_paid_amount'] = $totalPaidAmount;
-        $data['total_due_amount'] = $totalCollection- $totalPaidAmount;
-//return $data;
+        $data['total_due_amount'] = $totalCollection - $totalPaidAmount;
+
         return view('backend.pages.invoices.index', $data);
     }
+
+
 
     /**
      * Show the form for creating a new resource.
@@ -187,6 +195,8 @@ class InvoiceController extends Controller
                 $duePaid = new InvoicePayment();
                 $duePaid->paid_amount = $request['paymentDetails']['paid_amount'];
                 $duePaid->invoice_id = $row->id;
+                $duePaid->branch_id = auth()->user()->branch_id;
+                $duePaid->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
                 $duePaid->save();
 //                return $row;
                 // Save products
@@ -449,17 +459,17 @@ class InvoiceController extends Controller
         $duePaid->paid_amount = $request->due_pay;
         $duePaid->invoice_id = $id;
         $duePaid->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
-        if ($row->total_amount > $row->paidAmount->sum('paid_amount')) {
+//        if ($row->total_amount > $row->paidAmount->sum('paid_amount')) {
             if ($duePaid->save()) {
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong>Due paid');
             } else {
                 return RedirectHelper::backWithInputFromException();
 
             }
-        } else {
-            return RedirectHelper::backWithInputFromException();
-
-        }
+//        } else {
+//            return RedirectHelper::backWithInputFromException();
+//
+//        }
 
     }
 

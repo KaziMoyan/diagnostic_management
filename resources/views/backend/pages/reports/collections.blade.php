@@ -53,43 +53,59 @@
                             <div class="table-responsive">
                                 <table class="table table-striped mt-3">
                                     <thead>
-                                    <tr>
-                                        <th>Id|INV</th>
-                                        <th>Test Names</th>
-                                        <th>Sub Total</th>
-                                        <th>Discount</th>
-                                        <th>Collection</th>
-                                        <th>Refer Amount</th>
-                                        <th>Doctor</th>
-                                        <th>Refer</th>
-                                    </tr>
+
                                     </thead>
                                     <tbody>
-                                    @foreach($datas as $date => $group)
+                                    @foreach($datas as $date => $invoices)
                                         <tr class="table-info">
-                                            <td colspan="3"><strong>Date: {{ $date }}</strong></td>
-                                            <td><strong>Total Amount: {{ $group['total_amount'] }}</strong></td>
-                                            <td><strong>Total Discount: {{ $group['total_discount'] }}</strong></td>
-                                            <td colspan="3"><strong>Total Collection: {{ $group['total_collection'] }}</strong></td>
-
+                                            <td colspan="3"><strong>Date: {{ $date }}</strong> </td>
+                                            <td><strong>TOTAL:</strong></td>
+                                            <td colspan="2"><strong>Subtotals: {{ $invoices->sum('total_amount') +  $invoices->sum('total_discount') }}</strong></td>
+                                            <td colspan="1"><strong>Discounts: {{ $invoices->sum('total_discount') }}</strong></td>
+                                            <td colspan="2"><strong>Collection: {{ $invoices->sum('total_collection') }}</strong></td>
                                         </tr>
-                                        @foreach($group['data'] as $item)
-                                            <tr>
-                                                <td>{{ $loop->index + 1 }}</td>
-                                                <td>{{ $item->invoice->invoice_number ?? 'NA' }}</td>
-                                                <td>{{ $item->invoice->total_amount ?? 0 }}</td>
-                                                <td>{{ $item->invoice->discount_amount ?? 0 }}</td>
-                                                <td>{{ $item->paid_amount }}</td>
-                                                <td>{{ $item->invoice->refer_fee_total - ($item->invoice->costs->sum('amount')) }}</td>
-                                                <td>{{ $item->invoice->reeferDr->name ?? 'N/A' }}</td>
-                                                <td>{{ $item->invoice->reeferBy->name ?? 'N/A' }}</td>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Invoice Number</th>
+                                            <th>Test's</th>
+                                            <th>Sub Total</th>
+                                            <th>Discount</th>
+                                            <th>Collection</th>
+                                            <th>Doctor</th>
+                                            <th>Refer</th>
+                                        </tr>
+
+                                        @foreach($invoices as $invoice_id => $group)
+                                            @php
+                                                $invoice = isset($group['data']) ? collect($group['data'])->first()->invoice ?? null : null;
+                                            @endphp
+                                            <tr class="table-warning">
+                                                <td colspan="8"><strong>Invoice: {{ $invoice->invoice_number ?? 'N/A' }}</strong></td>
                                             </tr>
+
+                                            @if(isset($group['data']))
+                                                @foreach($group['data'] as $index => $item)
+                                                    <tr>
+                                                        <td>{{ $index + 1 }}</td>
+                                                        <td>{{ $invoice->invoice_number ?? 'N/A' }}</td>
+                                                        <td>
+                                                            @foreach($invoice->invoiceList ?? [] as $pr)
+                                                                {{ $pr->product->name }}
+                                                            @endforeach
+
+                                                        </td>
+                                                        <td>{{ $invoice->total_amount + $invoice->discount_amount ?? 0 }}</td>
+                                                        <td>{{ $invoice->discount_amount ?? 0 }}</td>
+                                                        <td>{{ $item->paid_amount }}</td>
+                                                        <td>{{ $invoice->reeferDr->name ?? 'N/A' }}</td>
+                                                        <td>{{ $invoice->reeferBy->name ?? 'N/A' }}</td>
+                                                    </tr>
+                                                @endforeach
+                                            @endif
                                         @endforeach
                                     @endforeach
-
                                     </tbody>
                                 </table>
-
                             </div>
                         </div>
                     </div>

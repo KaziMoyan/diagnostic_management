@@ -47,21 +47,27 @@ class ReportController extends Controller
     public function collections(Request $request)
     {
         $this->checkOwnPermission('reports.index');
+
         $data['pageHeader'] = [
             'title' => "Collections",
             'sub_title' => "",
             'plural_name' => "collections",
             'singular_name' => "Collection",
             'base_url' => url('admin/collections'),
-
         ];
+
         $nowDhaka = Carbon::now('Asia/Dhaka');
-        $query = InvoicePayment::with('invoice')
+
+        // Query payments linked to invoices of the same branch
+        $query = InvoicePayment::with(['invoice.invoiceList'])
             ->whereHas('invoice', function ($q) {
                 $q->where('branch_id', auth()->user()->branch_id);
             });
+
+        // Query invoices for accurate total calculations
         $invQuery = Invoice::where('branch_id', auth()->user()->branch_id);
-// Apply date filters
+
+        // Apply date filters
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
             $query->whereDate('creation_date', $nowDhaka->toDateString());
             $invQuery->whereDate('creation_date', $nowDhaka->toDateString());
@@ -78,52 +84,63 @@ class ReportController extends Controller
             }
         }
 
-        $overallTotalCollection = $query->sum('paid_amount');
-        $overallTotalAmount = $invQuery->sum('total_amount');
-        $overallTotalDiscount = $invQuery->sum('discount_amount');
+        // Get unique invoices to prevent duplicate amount calculations
+        $uniqueInvoices = $invQuery->get()->keyBy('id');
 
-// Fetch data
-        // Fetch data
+        // Sum total amounts and discounts once per invoice
+        $overallTotalAmount = $uniqueInvoices->sum('total_amount');
+        $overallTotalDiscount = $uniqueInvoices->sum('discount_amount');
+
+        // Sum payments (since each payment entry is unique)
+        $overallTotalCollection = $query->sum('paid_amount');
+
+        // Fetch payment data
         $dataPaginator = $query->orderBy('id', 'asc');
 
-// If the request is for PDF export, fetch all the data
+        // If exporting as PDF, fetch all data
         if ($request->query('export') == 'pdf') {
             $dataPaginator = $dataPaginator->get();
         } else {
             $dataPaginator = $dataPaginator->paginate(30);
         }
 
-// Ensure dataPaginator is not null and group data only for collection objects
-// Use items() for paginated data to get an array of items
+        // Group payments by DATE and INVOICE to avoid duplicate invoice totals
         $groupedDatas = collect($dataPaginator instanceof \Illuminate\Pagination\LengthAwarePaginator
-            ? $dataPaginator->items()  // Paginated case: Use items
-            : $dataPaginator            // Non-paginated case: Directly use the collection
+            ? $dataPaginator->items()
+            : $dataPaginator
         )->groupBy(function ($item) {
             return \Carbon\Carbon::parse($item->creation_date)->format('Y-m-d'); // Group by date
-        })->map(function ($group) {
-            return [
-                'data' => $group,
-                'total_collection' => $group->sum('paid_amount'), // Sum of paid_amount for the date
-                'total_amount' => $group->sum(fn($item) => $item->invoice->total_amount ?? 0), // Sum of total_amount from invoice
-                'total_discount' => $group->sum(fn($item) => $item->invoice->discount_amount ?? 0), // Sum of discount_amount from invoice
-            ];
+        })->map(function ($dateGroup) {
+            return $dateGroup->groupBy('invoice_id')->map(function ($group) {
+                $firstInvoice = $group->first()->invoice; // Get invoice data only once
+
+                return [
+                    'data' => $group,
+                    'total_collection' => $group->sum('paid_amount'), // Sum of payments per invoice
+                    'total_amount' => $firstInvoice->total_amount ?? 0, // Total invoice amount (once)
+                    'total_discount' => $firstInvoice->discount_amount ?? 0, // Total discount (once)
+                ];
+            });
         });
 
-// If the request is not for PDF export, set the modified grouped collection to paginated results
+        // If not exporting as PDF, set paginated results
         if ($request->query('export') != 'pdf') {
             $dataPaginator->setCollection(collect($groupedDatas));
         }
 
+        // Assign data to view
         $data['datas'] = $groupedDatas ?? collect();
         $data['overall_total_collection'] = $overallTotalCollection;
         $data['overall_total_amount'] = $overallTotalAmount;
         $data['overall_total_discount'] = $overallTotalDiscount;
-
+//return $data;
+        // Return the correct view
         if ($request->query('export') == 'pdf') {
             return view('backend.pages.reports.collections-pdf', $data);
         }
         return view('backend.pages.reports.collections', $data);
     }
+
 
     public function references(Request $request)
     {
@@ -218,5 +235,108 @@ class ReportController extends Controller
             return Pdf::loadView('backend.pages.reports.categories-pdf', $data)->stream('reports.pdf');
         }
         return view('backend.pages.reports.categories', $data);
+    }
+
+    public function index(Request $request)
+    {
+        $this->checkOwnPermission('reports.index');
+
+        $data['pageHeader'] = [
+            'title' => "Costs",
+            'sub_title' => "",
+            'plural_name' => "costs",
+            'singular_name' => "Cost",
+            'base_url' => url('admin/costs'),
+
+        ];
+        $nowDhaka = Carbon::now('Asia/Dhaka');
+        $query = Cost::query();
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            $query->whereDate('creation_date', $nowDhaka->toDateString());
+        } else {
+            // Filter by date range if provided
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $query->where('creation_date', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $query->where('creation_date', '<=', $request->end_date);
+            }
+        }
+        $costQuery = $query->where('branch_id', auth()->user()->branch_id)
+            ->orderBy('id', 'desc');
+        if ($request->query('export') == 'pdf') {
+            $data['datas'] = $costQuery->get();
+        } else {
+            $data['datas'] = $costQuery->paginate(10);
+        }
+        $data['totalAmount'] = $query->where('branch_id', auth()->user()->branch_id)
+            ->sum('amount');
+        if ($request->query('export') == 'pdf') {
+
+        }
+        return view('backend.pages.reports.costs', $data);
+    }
+    public function indexPdf(Request $request)
+    {
+        $this->checkOwnPermission('reports.index');
+
+        $data['pageHeader'] = $this->pageHeader;
+        $nowDhaka = Carbon::now('Asia/Dhaka');
+
+        // Base query with eager loading
+        $query = Cost::with('costCategory')
+            ->where('branch_id', auth()->user()->branch_id);
+
+        // Apply date filters
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            $query->whereDate('creation_date', $nowDhaka->toDateString());
+        } else {
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $query->where('creation_date', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $query->where('creation_date', '<=', $request->end_date);
+            }
+        }
+
+        // Fetch data (Paginate only if not exporting)
+        $costs = ($request->query('export') == 'pdf')
+            ? $query->get()
+            : $query->orderBy('id', 'desc')->paginate(10);
+
+        // Group by Date → Then by Cost Category
+        $groupedCosts = collect($costs instanceof \Illuminate\Pagination\LengthAwarePaginator
+            ? $costs->items()
+            : $costs
+        )->groupBy(function ($cost) {
+            return Carbon::parse($cost->creation_date)->format('Y-m-d'); // Group by Date
+        })->map(function ($group) {
+            $totalPerDate = $group->sum('amount'); // Calculate total per date
+            $groupedByCategory = $group->groupBy('cost_category_id')->map(function ($categoryGroup) {
+                return [
+                    'category_name' => optional($categoryGroup->first()->costCategory)->name ?? 'Unknown',
+                    'total_amount' => $categoryGroup->sum('amount'),
+                    'data' => $categoryGroup,
+                ];
+            });
+
+            return [
+                'total_per_date' => $totalPerDate, // Add total for this date
+                'categories' => $groupedByCategory
+            ];
+        });
+
+        // Summary Data
+        $data['datas'] = $groupedCosts ?? collect();
+        $data['totalAmount'] = $query->sum('amount');
+
+        if ($request->query('export') == 'pdf') {
+        return view('backend.pages.reports.cost-pdf', $data);
+
+        }
+        return view('backend.pages.reports.costs', $data);
+
     }
 }

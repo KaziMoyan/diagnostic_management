@@ -112,6 +112,8 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::get('/reports/collections', [ReportController::class, 'collections'])->name('reports.collections');
     Route::get('/reports/categories', [ReportController::class, 'categories'])->name('reports.categories');
     Route::get('/reports/references', [ReportController::class, 'references'])->name('reports.references');
+    Route::get('/reports/costs', [ReportController::class, 'index'])->name('reports.costs');
+    Route::get('/reports/costs/pdf', [ReportController::class, 'indexPdf'])->name('costs.report-pdf');
 
 //
 

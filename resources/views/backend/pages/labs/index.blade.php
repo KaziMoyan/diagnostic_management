@@ -122,7 +122,7 @@
                                     </tbody>
                                 </table>
                                 <div class="d-flex justify-content-end">
-                                    {!! $datas->links() !!}
+                                    {!! $datas->appends(request()->query())->links() !!}
                                 </div>
                             </div>
                         </div>

@@ -53,7 +53,7 @@
                         <td>{{ $item->patient_name }}</td>
                         <td>{{ $item->refer_fee_total  }}</td>
                         <td>{{ $item->costs->sum('amount') }}</td>
-                        <td>{{ $item->refer_fee_total - ($item->costs->sum('amount')) }}</td>
+                        <td>{{ $item->refer_fee_total - ($item->costs->sum('amount')) }} @if($item->refer_fee_total - ($item->costs->sum('amount'))<0) Extra @endif</td>
                         <td>
                             @if($item->refer_fee_total - ($item->costs->sum('amount'))>0)
                                 <strong class="badge bg-danger">Unpaid</strong>
