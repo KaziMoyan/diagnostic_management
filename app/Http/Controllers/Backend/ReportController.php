@@ -237,7 +237,7 @@ class ReportController extends Controller
         return view('backend.pages.reports.categories', $data);
     }
 
-    public function index(Request $request)
+    public function cost(Request $request)
     {
         $this->checkOwnPermission('reports.index');
 
@@ -265,19 +265,14 @@ class ReportController extends Controller
         }
         $costQuery = $query->where('branch_id', auth()->user()->branch_id)
             ->orderBy('id', 'desc');
-        if ($request->query('export') == 'pdf') {
-            $data['datas'] = $costQuery->get();
-        } else {
+
             $data['datas'] = $costQuery->paginate(10);
-        }
+
         $data['totalAmount'] = $query->where('branch_id', auth()->user()->branch_id)
             ->sum('amount');
-        if ($request->query('export') == 'pdf') {
-
-        }
         return view('backend.pages.reports.costs', $data);
     }
-    public function indexPdf(Request $request)
+    public function costPdf(Request $request)
     {
         $this->checkOwnPermission('reports.index');
 
@@ -302,9 +297,7 @@ class ReportController extends Controller
         }
 
         // Fetch data (Paginate only if not exporting)
-        $costs = ($request->query('export') == 'pdf')
-            ? $query->get()
-            : $query->orderBy('id', 'desc')->paginate(10);
+        $costs =$query->get();
 
         // Group by Date → Then by Cost Category
         $groupedCosts = collect($costs instanceof \Illuminate\Pagination\LengthAwarePaginator
@@ -332,11 +325,54 @@ class ReportController extends Controller
         $data['datas'] = $groupedCosts ?? collect();
         $data['totalAmount'] = $query->sum('amount');
 
-        if ($request->query('export') == 'pdf') {
         return view('backend.pages.reports.cost-pdf', $data);
 
-        }
-        return view('backend.pages.reports.costs', $data);
-
     }
+    public function costCategoryPdf(Request $request)
+    {
+        $this->checkOwnPermission('reports.index');
+
+        $data['pageHeader'] = $this->pageHeader;
+        $nowDhaka = Carbon::now('Asia/Dhaka');
+
+        // Base query with eager loading
+        $query = Cost::with('costCategory')
+            ->where('branch_id', auth()->user()->branch_id);
+
+        // Apply date filters
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            $query->whereDate('creation_date', $nowDhaka->toDateString());
+        } else {
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $query->where('creation_date', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $query->where('creation_date', '<=', $request->end_date);
+            }
+        }
+
+        // Fetch data (Paginate only if not exporting)
+        $costs = $query->get();
+
+        // Group by Cost Category
+        $groupedCosts = collect($costs instanceof \Illuminate\Pagination\LengthAwarePaginator
+            ? $costs->items()
+            : $costs
+        )->groupBy('cost_category_id')->map(function ($categoryGroup) {
+            return [
+                'category_name' => optional($categoryGroup->first()->costCategory)->name ?? 'Unknown',
+                'total_amount' => $categoryGroup->sum('amount'),
+                'data' => $categoryGroup,
+            ];
+        });
+
+        // Summary Data
+        $data['datas'] = $groupedCosts ?? collect();
+        $data['totalAmount'] = $query->sum('amount');
+
+
+            return view('backend.pages.reports.cost-category-pdf', $data);
+    }
+
 }

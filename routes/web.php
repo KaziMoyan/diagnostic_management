@@ -93,7 +93,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('products', ProductController::class, ['names' => 'products']);
     Route::resource('invoices', InvoiceController::class, ['names' => 'invoices']);
     Route::get('/invoices/pdf-preview/{id}', [InvoiceController::class, 'pdfPreview'])->name('invoices.pdf-preview');
-//    Route::get('/report/pdf-preview/{id}', [InvoiceController::class, 'reportPdfPreview'])->name('lab.report.pdf-preview');
+    Route::get('/report/pdf-preview/{id}', [InvoiceController::class, 'reportPdfPreview'])->name('lab.report.pdf-preview');
     Route::get('/report/file-download/{id}', [InvoiceController::class, 'reportfileDownload'])->name('lab.report.file-download');
     Route::get('/invoices/status/{id}', [InvoiceController::class, 'invoiceStatus'])->name('lab.test.status');
     Route::post('/invoices/due/pay/{id}', [InvoiceController::class, 'invoiceDuePay'])->name('invoices.due-pay');
@@ -112,8 +112,9 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::get('/reports/collections', [ReportController::class, 'collections'])->name('reports.collections');
     Route::get('/reports/categories', [ReportController::class, 'categories'])->name('reports.categories');
     Route::get('/reports/references', [ReportController::class, 'references'])->name('reports.references');
-    Route::get('/reports/costs', [ReportController::class, 'index'])->name('reports.costs');
-    Route::get('/reports/costs/pdf', [ReportController::class, 'indexPdf'])->name('costs.report-pdf');
+    Route::get('/reports/costs', [ReportController::class, 'cost'])->name('reports.costs');
+    Route::get('/reports/costs/pdf', [ReportController::class, 'costPdf'])->name('costs.report-pdf');
+    Route::get('/reports/costs/category/pdf', [ReportController::class, 'costCategoryPdf'])->name('costs.report-category-pdf');
 
 //
 

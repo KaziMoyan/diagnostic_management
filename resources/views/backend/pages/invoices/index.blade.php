@@ -105,12 +105,10 @@
                                                        class="badge bg-info"><i class="fas fa-pen"></i></a>
                                                     @endif
                                                 @endif
-                                                @if(($item->total_amount - $item->paid_amount_sum_paid_amount)!= 0)
                                                     <a type="button" class="badge bg-primary" data-bs-toggle="modal"
                                                        data-bs-target="#addEmployeeSalaryModal{{$item->id}}"><i
                                                             class="fas fa-dollar"></i>
                                                     </a>
-                                                @endif
                                                 <a target="_blank"
                                                    href="{{ route('admin.invoices.pdf-preview',$item->id) }}"
                                                    class="badge bg-danger"><i class="fas fa-file-pdf"></i></a>

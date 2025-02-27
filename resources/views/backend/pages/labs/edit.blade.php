@@ -48,10 +48,10 @@
 
 
                                     </div>
-{{--                                    <div class="form-group">--}}
-{{--                                        <label for="description">Report Edit <strong class="text-danger">*</strong></label>--}}
-{{--                                        <textarea name="description" id="description" cols="30" rows="10">{!! $edited->test_report ?? $edited->product->description   !!} </textarea>--}}
-{{--                                    </div>--}}
+                                    <div class="form-group">
+                                        <label for="description">Report Edit <strong class="text-danger">*</strong></label>
+                                        <textarea name="description" id="description" cols="30" rows="10">{!! $edited->test_report ?? $edited->product->description   !!} </textarea>
+                                    </div>
                                     <x-default.button class="float-end mt-2 btn-success">Update</x-default.button>
                                 </fieldset>
                             </form>
@@ -67,11 +67,18 @@
 @endsection
 
 @push('scripts')
+    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.0/classic/ckeditor.js"></script>
     <script>
-        $('#description').summernote({
-            tabsize: 2,
-            height: 200,
+        ClassicEditor
+            .create(document.querySelector('#description'), {
+                toolbar: [ 'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', '|', 'undo', 'redo' ]
+            })
+            .then(editor => {
+                // Load initial content
 
-        })
+            })
+            .catch(error => {
+                console.error(error);
+            });
     </script>
 @endpush

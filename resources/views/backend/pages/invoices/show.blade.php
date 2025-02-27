@@ -180,6 +180,13 @@
                                                                 class="fas fa-download"></i></a>
                                                     @endif
                                                 @endif
+                                                @if($item->status==\App\Models\InvoiceList::$statusArray[2])
+                                                    @if($item->test_report != null)
+                                                        <a class="badge bg-info" target="_blank"
+                                                           href="{{ route('admin.lab.report.pdf-preview',$item->id) }}"><i
+                                                                class="fas fa-download"></i></a>
+                                                    @endif
+                                                @endif
                                             </td>
                                         </tr>
                                     @endforeach

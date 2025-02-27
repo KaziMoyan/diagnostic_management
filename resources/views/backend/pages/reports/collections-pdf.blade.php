@@ -40,14 +40,13 @@
                 @foreach($datas as $date => $invoices)
                     <tr class="table-info">
                         <td colspan="3"><strong>Date: {{ $date }}</strong> </td>
-                        <td><strong>TOTAL:</strong></td>
-                        <td colspan="2"><strong>Subtotals: {{ $invoices->sum('total_amount') +  $invoices->sum('total_discount') }}</strong></td>
-                        <td colspan="1"><strong>Discounts: {{ $invoices->sum('total_discount') }}</strong></td>
-                        <td colspan="2"><strong>Collection: {{ $invoices->sum('total_collection') }}</strong></td>
+                        <td colspan="2"><strong>Sub.  {{ $invoices->sum('total_amount') +  $invoices->sum('total_discount') }}</strong></td>
+                        <td colspan="1"><strong>Dis.  {{ $invoices->sum('total_discount') }}</strong></td>
+                        <td colspan="1"><strong>Col.  {{ $invoices->sum('total_collection') }}</strong></td>
                     </tr>
                     <tr>
                         <th>#</th>
-                        <th>Invoice Number</th>
+{{--                        <th>Invoice Number</th>--}}
                         <th>Test's</th>
                         <th>Sub Total</th>
                         <th>Discount</th>
@@ -68,7 +67,7 @@
                             @foreach($group['data'] as $index => $item)
                                 <tr>
                                     <td>{{ $index + 1 }}</td>
-                                    <td>{{ $invoice->invoice_number ?? 'N/A' }}</td>
+{{--                                    <td>{{ $invoice->invoice_number ?? 'N/A' }}</td>--}}
                                     <td>
                                         @foreach($invoice->invoiceList ?? [] as $pr)
                                             {{ $pr->product->name }}
@@ -130,6 +129,7 @@
         border: 1px solid #ddd;
         padding: 6px 10px;
         text-align: left;
+        font-size: 12px;
     }
 
     table th {
@@ -140,6 +140,8 @@
 
     table td {
         background-color: #fff;
+        padding: -10px;
+        font-size: 12px;
     }
 
     /* Table striped rows */

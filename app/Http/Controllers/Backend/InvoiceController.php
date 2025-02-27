@@ -103,7 +103,6 @@ class InvoiceController extends Controller
     }
 
 
-
     /**
      * Show the form for creating a new resource.
      *
@@ -453,24 +452,21 @@ class InvoiceController extends Controller
             'due_pay' => 'required|numeric',
         ];
         $request->validate($rules);
-        $row = Invoice::with('paidAmount')->find($id);
-        $duePaid = new InvoicePayment();
-        $duePaid->branch_id = auth()->user()->branch_id;
-        $duePaid->paid_amount = $request->due_pay;
-        $duePaid->invoice_id = $id;
-        $duePaid->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
-//        if ($row->total_amount > $row->paidAmount->sum('paid_amount')) {
+        if ($request->due_pay != 0) {
+            $duePaid = new InvoicePayment();
+            $duePaid->branch_id = auth()->user()->branch_id;
+            $duePaid->paid_amount = $request->due_pay;
+            $duePaid->invoice_id = $id;
+            $duePaid->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
             if ($duePaid->save()) {
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong>Due paid');
             } else {
                 return RedirectHelper::backWithInputFromException();
 
             }
-//        } else {
-//            return RedirectHelper::backWithInputFromException();
-//
-//        }
-
+        } else {
+            RedirectHelper::backWithInputFromException();
+        }
     }
 
 
