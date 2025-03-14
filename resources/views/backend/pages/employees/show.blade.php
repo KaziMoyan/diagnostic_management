@@ -14,11 +14,11 @@
                 <div class="col-lg-12 grid-margin stretch-card">
                     <div class="card">
                         <div class="card-body">
-                            <h4 class="card-title">Give Salary</h4>
+                            <h4 class="card-title">Payment</h4>
                             <div class="row">
                                 <div class="col-md-2">
                                     <a class="btn btn-info" data-bs-toggle="modal"
-                                       data-bs-target="#referPaymentModal">Give Salary</a>
+                                       data-bs-target="#referPaymentModal">Payment</a>
                                 </div>
 
                                 <!-- Bootstrap Modal -->
@@ -36,9 +36,9 @@
                                             <form method="post"
                                                   action="{{ route('admin.employees.salary',$singleData->id) }}">
                                                 @csrf
-                                                <div class="modal-body">
+                                                <div class="modal-body row">
 
-                                                    <div class="mb-3">
+                                                    <div class="mb-3 col-md-6">
                                                         <label for="month" class="form-label">Month(Choose Salary Month)</label>
                                                         <select class="form-select" name="month"
                                                                 id="month" required>
@@ -50,8 +50,7 @@
 
                                                         </select>
                                                     </div>
-
-                                                    <div class="mb-3">
+                                                    <div class="mb-3 col-md-6">
                                                         <label for="year" class="form-label">Choose Year</label>
                                                         <select class="form-select" name="year"
                                                                 id="year" required>
@@ -63,8 +62,7 @@
 
                                                         </select>
                                                     </div>
-
-                                                    <div class="mb-3">
+                                                    <div class="mb-3 col-md-6">
                                                         <label for="salary" class="form-label">Amount you want to pay</label>
                                                         <input type="number" class="form-control" name="salary"
                                                                id="salary"
@@ -76,7 +74,29 @@
                                                             </div>
                                                         @endif
                                                     </div>
-                                                    <div class="mb-3">
+                                                    <div class="mb-3 col-md-6">
+                                                        <label for="note" class="form-label">Note(Reason)</label>
+                                                        <input type="text" class="form-control" name="note"
+                                                               id="note"
+                                                               value="{{ $singleData->note }}">
+                                                        @if ($errors->has('note'))
+                                                            <div class="alert alert-danger">
+                                                                {{ $errors->first('note') }}
+                                                            </div>
+                                                        @endif
+                                                    </div>
+                                                    <div class="mb-3 col-md-6">
+                                                        <label for="refer_by" class="form-label">Paid By</label>
+                                                        <input type="text" class="form-control" name="refer_by"
+                                                               id="refer_by"
+                                                               value="{{ auth()->user()->name }}">
+                                                        @if ($errors->has('refer_by'))
+                                                            <div class="alert alert-danger">
+                                                                {{ $errors->first('refer_by') }}
+                                                            </div>
+                                                        @endif
+                                                    </div>
+                                                    <div class="mb-3 col-md-6">
                                                         <label for="paymentMethod" class="form-label">Payment
                                                             Method</label>
                                                         <select class="form-select" name="payment_type"
@@ -88,6 +108,16 @@
                                                             @endforeach
                                                         </select>
                                                     </div>
+{{--                                                    <div class="mb-3 col-md-12">--}}
+{{--                                                        <label for="created_at" class="form-label">Paid At</label>--}}
+{{--                                                        <input type="datetime-local" class="form-control" name="created_at"--}}
+{{--                                                               id="created_at">--}}
+{{--                                                        @if ($errors->has('created_at'))--}}
+{{--                                                            <div class="alert alert-danger">--}}
+{{--                                                                {{ $errors->first('created_at') }}--}}
+{{--                                                            </div>--}}
+{{--                                                        @endif--}}
+{{--                                                    </div>--}}
 
                                                 </div>
                                                 <!-- Modal Footer -->

@@ -245,7 +245,10 @@ class EmployeeController extends Controller
             $row->month = $request->month;
             $row->year = $request->year;
             $row->salary = $request->salary;
+            $row->note = $request->note;
+            $row->refer_by = $request->refer_by;
             $row->payment_type = $request->payment_type;
+//            $row->created_at = $request->created_at;
 
             if ($row->save()) {
                 // Create Cost record

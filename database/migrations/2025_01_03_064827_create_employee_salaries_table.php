@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('year');
             $table->decimal('salary', 15, 2)->nullable();
             $table->string('payment_type')->nullable();
+            $table->text('note')->nullable();
+            $table->string('refer_by')->nullable();
             $table->timestamps();
         });
     }

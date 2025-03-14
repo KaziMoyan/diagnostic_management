@@ -26,29 +26,42 @@
                 <p style="margin: 0; font-size: 10px;">Email: {{ \App\Models\Setting::get('email') }}</p>
             </div>
         </div>
-        <h4 class="card-title" style="font-size: 20px; font-weight: bold; text-align: center; margin-top:10px;">{{ $pageHeader['title'] }}'s Report</h4>
+        <h4 class="card-title" style="font-size: 20px; font-weight: bold; text-align: center; margin-top:10px;">{{ $pageHeader['title'] }}'s Salary Report</h4>
 
         <div class="table-responsive">
             <table class="table table-striped mt-3">
 
                 <tbody>
+                @php
+                    $sal=0;
+                @endphp
                 @foreach($groupedSalaries as $employeeName => $salaries)
+                    @php
+                    $sal+=$salaries->sum('salary');
+                    @endphp
                     <tr>
-                        <td colspan="5" class="bg-primary text-white fw-bold">{{ $employeeName }}</td>
-                    </tr>
+                        <td colspan="4" class="bg-primary text-white fw-bold">{{ $employeeName }}</td>
 
+                        <td>{{ $salaries->sum('salary') }}</td>
+                    </tr>
                     @foreach($salaries as $item)
                         <tr>
-                            <td>{{ $item->month }}</td>
-                            <td>{{ $item->year }}</td>
-                            <td>{{ $item->salary }} TK</td>
+{{--                            <td>{{ $item->month }}</td>--}}
+{{--                            <td>{{ $item->year }}</td>--}}
+
+                            <td>{{ $item->note }} </td>
+                            <td>{{ $item->refer_by ?? 'N/A' }}</td>
                             <td>{{ $item->created_at->format('d M Y') }}</td>
                             <td class="badge bg-success text-white">{{ $item->payment_type }}</td>
+                            <td>{{ $item->salary }} Tk </td>
                         </tr>
+
                 @endforeach
+
                 @endforeach
             </table>
             <div class="d-flex justify-content-end">
+                <h4 style="text-align: right; margin: 20px 20px;">Total : {{ $sal }} Taka</h4>
                 {{--                                    {!! $datas->links() !!}--}}
             </div>
         </div>
