@@ -61,10 +61,12 @@
                         id="sidebarBranch">
                         <ul class="nav sub-navbar-nav">
                             <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.branches.create') }}">{{ __('language.create') }}</a>
+                                <a class="sub-nav-link"
+                                   href="{{ route('admin.branches.create') }}">{{ __('language.create') }}</a>
                             </li>
                             <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.branches.index') }}">{{ __('language.list') }}</a>
+                                <a class="sub-nav-link"
+                                   href="{{ route('admin.branches.index') }}">{{ __('language.list') }}</a>
                             </li>
                         </ul>
                     </div>
@@ -87,10 +89,12 @@
                         id="sidebarRole">
                         <ul class="nav sub-navbar-nav">
                             <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.roles.create') }}">{{ __('language.create') }}</a>
+                                <a class="sub-nav-link"
+                                   href="{{ route('admin.roles.create') }}">{{ __('language.create') }}</a>
                             </li>
                             <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.roles.index') }}">{{ __('language.list') }}</a>
+                                <a class="sub-nav-link"
+                                   href="{{ route('admin.roles.index') }}">{{ __('language.list') }}</a>
                             </li>
                         </ul>
                     </div>
@@ -114,10 +118,12 @@
                         id="sidebarAdmin">
                         <ul class="nav sub-navbar-nav">
                             <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.admins.create') }}">{{ __('language.create') }}</a>
+                                <a class="sub-nav-link"
+                                   href="{{ route('admin.admins.create') }}">{{ __('language.create') }}</a>
                             </li>
                             <li class="sub-nav-item">
-                                <a class="sub-nav-link" href="{{ route('admin.admins.index') }}">{{ __('language.list') }}</a>
+                                <a class="sub-nav-link"
+                                   href="{{ route('admin.admins.index') }}">{{ __('language.list') }}</a>
                             </li>
                         </ul>
                     </div>
@@ -143,12 +149,14 @@
                         <ul class="nav sub-navbar-nav">
                             @if ($userGuard->can('categories.create'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.categories.create') }}">{{ __('language.create') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.categories.create') }}">{{ __('language.create') }}</a>
                                 </li>
                             @endif
                             @if ($userGuard->can('categories.index'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.categories.index') }}">{{ __('language.list') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.categories.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>
@@ -174,12 +182,14 @@
                         <ul class="nav sub-navbar-nav">
                             @if ($userGuard->can('products.create'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.products.create') }}">{{ __('language.create') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.products.create') }}">{{ __('language.create') }}</a>
                                 </li>
                             @endif
                             @if ($userGuard->can('products.index'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.products.index') }}">{{ __('language.list') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.products.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>
@@ -204,12 +214,14 @@
                         <ul class="nav sub-navbar-nav">
                             @if ($userGuard->can('invoices.create'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.invoices.create') }}">{{ __('language.create') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.invoices.create') }}">{{ __('language.create') }}</a>
                                 </li>
                             @endif
                             @if ($userGuard->can('invoices.index'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.invoices.index') }}">{{ __('language.list') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.invoices.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>
@@ -234,12 +246,14 @@
                         <ul class="nav sub-navbar-nav">
                             @if ($userGuard->can('reefers.create'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.reefers.create') }}">{{ __('language.create') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.reefers.create') }}">{{ __('language.create') }}</a>
                                 </li>
                             @endif
                             @if ($userGuard->can('reefers.index'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.reefers.index') }}">{{ __('language.list') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.reefers.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>
@@ -264,12 +278,14 @@
                         <ul class="nav sub-navbar-nav">
                             @if ($userGuard->can('employees.create'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.employees.create') }}">{{ __('language.create') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.employees.create') }}">{{ __('language.create') }}</a>
                                 </li>
                             @endif
                             @if ($userGuard->can('employees.index'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.employees.index') }}">{{ __('language.list') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.employees.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>
@@ -294,12 +310,14 @@
                         <ul class="nav sub-navbar-nav">
                             @if ($userGuard->can('cost_categories.create'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.cost_categories.create') }}">{{ __('language.create') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.cost_categories.create') }}">{{ __('language.create') }}</a>
                                 </li>
                             @endif
                             @if ($userGuard->can('cost_categories.index'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.cost_categories.index') }}">{{ __('language.list') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.cost_categories.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>
@@ -325,12 +343,14 @@
                         <ul class="nav sub-navbar-nav">
                             @if ($userGuard->can('costs.create'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.costs.create') }}">{{ __('language.create') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.costs.create') }}">{{ __('language.create') }}</a>
                                 </li>
                             @endif
                             @if ($userGuard->can('costs.index'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.costs.index') }}">{{ __('language.list') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.costs.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>
@@ -359,7 +379,8 @@
                             {{--                            </li>--}}
                             @if ($userGuard->can('labs.index'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.labs.index') }}">{{ __('language.list') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.labs.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>
@@ -382,12 +403,14 @@
                         class="{{ Route::is('admin.doctor_serials.create') || Route::is('admin.doctor_serials.index') ? 'active' : 'collapse' }}"
                         id="sidebarDoctorSerial">
                         <ul class="nav sub-navbar-nav">
-                                                        <li class="sub-nav-item">
-                                                            <a class="sub-nav-link" href="{{ route('admin.doctor_serials.create') }}">{{ __('language.create') }}</a>
-                                                        </li>
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link"
+                                   href="{{ route('admin.doctor_serials.create') }}">{{ __('language.create') }}</a>
+                            </li>
                             @if ($userGuard->can('doctor_serials.index'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.doctor_serials.index') }}">{{ __('language.list') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.doctor_serials.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>
@@ -411,12 +434,14 @@
                         class="{{ Route::is('admin.doctor_rooms.create') || Route::is('admin.doctor_rooms.index') ? 'active' : 'collapse' }}"
                         id="sidebarDoctorRoom">
                         <ul class="nav sub-navbar-nav">
-                                                        <li class="sub-nav-item">
-                                                            <a class="sub-nav-link" href="{{ route('admin.doctor_rooms.create') }}">{{ __('language.create') }}</a>
-                                                        </li>
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link"
+                                   href="{{ route('admin.doctor_rooms.create') }}">{{ __('language.create') }}</a>
+                            </li>
                             @if ($userGuard->can('doctor_rooms.index'))
                                 <li class="sub-nav-item">
-                                    <a class="sub-nav-link" href="{{ route('admin.doctor_rooms.index') }}">{{ __('language.list') }}</a>
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.doctor_rooms.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>
@@ -466,6 +491,108 @@
                     </div>
                 </li>
             @endif
+
+
+            {{--   Supplier's   --}}
+            @if ( $userGuard->can('suppliers.index') || $userGuard->can('suppliers.create') || $userGuard->can('suppliers.edit') || $userGuard->can('suppliers.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.suppliers.create') || Route::is('admin.suppliers.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarSupplier" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarSupplier">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text">Supplier</span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.suppliers.create') || Route::is('admin.suppliers.index') ? 'active' : 'collapse' }}"
+                        id="sidebarSupplier">
+                        <ul class="nav sub-navbar-nav">
+                            @if ($userGuard->can('suppliers.create'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.suppliers.create') }}">{{ __('language.create') }}</a>
+                                </li>
+                            @endif
+                            @if ($userGuard->can('suppliers.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.suppliers.index') }}">{{ __('language.list') }}</a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+
+
+            {{--   Item's   --}}
+            @if ( $userGuard->can('items.index') || $userGuard->can('items.create') || $userGuard->can('items.edit') || $userGuard->can('items.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.items.create') || Route::is('admin.items.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarItem" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarItem">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text">Item</span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.items.create') || Route::is('admin.items.index') ? 'active' : 'collapse' }}"
+                        id="sidebarItem">
+                        <ul class="nav sub-navbar-nav">
+                            @if ($userGuard->can('items.create'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.items.create') }}">{{ __('language.create') }}</a>
+                                </li>
+                            @endif
+                            @if ($userGuard->can('items.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.items.index') }}">{{ __('language.list') }}</a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+
+            {{--   Purchase's   --}}
+            @if ( $userGuard->can('purchases.index') || $userGuard->can('purchases.create') || $userGuard->can('purchases.edit') || $userGuard->can('purchases.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.purchases.create') || Route::is('admin.purchases.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarPurchase" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarPurchase">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text">Purchase</span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.purchases.create') || Route::is('admin.purchases.index') ? 'active' : 'collapse' }}"
+                        id="sidebarPurchase">
+                        <ul class="nav sub-navbar-nav">
+                            @if ($userGuard->can('purchases.create'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.purchases.create') }}">{{ __('language.create') }}</a>
+                                </li>
+                            @endif
+                            @if ($userGuard->can('purchases.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.purchases.index') }}">{{ __('language.list') }}</a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+
 
 
         </ul>

@@ -202,6 +202,59 @@ class RolePermissionSeeder extends Seeder
                     'doctor_rooms.delete',
                 ]
             ],
+            //            items
+            [
+                'group_name' => 'items',
+                'permissions' => [
+                    'items.index',
+                    'items.create',
+                    'items.edit',
+                    'items.delete',
+                ]
+            ],
+
+            //            purchases
+            [
+                'group_name' => 'purchases',
+                'permissions' => [
+                    'purchases.index',
+                    'purchases.create',
+                    'purchases.edit',
+                    'purchases.delete',
+                ]
+            ],
+
+            //            purchases
+            [
+                'group_name' => 'purchase_items',
+                'permissions' => [
+                    'purchase_items.index',
+                    'purchase_items.create',
+                    'purchase_items.edit',
+                    'purchase_items.delete',
+                ]
+            ],
+            //            payments
+            [
+                'group_name' => 'payments',
+                'permissions' => [
+                    'payments.index',
+                    'payments.create',
+                    'payments.edit',
+                    'payments.delete',
+                ]
+            ],
+
+            //            suppliers
+            [
+                'group_name' => 'suppliers',
+                'permissions' => [
+                    'suppliers.index',
+                    'suppliers.create',
+                    'suppliers.edit',
+                    'suppliers.delete',
+                ]
+            ],
  //            labs
             [
                 'group_name' => 'reports',
