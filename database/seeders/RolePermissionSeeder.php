@@ -104,6 +104,18 @@ class RolePermissionSeeder extends Seeder
                 ]
             ],
 
+            //prescriptions
+
+            [
+                'group_name' => 'prescriptions',
+                'permissions' => [
+                    'prescriptions.index',
+                    'prescriptions.create',
+                    'prescriptions.edit',
+                    'prescriptions.delete',
+                ]
+            ],
+
             //             categories
             [
                 'group_name' => 'categories',
@@ -255,6 +267,9 @@ class RolePermissionSeeder extends Seeder
                     'suppliers.delete',
                 ]
             ],
+
+           
+            
  //            labs
             [
                 'group_name' => 'reports',

@@ -129,7 +129,67 @@
                     </div>
                 </li>
             @endif
+        {{--   Prescriptions   --}}
+@if (
+    $userGuard->can('prescriptions.index') || $userGuard->can('prescriptions.create') ||
+    $userGuard->can('drugs.index') || $userGuard->can('drugs.create')
+)
+    <li class="nav-item">
+        <a class="nav-link menu-arrow {{ Route::is('admin.prescriptions.*') || Route::is('admin.drugs.*') ? 'active' : 'collapsed' }}"
+           href="#sidebarPrescription" data-bs-toggle="collapse" role="button"
+           aria-expanded="false" aria-controls="sidebarPrescription">
+            <span class="nav-icon">
+                <i class="fas fa-prescription-bottle-alt"></i>
+            </span>
+            <span class="nav-text"> Prescriptions </span>
+        </a>
+        <div class="{{ Route::is('admin.prescriptions.*') || Route::is('admin.drugs.*') ? 'active' : 'collapse' }}"
+             id="sidebarPrescription">
+            <ul class="nav sub-navbar-nav">
 
+                {{-- Prescriptions Create --}}
+                @if ($userGuard->can('prescriptions.create'))
+                    <li class="sub-nav-item">
+                        <a class="sub-nav-link" href="{{ route('admin.prescriptions.create') }}">
+                            Create Prescription
+                        </a>
+                    </li>
+                @endif
+
+                {{-- Prescriptions List --}}
+                @if ($userGuard->can('prescriptions.index'))
+                    <li class="sub-nav-item">
+                        <a class="sub-nav-link" href="{{ route('admin.prescriptions.index') }}">
+                            Prescription List
+                        </a>
+                    </li>
+                @endif
+
+                {{-- Drugs Create --}}
+                @if ($userGuard->can('drugs.create'))
+                    <li class="sub-nav-item">
+                        <a class="sub-nav-link" href="{{ route('admin.drugs.create') }}">
+                            Add Drug
+                        </a>
+                    </li>
+                @endif
+
+                {{-- Drugs List --}}
+                @if ($userGuard->can('drugs.index'))
+                    <li class="sub-nav-item">
+                        <a class="sub-nav-link" href="{{ route('admin.drugs.index') }}">
+                            Drug List
+                        </a>
+                    </li>
+                @endif
+
+            </ul>
+        </div>
+    </li>
+@endif
+
+
+            
 
 
             {{--   Category's   --}}
@@ -163,6 +223,10 @@
                     </div>
                 </li>
             @endif
+            
+
+
+
 
             {{--   Product's   --}}
 
