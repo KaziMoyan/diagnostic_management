@@ -60,7 +60,7 @@ class PrescriptionController extends Controller
             'investigation' => 'nullable|string',
             'diagnosis' => 'nullable|string',
             'drug_name' => 'nullable|array',
-            'drug_name.*' => 'nullable|string',
+            //'drug_name.*' => 'nullable|string',
         ]);
 
         try {
