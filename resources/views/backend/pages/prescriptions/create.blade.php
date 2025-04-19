@@ -24,7 +24,7 @@
                         <form method="post" action="{{ route($pageHeader['store_route']) }}">
                             @csrf
                             <fieldset>
-                               
+
 <div class="form-group">
     <x-default.label required="true" for="reefer_id">Doctor Name</x-default.label>
     <select class="form-control" name="reefer_id" id="reefer_id" required>
@@ -38,23 +38,23 @@
 
 
 
-                                
+
                                 <div class="form-group">
                                     <x-default.label for="investigation">Investigation</x-default.label>
                                     <textarea name="investigation" class="form-control" id="investigation" rows="2"></textarea>
-                                </div>                            
+                                </div>
                                 <div class="form-group">
                                     <x-default.label for="diagnosis">Diagnosis</x-default.label>
                                     <textarea name="diagnosis" class="form-control" id="diagnosis" rows="2"></textarea>
                                 </div>
-                               
+
                                 <div class="form-group">
                                     <label>Drugs</label>
                                     <div id="drugContainer"></div>
                                     <button type="button" class="btn btn-primary mt-2" id="addDrug">+ Add Drug</button>
                                 </div>
 
-                             
+
                                 <x-default.button class="float-end mt-4 btn-success">Create Prescription</x-default.button>
                             </fieldset>
                         </form>
@@ -88,6 +88,10 @@
                 <div class="col-md-3">
                     <label>Note</label>
                     <input type="text" name="drug_note[]" class="form-control">
+                </div>
+                 <div class="col-md-3">
+                    <label>Duration</label>
+                    <input type="text" name="drug_duration[]" class="form-control">
                 </div>
                 <div class="col-md-2">
                     <button type="button" class="btn btn-danger removeDrug mt-4">Remove</button>

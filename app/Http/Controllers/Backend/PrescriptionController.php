@@ -59,22 +59,28 @@ class PrescriptionController extends Controller
             'reefer_id' => 'required',
             'investigation' => 'nullable|string',
             'diagnosis' => 'nullable|string',
-            'drug_name' => 'nullable|array',
-            'drug_name.*' => 'nullable|string',
+
         ]);
 
         try {
-            $prescription = Prescription::create([
-                'branch_id' => auth()->user()->branch_id,
-                'reefer_id' => $request->reefer_id,
-                'investigation' => $request->investigation,
-                'diagnosis' => $request->diagnosis,
-            ]);
+//            return $request;
+            $row = new Prescription();
+                $row->branch_id = auth()->user()->branch_id;
+                $row->reefer_id = $request->reefer_id;
+                $row->investigation = $request->investigation;
+                $row->diagnosis = $request->diagnosis;
+                $row->save();
 
             if ($request->drug_name) {
                 foreach ($request->drug_name as $index => $name) {
-
-
+                    $prescription = new Drug();
+                    $prescription->prescription_id  =$row->id;
+                        $prescription->name = $request->drug_name[$index];
+                        $prescription->rule = $request->drug_rule[$index];
+                        $prescription->time = $request->drug_time[$index];
+                        $prescription->note = $request->drug_note[$index];
+                        $prescription->duration = $request->drug_duration[$index];
+                    $prescription->save();
                 }
             }
 
