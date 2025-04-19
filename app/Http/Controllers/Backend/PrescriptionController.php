@@ -55,21 +55,19 @@ class PrescriptionController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            // 'reefer_id' => 'required|exists:doctors,id', // Comment this out for now
-            'reefer_id' => 'required',
+            'reefer_id' => 'required|exists:reefers,id', // or 'doctors,id'
             'investigation' => 'nullable|string',
             'diagnosis' => 'nullable|string',
-            'drug_name' => 'nullable|array',
-            //'drug_name.*' => 'nullable|string',
+            'drug_name.*' => 'nullable|string',
         ]);
-
+    
         try {
             $prescription = Prescription::create([
                 'reefer_id' => $request->reefer_id,
                 'investigation' => $request->investigation,
                 'diagnosis' => $request->diagnosis,
             ]);
-
+    
             if ($request->drug_name) {
                 foreach ($request->drug_name as $index => $name) {
                     $prescription->drugs()->create([
@@ -81,13 +79,13 @@ class PrescriptionController extends Controller
                     ]);
                 }
             }
-
+    
             return RedirectHelper::routeSuccess('admin.prescriptions.index', '<strong>Success!</strong> Prescription created successfully!');
         } catch (\Exception $e) {
             return RedirectHelper::backWithInputFromException($e);
         }
     }
-
+    
     public function show($id)
     {
         $this->checkOwnPermission('prescriptions.show');

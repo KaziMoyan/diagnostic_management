@@ -10,6 +10,9 @@ class Drug extends Model
     use HasFactory;
 
     protected $fillable = [
+      
+       
+        'reefer_id',
         'prescription_id',
         'name',
         'dosage',

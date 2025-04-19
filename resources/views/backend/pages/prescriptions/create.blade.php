@@ -25,17 +25,16 @@
                             @csrf
                             <fieldset>
                                
-<div class="form-group">
-    <x-default.label required="true" for="reefer_id">Doctor Name</x-default.label>
-    <select class="form-control" name="reefer_id" id="reefer_id" required>
-        <option value="">--Choose--</option>
-        @foreach($reefers as $item)
-            <option value="{{ $item->id }}">{{ $item->name }}</option>
-        @endforeach
-    </select>
-    <x-default.input-error name="reefer_id"></x-default.input-error>
-</div>
+                                <x-default.label required="true" for="doctor_id">Doctor Name</x-default.label>
+                                <select class="form-control" name="reefer_id" id="reefer_id" required>
 
+                                    <option value="">--Choose--</option>
+                                    @foreach($reefers as $item)
+                                        <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                    @endforeach
+                                </select>
+                                <x-default.input-error name="doctor_id"></x-default.input-error>
+                                
 
 
                                 
