@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('drugs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('prescription_id')->constrained('prescriptions')->onDelete('cascade');
+            $table->foreignId('prescription_id');
             $table->string('name');
             $table->string('rule')->nullable();
             $table->string('time')->nullable();

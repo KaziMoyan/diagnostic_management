@@ -65,6 +65,7 @@ class PrescriptionController extends Controller
 
         try {
             $prescription = Prescription::create([
+                'branch_id' => auth()->user()->branch_id,
                 'reefer_id' => $request->reefer_id,
                 'investigation' => $request->investigation,
                 'diagnosis' => $request->diagnosis,
@@ -72,13 +73,8 @@ class PrescriptionController extends Controller
 
             if ($request->drug_name) {
                 foreach ($request->drug_name as $index => $name) {
-                    $prescription->drugs()->create([
-                        'name' => $name,
-                        'dosage' => $request->drug_rule[$index] ?? '',
-                        'frequency' => $request->drug_time[$index] ?? '',
-                        'duration' => '',
-                        'instructions' => $request->drug_note[$index] ?? '',
-                    ]);
+
+
                 }
             }
 
@@ -138,7 +134,7 @@ class PrescriptionController extends Controller
                     'name' => $name,
                     'dosage' => $request->drug_rule[$index] ?? '',
                     'frequency' => $request->drug_time[$index] ?? '',
-                    'duration' => '', 
+                    'duration' => '',
                     'instructions' => $request->drug_note[$index] ?? '',
                 ]);
             }

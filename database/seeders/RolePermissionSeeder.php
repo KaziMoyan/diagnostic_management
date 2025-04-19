@@ -268,8 +268,8 @@ class RolePermissionSeeder extends Seeder
                 ]
             ],
 
-           
-            
+
+
  //            labs
             [
                 'group_name' => 'reports',

@@ -10,10 +10,10 @@ class Prescription extends Model
     use HasFactory;
 
     protected $fillable = [
-        'patient_id',
-        'doctor_id',
-        'notes',
-        'date',
+        'branch_id',
+        'reefer_id',
+        'investigation',
+        'diagnosis'
     ];
 
     // A prescription belongs to a patient

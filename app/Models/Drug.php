@@ -12,10 +12,10 @@ class Drug extends Model
     protected $fillable = [
         'prescription_id',
         'name',
-        'dosage',
-        'frequency',
+        'rule',
+        'time',
+        'note',
         'duration',
-        'instructions',
     ];
 
     // A drug belongs to one prescription
