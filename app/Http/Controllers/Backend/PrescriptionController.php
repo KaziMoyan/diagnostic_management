@@ -58,6 +58,7 @@ class PrescriptionController extends Controller
             'reefer_id' => 'required|exists:reefers,id', // or 'doctors,id'
             'investigation' => 'nullable|string',
             'diagnosis' => 'nullable|string',
+            'drug_name' => 'nullable|array',
             'drug_name.*' => 'nullable|string',
         ]);
     
@@ -67,16 +68,17 @@ class PrescriptionController extends Controller
                 'investigation' => $request->investigation,
                 'diagnosis' => $request->diagnosis,
             ]);
-    
+
             if ($request->drug_name) {
                 foreach ($request->drug_name as $index => $name) {
-                    $prescription->drugs()->create([
-                        'name' => $name,
-                        'dosage' => $request->drug_rule[$index] ?? '',
-                        'frequency' => $request->drug_time[$index] ?? '',
-                        'duration' => '',
-                        'instructions' => $request->drug_note[$index] ?? '',
-                    ]);
+                    $prescription = new Drug();
+                    $prescription->prescription_id  =$row->id;
+                        $prescription->name = $request->drug_name[$index];
+                        $prescription->rule = $request->drug_rule[$index];
+                        $prescription->time = $request->drug_time[$index];
+                        $prescription->note = $request->drug_note[$index];
+                        $prescription->duration = $request->drug_duration[$index];
+                    $prescription->save();
                 }
             }
     
@@ -136,7 +138,7 @@ class PrescriptionController extends Controller
                     'name' => $name,
                     'dosage' => $request->drug_rule[$index] ?? '',
                     'frequency' => $request->drug_time[$index] ?? '',
-                    'duration' => '', 
+                    'duration' => '',
                     'instructions' => $request->drug_note[$index] ?? '',
                 ]);
             }

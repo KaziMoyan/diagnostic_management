@@ -15,10 +15,10 @@ class Drug extends Model
         'reefer_id',
         'prescription_id',
         'name',
-        'dosage',
-        'frequency',
+        'rule',
+        'time',
+        'note',
         'duration',
-        'instructions',
     ];
 
     // A drug belongs to one prescription

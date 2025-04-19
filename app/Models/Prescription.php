@@ -10,10 +10,8 @@ class Prescription extends Model
     use HasFactory;
 
     protected $fillable = [
-     
         'patient_id',
-        'reefer_id',
-        //'doctor_id',
+        'doctor_id',
         'notes',
         'date',
     ];
