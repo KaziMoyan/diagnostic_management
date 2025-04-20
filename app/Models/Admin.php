@@ -83,5 +83,9 @@ class Admin extends Authenticatable
     {
         return $this->belongsTo(Branch::class, 'branch_id', 'id');
     }
+    public function reefer()
+    {
+        return $this->hasOne(Reefer::class, 'admin_id', 'id');
+    }
 
 }

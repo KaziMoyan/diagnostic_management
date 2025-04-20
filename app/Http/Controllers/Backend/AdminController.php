@@ -8,6 +8,7 @@ use App\Models\Admin;
 use App\Models\Branch;
 use App\Models\Category;
 use App\Models\Lab;
+use App\Models\Reefer;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -67,6 +68,7 @@ class AdminController extends Controller
         $data['roles'] = Role::all();
         $data['branches'] = Branch::orderBy('id', 'DESC')->get();
         $data['categories'] = Category::orderBy('id', 'DESC')->get();
+        $data['reefers'] = Reefer::orderBy('id', 'DESC')->get();
         return view('backend.pages.admins.create', $data);
     }
 
@@ -118,6 +120,9 @@ class AdminController extends Controller
                     }
                 }
                 }
+                $ref = Reefer::find($request->reefer_id);
+                $ref->admin_id = $user->id;
+                $ref->save();
 
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Admin Created Successfully');
 
@@ -157,6 +162,7 @@ class AdminController extends Controller
             $data['isLabCategory'] = Lab::where('branch_id', $data['edited']->branch_id)->where('admin_id', $data['edited']->id)->pluck('category_id')->toArray();
             $data['categories'] = Category::where('branch_id', $data['edited']->branch_id)->orderBy('id', 'DESC')->get();
             $data['branches'] = Branch::orderBy('id', 'DESC')->get();
+            $data['reefers'] = Reefer::where('branch_id', $data['edited']->branch_id)->orderBy('id', 'DESC')->get();
             return view('backend.pages.admins.edit', $data);
         }else{
             return RedirectHelper::backWithInputFromException();
@@ -221,6 +227,9 @@ class AdminController extends Controller
                     }
 
                     if ($user->save()) {
+                        $ref = Reefer::find($request->reefer_id);
+                        $ref->admin_id = $user->id;
+                        $ref->save();
                         return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Admin Created Successfully');
 
                     } else {

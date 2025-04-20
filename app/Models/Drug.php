@@ -10,9 +10,6 @@ class Drug extends Model
     use HasFactory;
 
     protected $fillable = [
-      
-       
-        'reefer_id',
         'prescription_id',
         'name',
         'rule',
@@ -24,6 +21,6 @@ class Drug extends Model
     // A drug belongs to one prescription
     public function prescription()
     {
-        return $this->belongsTo(Prescription::class);
+        return $this->belongsTo(Prescription::class,'prescription_id');
     }
 }

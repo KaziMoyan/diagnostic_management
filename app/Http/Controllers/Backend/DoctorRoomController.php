@@ -84,6 +84,7 @@ class DoctorRoomController extends Controller
         ];
         $request->validate($rules);
         try {
+            if(!Reefer::find( $request->reefer_id)){
             $row = new DoctorRoom();
             $row->branch_id = auth()->user()->branch_id;
             $row->reefer_id = $request->reefer_id;
@@ -98,6 +99,9 @@ class DoctorRoomController extends Controller
 
             } else {
                 return RedirectHelper::backWithInput();
+            }
+            }else{
+                return RedirectHelper::backWithInputFromException('<strong>Sorry!!! </strong> You can not crate multiple.');
             }
         } catch (QueryException $e) {
             return $e;

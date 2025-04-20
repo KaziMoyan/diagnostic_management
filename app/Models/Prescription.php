@@ -10,29 +10,19 @@ class Prescription extends Model
     use HasFactory;
 
     protected $fillable = [
-        'patient_id',       
-        'doctor_id',
-        'notes',
-        'date',
+        'branch_id',
+        'reefer_id',
         'investigation',
         'diagnosis',
     ];
-    
 
-    // A prescription belongs to a patient
-    public function patient()
-    {
-        return $this->belongsTo(Patient::class);
-    }
-
-    
 
     // A prescription belongs to a doctor
     public function doctor()
     {
-        return $this->belongsTo(Doctor::class, 'reefer_id');
+        return $this->belongsTo(Reefer::class, 'reefer_id');
     }
-    
+
     // A prescription has many drugs
     public function drugs()
     {

@@ -9,27 +9,44 @@ use App\Models\Drug;
 use App\Models\Reefer;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
+use Illuminate\Pagination\Paginator;
 
 class PrescriptionController extends Controller
 {
     public $pageHeader;
+    public $index_route = "admin.prescriptions.index";
+    public $create_route = "admin.prescriptions.create";
     public $store_route = "admin.prescriptions.store";
+    public $edit_route = "admin.prescriptions.edit";
     public $update_route = "admin.prescriptions.update";
 
     public function __construct()
     {
         $this->checkGuard();
+        Paginator::useBootstrapFive();
         $this->pageHeader = [
-            'title' => "Prescriptions",
+            'title' => "Prescription",
+            'sub_title' => "",
+            'plural_name' => "prescriptions",
+            'singular_name' => "Prescription",
+            'index_route' => $this->index_route,
+            'create_route' => $this->create_route,
             'store_route' => $this->store_route,
+            'edit_route' => $this->edit_route,
             'update_route' => $this->update_route,
+            'base_url' => url('admin/prescriptions'),
+
         ];
+
+
     }
+
 
     public function index()
     {
         $pageHeader = [
             'title' => 'Prescriptions',
+            'create_route' => 'admin.prescriptions.create',
             'create_route' => 'admin.prescriptions.create',
             'store_route' => 'admin.prescriptions.store',
             'update_route' => 'admin.prescriptions.update',
@@ -37,20 +54,20 @@ class PrescriptionController extends Controller
             'edit_route' => 'admin.prescriptions.edit', // Ensure this is also defined
             'delete_route' => 'admin.prescriptions.destroy', // Ensure this is also defined
         ];
-    
-        $prescriptions = Prescription::with('doctor')->latest()->paginate(10);
-    
+ $doctorRefferId = (Reefer::where('admin_id',auth()->id())->first())->id;
+        $prescriptions = Prescription::with('doctor')->latest()
+            ->where('reefer_id',$doctorRefferId)
+            ->paginate(10);
+
         return view('backend.pages.prescriptions.index', compact('prescriptions', 'pageHeader'));
     }
-    
+
     public function create()
     {
         $this->checkOwnPermission('prescriptions.create');
 
         $data['pageHeader'] = $this->pageHeader;
-        $data['reefers'] = Reefer::where('branch_id', auth()->user()->branch_id)
-            ->where('type', Reefer::$typeArray[0])
-            ->get(['id', 'name']);
+        $data['doctorId'] = (Reefer::where('admin_id',auth()->id())->first())->id;
 
         return view('backend.pages.prescriptions.create', $data);
     }
@@ -58,16 +75,14 @@ class PrescriptionController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'reefer_id' => 'required|exists:reefers,id', // or 'doctors,id'
             'investigation' => 'nullable|string',
             'diagnosis' => 'nullable|string',
-            'drug_name' => 'nullable|array',
-            'drug_name.*' => 'nullable|string',
         ]);
-    
+
         try {
             $prescription = Prescription::create([
-                'reefer_id' => $request->reefer_id,
+                'branch_id' => auth()->user()->branch_id,
+                'reefer_id' => $request->doctor,
                 'investigation' => $request->investigation,
                 'diagnosis' => $request->diagnosis,
             ]);
@@ -76,31 +91,33 @@ class PrescriptionController extends Controller
                 foreach ($request->drug_name as $index => $name) {
                     $drug = new Drug();
                     $drug->prescription_id = $prescription->id;
-            
                     $drug->name = $request->drug_name[$index];
                     $drug->rule = $request->drug_rule[$index];
                     $drug->time = $request->drug_time[$index];
                     $drug->note = $request->drug_note[$index];
                     $drug->duration = $request->drug_duration[$index];
-            
+
                     $drug->save();
                 }
             }
-            
+
             return RedirectHelper::routeSuccess('admin.prescriptions.index', '<strong>Success!</strong> Prescription created successfully!');
         } catch (\Exception $e) {
             return RedirectHelper::backWithInputFromException($e);
         }
     }
-    
+
     public function show($id)
     {
-        $this->checkOwnPermission('prescriptions.show');
+        $this->checkOwnPermission('prescriptions.index');
 
-        $data['prescription'] = Prescription::with('drugs', 'doctor')->findOrFail($id);
         $data['pageHeader'] = $this->pageHeader;
-
+        if($data['prescription'] = Prescription::with('drugs', 'doctor')->find($id)){
         return view('backend.pages.prescriptions.show', $data);
+        }else{
+            return RedirectHelper::backWithInputFromException('<strong>Sorry!!! </strong> No Data Found.');
+        }
+
     }
 
     public function edit($id)
@@ -121,7 +138,7 @@ class PrescriptionController extends Controller
         $this->checkOwnPermission('prescriptions.edit');
 
         $request->validate([
-            'reefer_id' => 'required|exists:doctors,id',
+            'reefer_id' => 'required|exists:reefers,id',
             'investigation' => 'nullable|string',
             'diagnosis' => 'nullable|string',
             'drug_name' => 'required|array',
@@ -135,17 +152,18 @@ class PrescriptionController extends Controller
             $prescription->diagnosis = $request->diagnosis;
             $prescription->save();
 
-            Drug::where('prescription_id', $prescription->id)->delete();
+            Drug::where('prescription_id', $id)->delete();
 
             foreach ($request->drug_name as $index => $name) {
-                Drug::create([
-                    'prescription_id' => $prescription->id,
-                    'name' => $name,
-                    'dosage' => $request->drug_rule[$index] ?? '',
-                    'frequency' => $request->drug_time[$index] ?? '',
-                    'duration' => '',
-                    'instructions' => $request->drug_note[$index] ?? '',
-                ]);
+                $drug = new Drug();
+                $drug->prescription_id = $id;
+                $drug->name = $request->drug_name[$index];
+                $drug->rule = $request->drug_rule[$index];
+                $drug->time = $request->drug_time[$index];
+                $drug->note = $request->drug_note[$index];
+                $drug->duration = $request->drug_duration[$index];
+
+                $drug->save();
             }
 
             return RedirectHelper::routeSuccess('admin.prescriptions.index', '<strong>Success!</strong> Prescription updated successfully!');

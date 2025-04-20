@@ -21,18 +21,9 @@
                         <h4 class="card-title">Create New {{ $pageHeader['title'] }}</h4>
                         @include('backend.layouts.partials.message')
 
-                        <form method="post" action="{{ route($pageHeader['store_route']) }}">
+                        <form method="post" action="{{ route($pageHeader['store_route'],['doctor'=>$doctorId]) }}">
                             @csrf
                             <fieldset>
-                               
-                                <x-default.label required="true" for="doctor_id">Doctor Name</x-default.label>
-                                <select class="form-control" name="reefer_id" id="reefer_id" required>
-
-                                    <option value="">--Choose--</option>
-                                    @foreach($reefers as $item)
-                                        <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                    @endforeach
-                                </select>
                                 <x-default.input-error name="doctor_id"></x-default.input-error>
 
                                 <div class="form-group">

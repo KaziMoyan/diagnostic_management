@@ -72,7 +72,15 @@
                                         </select>
                                     </div>
 
-
+                                    <div class="form-group col-md-6">
+                                        <label>Doctor<strong class="text-danger"></strong></label>
+                                        <select class="form-control select4" id="reefer_id" name="reefer_id" >
+                                            <option value="">Choose Doctor</option>
+                                            @foreach ($reefers as $item)
+                                                <option value="{{ $item->id }}" >{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
 
                                     <div class="form-group col-md-6">
                                         <label for="password">Password <strong class="text-danger">*</strong></label>
