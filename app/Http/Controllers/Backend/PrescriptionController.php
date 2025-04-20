@@ -33,13 +33,16 @@ class PrescriptionController extends Controller
             'create_route' => 'admin.prescriptions.create',
             'store_route' => 'admin.prescriptions.store',
             'update_route' => 'admin.prescriptions.update',
+            'show_route' => 'admin.prescriptions.show', // Add this line
+            'edit_route' => 'admin.prescriptions.edit', // Ensure this is also defined
+            'delete_route' => 'admin.prescriptions.destroy', // Ensure this is also defined
         ];
-
-        $prescriptions = Prescription::all();
-
-        return view('backend.pages.prescriptions.index', compact('pageHeader', 'prescriptions'));
+    
+        $prescriptions = Prescription::with('doctor')->latest()->paginate(10);
+    
+        return view('backend.pages.prescriptions.index', compact('prescriptions', 'pageHeader'));
     }
-
+    
     public function create()
     {
         $this->checkOwnPermission('prescriptions.create');
@@ -71,17 +74,19 @@ class PrescriptionController extends Controller
 
             if ($request->drug_name) {
                 foreach ($request->drug_name as $index => $name) {
-                    $prescription = new Drug();
-                    $prescription->prescription_id  =$row->id;
-                        $prescription->name = $request->drug_name[$index];
-                        $prescription->rule = $request->drug_rule[$index];
-                        $prescription->time = $request->drug_time[$index];
-                        $prescription->note = $request->drug_note[$index];
-                        $prescription->duration = $request->drug_duration[$index];
-                    $prescription->save();
+                    $drug = new Drug();
+                    $drug->prescription_id = $prescription->id;
+            
+                    $drug->name = $request->drug_name[$index];
+                    $drug->rule = $request->drug_rule[$index];
+                    $drug->time = $request->drug_time[$index];
+                    $drug->note = $request->drug_note[$index];
+                    $drug->duration = $request->drug_duration[$index];
+            
+                    $drug->save();
                 }
             }
-    
+            
             return RedirectHelper::routeSuccess('admin.prescriptions.index', '<strong>Success!</strong> Prescription created successfully!');
         } catch (\Exception $e) {
             return RedirectHelper::backWithInputFromException($e);

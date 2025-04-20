@@ -24,23 +24,9 @@
                         <form method="post" action="{{ route($pageHeader['store_route']) }}">
                             @csrf
                             <fieldset>
-<<<<<<< HEAD
                                
                                 <x-default.label required="true" for="doctor_id">Doctor Name</x-default.label>
                                 <select class="form-control" name="reefer_id" id="reefer_id" required>
-=======
-
-<div class="form-group">
-    <x-default.label required="true" for="reefer_id">Doctor Name</x-default.label>
-    <select class="form-control" name="reefer_id" id="reefer_id" required>
-        <option value="">--Choose--</option>
-        @foreach($reefers as $item)
-            <option value="{{ $item->id }}">{{ $item->name }}</option>
-        @endforeach
-    </select>
-    <x-default.input-error name="reefer_id"></x-default.input-error>
-</div>
->>>>>>> 77779d9c4f4c6786846a7d89cd6c9d266d35703d
 
                                     <option value="">--Choose--</option>
                                     @foreach($reefers as $item)
@@ -48,9 +34,6 @@
                                     @endforeach
                                 </select>
                                 <x-default.input-error name="doctor_id"></x-default.input-error>
-                                
-
-
 
                                 <div class="form-group">
                                     <x-default.label for="investigation">Investigation</x-default.label>

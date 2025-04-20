@@ -1,6 +1,10 @@
-@extends('layouts.admin')
+@extends('backend.layouts.master')
 
-@section('content')
+@section('title')
+    Edit {{ $pageHeader['title'] }}
+@endsection
+
+@section('admin-content')
 <div class="container mt-5">
     <h2 class="mb-4">Edit {{ $pageHeader['title'] }}</h2>
 
@@ -10,25 +14,24 @@
         @csrf
         @method('PUT')
 
-        
         <div class="mb-3">
-            <label for="doctor_id" class="form-label">Select Doctor <span class="text-danger">*</span></label>
-            <select name="doctor_id" id="doctor_id" class="form-control" required>
+            <label for="reefer_id" class="form-label">Select Doctor <span class="text-danger">*</span></label>
+            <select name="reefer_id" id="reefer_id" class="form-control" required>
                 <option value="">-- Choose Doctor --</option>
-                @foreach($doctors as $doctor)
-                    <option value="{{ $doctor->id }}" {{ $prescription->doctor_id == $doctor->id ? 'selected' : '' }}>
-                        {{ $doctor->name }}
+                @foreach($reefers as $reefer)
+                    <option value="{{ $reefer->id }}" {{ $prescription->reefer_id == $reefer->id ? 'selected' : '' }}>
+                        {{ $reefer->name }}
                     </option>
                 @endforeach
             </select>
-            @error('doctor_id')
+            @error('reefer_id')
                 <div class="text-danger">{{ $message }}</div>
             @enderror
         </div>
 
         <div class="mb-3">
-            <label for="diagnosis" class="form-label">Diagnosis <span class="text-danger">*</span></label>
-            <input type="text" name="diagnosis" id="diagnosis" value="{{ old('diagnosis', $prescription->diagnosis) }}" class="form-control" required>
+            <label for="diagnosis" class="form-label">Diagnosis</label>
+            <input type="text" name="diagnosis" id="diagnosis" class="form-control" value="{{ old('diagnosis', $prescription->diagnosis) }}">
             @error('diagnosis')
                 <div class="text-danger">{{ $message }}</div>
             @enderror
@@ -36,30 +39,42 @@
 
         <div class="mb-3">
             <label for="investigation" class="form-label">Investigation</label>
-            <input type="text" name="investigation" id="investigation" value="{{ old('investigation', $prescription->investigation) }}" class="form-control">
+            <input type="text" name="investigation" id="investigation" class="form-control" value="{{ old('investigation', $prescription->investigation) }}">
             @error('investigation')
                 <div class="text-danger">{{ $message }}</div>
             @enderror
         </div>
 
-        <div class="mb-3">
-            <label for="drugs" class="form-label">Select Drugs <span class="text-danger">*</span></label>
-            <select name="drugs[]" id="drugs" class="form-control" multiple required>
-                @foreach($drugs as $drug)
-                    <option value="{{ $drug->id }}"
-                        @if(in_array($drug->id, $prescription->drugs->pluck('id')->toArray())) selected @endif>
-                        {{ $drug->drug_name }}
-                    </option>
-                @endforeach
-            </select>
-            <small class="text-muted">Hold Ctrl (Cmd on Mac) to select multiple drugs.</small>
-            @error('drugs')
-                <div class="text-danger">{{ $message }}</div>
-            @enderror
-        </div>
+        <hr>
+        <h4>Drugs</h4>
+
+        @foreach($prescription->drugs as $index => $drug)
+            <div class="card mb-3 p-3">
+                <div class="mb-2">
+                    <label class="form-label">Drug Name</label>
+                    <input type="text" name="drug_name[]" class="form-control" value="{{ $drug->name }}">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Rule</label>
+                    <input type="text" name="drug_rule[]" class="form-control" value="{{ $drug->rule }}">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Time</label>
+                    <input type="text" name="drug_time[]" class="form-control" value="{{ $drug->time }}">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Note</label>
+                    <input type="text" name="drug_note[]" class="form-control" value="{{ $drug->note }}">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Duration</label>
+                    <input type="text" name="drug_duration[]" class="form-control" value="{{ $drug->duration }}">
+                </div>
+            </div>
+        @endforeach
 
         <button type="submit" class="btn btn-success">Update Prescription</button>
-        <a href="{{ route($pageHeader['index_route']) }}" class="btn btn-secondary ms-2">Back to List</a>
+        <a href="{{ route('admin.prescriptions.index') }}" class="btn btn-secondary">Cancel</a>
     </form>
 </div>
 @endsection

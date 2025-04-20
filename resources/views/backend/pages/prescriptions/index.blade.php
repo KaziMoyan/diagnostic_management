@@ -5,64 +5,67 @@
 @endsection
 
 @section('admin-content')
-<!-- partial -->
 <div class="main-panel">
     <div class="content-wrapper">
         <div class="row">
             <div class="col-lg-12">
-
-                <div class="d-flex justify-content-between mb-3">
-                    <h4 class="card-title">{{ $pageHeader['title'] }} List</h4>
-                    <a href="{{ route($pageHeader['create_route']) }}" class="btn btn-success">+ Add New Prescription</a>
-                </div>
-
-                @include('backend.layouts.partials.message')
-
                 <div class="card">
                     <div class="card-body">
-                        @if($prescriptions->count())
-                            <div class="table-responsive">
-                                <table class="table table-bordered table-striped">
-                                    <thead>
-                                        <tr>
-                                            <th>#</th>
-                                            <th>Doctor Name</th>
-                                            <th>Investigation</th>
-                                            <th>Diagnosis</th>
-                                            <th>Status</th>
-                                            <th>Created At</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach($prescriptions as $key => $prescription)
-                                            <tr>
-                                                <td>{{ $key + 1 }}</td>
-                                                <td>{{ $prescription->doctor?->name ?? 'N/A' }}</td>
-                                                <td>{{ $prescription->investigation }}</td>
-                                                <td>{{ $prescription->diagnosis }}</td>
-                                                <td>
-                                                    <span class="badge bg-success">{{ ucfirst($prescription->status) }}</span>
-                                                </td>
-                                                <td>{{ $prescription->created_at->format('d M Y') }}</td>
-                                                <td>
-                                                    <a href="{{ route('admin.prescriptions.show', $prescription->id) }}" class="btn btn-info btn-sm">View</a>
-                                                    <a href="{{ route('admin.prescriptions.edit', $prescription->id) }}" class="btn btn-warning btn-sm">Edit</a>
-                                                   
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                        @else
-                            <p class="text-muted">No prescriptions found.</p>
-                        @endif
+                        <h4 class="card-title">All {{ $pageHeader['title'] }}</h4>
+                        @include('backend.layouts.partials.message')
+
+                        <div class="mb-3 text-end">
+                            <a href="{{ route($pageHeader['create_route']) }}" class="btn btn-primary">+ Add New</a>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Doctor</th>
+                                        <th>Investigation</th>
+                                        <th>Diagnosis</th>
+                                        <th>Created At</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse($prescriptions as $index => $prescription)
+    <tr>
+        <td>{{ $index + 1 }}</td>
+        <td>{{ $prescription->doctor->name ?? 'N/A' }}</td>
+        <td>{{ !empty($prescription->investigation) ? Str::limit($prescription->investigation, 30) : 'N/A' }}</td>
+        <td>{{ !empty($prescription->diagnosis) ? Str::limit($prescription->diagnosis, 30) : 'N/A' }}</td>
+        <td>{{ $prescription->created_at->format('d M Y') }}</td>
+        <td>
+            <a href="{{ route($pageHeader['show_route'], $prescription->id) }}" class="btn btn-info btn-sm">View</a>
+            <a href="{{ route($pageHeader['edit_route'], $prescription->id) }}" class="btn btn-warning btn-sm">Edit</a>
+            <form action="{{ route($pageHeader['delete_route'], $prescription->id) }}" method="POST" style="display:inline;">
+                @csrf
+                @method('DELETE')
+                <button class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
+            </form>
+        </td>
+    </tr>
+@empty
+    <tr>
+        <td colspan="6" class="text-center">No prescriptions found.</td>
+    </tr>
+@endforelse
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {{-- Pagination --}}
+                        <div class="mt-3">
+                            {{ $prescriptions->links() }}
+                        </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
-</div>
+</div>    
 @endsection
