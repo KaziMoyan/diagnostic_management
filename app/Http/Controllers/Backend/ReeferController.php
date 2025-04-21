@@ -81,6 +81,7 @@ class ReeferController extends Controller
         try {
             $row = new Reefer();
             $row->branch_id = auth()->user()->branch_id;
+            $row->admin_id = auth()->user()->id;
             $row->name = $request->name;
             $row->phone = $request->phone;
             $row->designation = $request->designation;
