@@ -54,12 +54,22 @@
                                                value="{{ $edited['phone_two'] ?? '' }}"
                                                class="form-control">
                                     </div>
-
                                     <div class="form-group">
                                         <label for="address">Address</label>
                                         <textarea name="address" id="address"
                                                   class="form-control">{{ $edited['address'] ?? '' }}</textarea>
                                     </div>
+
+                                    <div class="form-group">
+                                        <label for="purchase_category">Purchase Category</label>
+                                        <select name="purchase_category" id="purchase_category" class="form-control">
+                                            <option value="">Choose</option>
+                                            @foreach(\App\Models\CostCategory::where('branch_id',auth()->user()->branch_id)->get() as $item)
+                                                <option value="{{ $item->id }}" @selected(old('purchase_category', $edited['purchase_category'] ?? '') == $item->id)>{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
                                     <div class="form-group">
                                         <label for="footer_invoice">Footer Invoice</label>
                                         <textarea name="footer_invoice" id="footer_invoice"

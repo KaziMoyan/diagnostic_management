@@ -189,7 +189,7 @@
 @endif
 
 
-            
+
 
 
             {{--   Category's   --}}
@@ -223,7 +223,7 @@
                     </div>
                 </li>
             @endif
-            
+
 
 
 
@@ -649,6 +649,38 @@
                                 <li class="sub-nav-item">
                                     <a class="sub-nav-link"
                                        href="{{ route('admin.purchases.index') }}">{{ __('language.list') }}</a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+ {{--   Earn's   --}}
+            @if ( $userGuard->can('earns.index') || $userGuard->can('earns.create') || $userGuard->can('earns.edit') || $userGuard->can('earns.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.earns.create') || Route::is('admin.earns.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarEarn" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarEarn">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text">Earn</span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.earns.create') || Route::is('admin.earns.index') ? 'active' : 'collapse' }}"
+                        id="sidebarEarn">
+                        <ul class="nav sub-navbar-nav">
+                            @if ($userGuard->can('earns.create'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.earns.create') }}">{{ __('language.create') }}</a>
+                                </li>
+                            @endif
+                            @if ($userGuard->can('earns.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.earns.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>

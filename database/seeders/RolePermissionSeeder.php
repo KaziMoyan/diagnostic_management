@@ -268,6 +268,17 @@ class RolePermissionSeeder extends Seeder
                 ]
             ],
 
+            //            earns
+            [
+                'group_name' => 'earns',
+                'permissions' => [
+                    'earns.index',
+                    'earns.create',
+                    'earns.edit',
+                    'earns.delete',
+                ]
+            ],
+
 
 
  //            labs

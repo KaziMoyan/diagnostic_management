@@ -75,7 +75,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <h4 class="card-title bg-info p-1 mt-3 mb-3">Test's</h4>
+                                    <h4 class="card-title bg-info p-1 mt-3 mb-3">Advise</h4>
                                     <div class="row">
                                         <div class="col-md-8">
                                             <div class="form-group">
@@ -103,7 +103,7 @@
 
                                     </div>
                                     {{--                            Invoice --}}
-                                    <h4 class="card-title bg-info p-1 mt-3 mb-3">Test's</h4>
+                                    <h4 class="card-title bg-info p-1 mt-3 mb-3">More</h4>
                                     <x-default.input-error name="doctor_id"></x-default.input-error>
 
                                     <div class="form-group">

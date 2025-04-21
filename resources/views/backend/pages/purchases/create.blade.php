@@ -22,11 +22,11 @@
                                     <div id="step1-items">
                                         <div class="row item-row">
                                             <div class="form-group col-md-4">
-                                                <label>Supplier</label>
+                                                <label>Purchase</label>
                                                 <select class="form-control supplier">
                                                     <option value="">--Choose--</option>
-                                                    @foreach($items as $supplier)
-                                                        <option value="{{ $supplier->id }}">{{ $supplier->name }}</option>
+                                                    @foreach($items as $item)
+                                                        <option value="{{ $item->id }}">{{ $item->name }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>

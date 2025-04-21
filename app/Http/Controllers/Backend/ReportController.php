@@ -309,7 +309,7 @@ class ReportController extends Controller
             $totalPerDate = $group->sum('amount'); // Calculate total per date
             $groupedByCategory = $group->groupBy('cost_category_id')->map(function ($categoryGroup) {
                 return [
-                    'category_name' => optional($categoryGroup->first()->costCategory)->name ?? 'Unknown',
+                    'category_name' => optional($categoryGroup->first()->costCategory)->name ?? 'PC',
                     'total_amount' => $categoryGroup->sum('amount'),
                     'data' => $categoryGroup,
                 ];
@@ -361,7 +361,7 @@ class ReportController extends Controller
             : $costs
         )->groupBy('cost_category_id')->map(function ($categoryGroup) {
             return [
-                'category_name' => optional($categoryGroup->first()->costCategory)->name ?? 'Unknown',
+                'category_name' => optional($categoryGroup->first()->costCategory)->name ?? 'PC',
                 'total_amount' => $categoryGroup->sum('amount'),
                 'data' => $categoryGroup,
             ];

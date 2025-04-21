@@ -11,6 +11,7 @@ use App\Http\Controllers\Backend\CostController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\DoctorRoomController;
 use App\Http\Controllers\Backend\DoctorSerialController;
+use App\Http\Controllers\Backend\EarnController;
 use App\Http\Controllers\Backend\EmployeeController;
 use App\Http\Controllers\Backend\InvoiceController;
 use App\Http\Controllers\Backend\InvoiceListController;
@@ -111,6 +112,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::post('admin/employees/salary/{id}',[EmployeeController::class,'salary'])->name('employees.salary');
     Route::resource('cost-categories',CostCategoryController::class, ['names' => 'cost_categories']);
     Route::resource('costs', CostController::class, ['names' => 'costs']);
+    Route::resource('earns', EarnController::class, ['names' => 'earns']);
     Route::resource('items', ItemController::class, ['names' => 'items']);
     Route::resource('purchases', PurchaseController::class, ['names' => 'purchases']);
     Route::resource('purchase_items', PurchaseItemController::class, ['names' => 'purchase_items']);

@@ -105,7 +105,7 @@ class PrescriptionController extends Controller
             $row->invoice_number = self::generateInvoiceNumber();
             $row->discount_by = auth()->user()->name;
             $row->total_amount = $discountedAmount;
-            $row->discount_amount = $request->discount;
+            $row->discount_amount = $discountOnlyTotal;
                 $row->refer_fee_total = self::refferAmount($request->doctor, ($discountedAmount + $discountOnlyTotal), $discountOnlyTotal);
                 $row->refer_fee_total_agent = 0.00;
             $row->delivery_at = Carbon::now('Asia/Dhaka');
