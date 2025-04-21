@@ -303,7 +303,7 @@ class InvoiceController extends Controller
                 'products' => 'required|array',
                 'products.*.product_id' => 'required|integer',
                 'products.*.price' => 'required|numeric',
-                'products.*.ref_amount' => 'required|numeric',
+//                'products.*.ref_amount' => 'required|numeric',
             ];
             $request->validate($rules);
             \DB::transaction(function () use ($rules, $request, $id) {
@@ -345,7 +345,7 @@ class InvoiceController extends Controller
                         ],
                         [
                             'price' => $product['price'],
-                            'refer_fee' => $product['ref_amount'],
+                            'refer_fee' => 0.00,
                         ]
                     );
                 }

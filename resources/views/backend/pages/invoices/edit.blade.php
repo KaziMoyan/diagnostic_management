@@ -501,7 +501,7 @@
                     refer_fee_total: parseFloat($("#final-refer").text()) || 0,
                 };
 
-                if (!products.length || !customerDetails.patient_name || !customerDetails.patient_phone) {
+                if (!products.length || !customerDetails.patient_name ) {
                     alert("Please ensure all required fields are filled out.");
                     return;
                 }

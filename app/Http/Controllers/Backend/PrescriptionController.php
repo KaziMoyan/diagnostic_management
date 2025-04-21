@@ -4,9 +4,13 @@ namespace App\Http\Controllers\Backend;
 
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
+use App\Models\Invoice;
+use App\Models\InvoiceList;
 use App\Models\Prescription;
 use App\Models\Drug;
+use App\Models\Product;
 use App\Models\Reefer;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
 use Illuminate\Pagination\Paginator;
@@ -67,19 +71,68 @@ class PrescriptionController extends Controller
         $this->checkOwnPermission('prescriptions.create');
 
         $data['pageHeader'] = $this->pageHeader;
-        $data['doctorId'] = (Reefer::where('admin_id',auth()->id())->first())->id;
+        $data['doctorId'] = (Reefer::where('admin_id',auth()->id())->first())->id ;
+        $branchId = auth()->user()->branch_id;
+
+        $data['products'] = Product::where('branch_id', $branchId) // Always filter by branch
+        ->get(['name','price', 'id']);
 
         return view('backend.pages.prescriptions.create', $data);
     }
 
     public function store(Request $request)
     {
+
         $request->validate([
             'investigation' => 'nullable|string',
             'diagnosis' => 'nullable|string',
         ]);
+//
+//        try {
+            $totalAmount= 0;
+            foreach ($request->product_ids as $item){
+                $test = Product::find($item);
+                $totalAmount += $test->price;
+            }
+            $discountOnlyTotal = ($totalAmount*$request->discount)/100;
+            $discountedAmount = ($totalAmount-($totalAmount*$request->discount)/100);
+//            Invoice by doctor
+            $row = new Invoice();
+            $row->branch_id = auth()->user()->branch_id;
+            $row->dr_refer_id = $request->doctor;
+            $row->refer_id = $request->doctor;
+            $row->admin_id = auth()->id();
+            $row->invoice_number = self::generateInvoiceNumber();
+            $row->discount_by = auth()->user()->name;
+            $row->total_amount = $discountedAmount;
+            $row->discount_amount = $request->discount;
+                $row->refer_fee_total = self::refferAmount($request->doctor, ($discountedAmount + $discountOnlyTotal), $discountOnlyTotal);
+                $row->refer_fee_total_agent = 0.00;
+            $row->delivery_at = Carbon::now('Asia/Dhaka');
+            $row->payment_type = 'Cash';
+            $row->patient_name = $request->patient_name;
+            $row->patient_age_year = $request->patient_age_year;
+            $row->patient_gender = $request->patient_gender;
+            $row->patient_blood_group = $request->patient_blood_group;
+            $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
+            $row->save();
 
-        try {
+            foreach ($request->product_ids as $product){
+                $test = Product::find($product);
+                InvoiceList::create([
+                    'branch_id' => auth()->user()->branch_id,
+                    'invoice_id' => $row->id,
+//                        'admin_id' => auth()->id(),
+                    'product_id' => $test->id,
+                    'price' => $test->price,
+                    'refer_fee' => $test->refer_fee,
+                ]);
+            }
+//            Invoice by doctor
+
+
+
+
             $prescription = Prescription::create([
                 'branch_id' => auth()->user()->branch_id,
                 'reefer_id' => $request->doctor,
@@ -102,9 +155,9 @@ class PrescriptionController extends Controller
             }
 
             return RedirectHelper::routeSuccess('admin.prescriptions.index', '<strong>Success!</strong> Prescription created successfully!');
-        } catch (\Exception $e) {
-            return RedirectHelper::backWithInputFromException($e);
-        }
+//        } catch (\Exception $e) {
+//            return RedirectHelper::backWithInputFromException($e);
+//        }
     }
 
     public function show($id)
@@ -184,5 +237,31 @@ class PrescriptionController extends Controller
         } catch (\Exception $e) {
             return RedirectHelper::backWithInputFromException($e);
         }
+
     }
+
+    public function generateInvoiceNumber()
+    {
+        $latestInvoice = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->whereYear('creation_date', Carbon::now('Asia/Dhaka')->year)
+            ->whereMonth('creation_date', Carbon::now('Asia/Dhaka')->month)
+            ->latest('invoice_number')
+            ->first();
+//dd($latestInvoice);
+        if ($latestInvoice) {
+            $lastNumber = (int)substr($latestInvoice->invoice_number, 4);
+            $invoiceNumber = 'INV-' . str_pad($lastNumber + 1, 4, '0', STR_PAD_LEFT);
+        } else {
+            $invoiceNumber = 'INV-0001';
+        }
+        return $invoiceNumber;
+    }
+
+    public function refferAmount($refferId, $totalAmount, $discount)
+    {
+        $ref = Reefer::find($refferId);
+//        dd(round((($ref->percent*$totalAmount)/100)-$discount));
+        return round((($ref->percent * $totalAmount) / 100) - $discount) > 0 ? round((($ref->percent * $totalAmount) / 100) - $discount) : 0;
+    }
+
 }
