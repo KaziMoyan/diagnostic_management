@@ -120,9 +120,7 @@ class AdminController extends Controller
                     }
                 }
                 }
-                $ref = Reefer::find($request->reefer_id);
-                $ref->admin_id = $user->id;
-                $ref->save();
+
 
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Admin Created Successfully');
 
@@ -227,9 +225,15 @@ class AdminController extends Controller
                     }
 
                     if ($user->save()) {
-                        $ref = Reefer::find($request->reefer_id);
-                        $ref->admin_id = $user->id;
-                        $ref->save();
+                        if($ref = Reefer::find($request->reefer_id)){
+                            $ref->admin_id = $user->id;
+                            $ref->save();
+                        }else{
+                            $ref = Reefer::find($request->reefer_id);
+                            $ref->admin_id = $user->id;
+                            $ref->save();
+                        }
+
                         return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Admin Created Successfully');
 
                     } else {
