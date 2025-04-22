@@ -77,6 +77,25 @@ class InvoiceController extends Controller
         if ($request->filled('invoice_number')) {
             $query->where('invoice_number', $request->invoice_number);
         }
+        if ($request->has('due')) {
+            if ($request->due === 'yes') {
+                // Only show invoices with due amount
+                $query->whereRaw('total_amount > (
+                    SELECT COALESCE(SUM(paid_amount), 0)
+                    FROM invoice_payments
+                    WHERE invoice_payments.invoice_id = invoices.id
+                )');
+            } elseif ($request->due === 'no') {
+                // Only show fully paid invoices
+                $query->whereRaw('total_amount <= (
+                    SELECT COALESCE(SUM(paid_amount), 0)
+                    FROM invoice_payments
+                    WHERE invoice_payments.invoice_id = invoices.id
+                )');
+            }
+        }
+        
+
 
         // Clone the query before executing
         $queryTotal = clone $query;

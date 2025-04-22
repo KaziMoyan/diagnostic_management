@@ -24,17 +24,28 @@
                             </p>
                             <form action="{{ route('admin.invoices.index') }}" method="GET" class="mb-4">
                                 <div class="row">
-                                    <div class="col-md-3">
+                                    <div class="col-md-2">
                                         <label for="start_date">Start Date:</label>
                                         <input type="date" name="start_date" id="start_date" class="form-control"
                                                value="{{ request('start_date') }}">
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-2">
                                         <label for="end_date">End Date:</label>
                                         <input type="date" name="end_date" id="end_date" class="form-control"
                                                value="{{ request('end_date') }}">
                                     </div>
-                                    <div class="col-md-3">
+
+                                    <div class="col-md-2"> 
+                                        <label for="due_filter" class="form-label">Due:</label>
+                                        <select name="due" id="due_filter" class="form-control form-control-sm" onchange="this.form.submit()">
+                                            <option value="">Select</option>
+                                            <option value="yes" {{ request('due') == 'yes' ? 'selected' : '' }}>Yes</option>
+                                            <option value="no" {{ request('due') == 'no' ? 'selected' : '' }}>No</option>
+                                        </select>                                        
+                                    </div>
+                                    
+                                    
+                                    <div class="col-md-2">
                                         <label for="end_date">Invoice:</label>
                                         <input type="text" name="invoice_number" id="invoice_number"
                                                class="form-control"
@@ -182,5 +193,24 @@
 @endsection
 
 @push('scripts')
+<script>
+    document.getElementById('due_filter').addEventListener('change', function() {
+        const dueValue = this.value;
+        const currentUrl = new URL(window.location.href);
 
+        // Update the URL with the new 'due' query parameter
+        currentUrl.searchParams.set('due', dueValue);
+
+        // Redirect to the updated URL
+        window.location.href = currentUrl.toString();
+    });
+</script>
+<script>
+    document.getElementById('dueToggle').addEventListener('change', function () {
+        const value = this.value;
+        document.getElementById('normalTable').style.display = value === 'due' ? 'none' : '';
+        document.getElementById('dueTable').style.display = value === 'due' ? '' : 'none';
+    });
+</script>
 @endpush
+
