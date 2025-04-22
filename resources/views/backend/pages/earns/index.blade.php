@@ -73,5 +73,29 @@
 @endsection
 
 @push('scripts')
-
+<script>
+    function dataDelete(id, baseUrl) {
+        if (confirm("Are you sure you want to delete this record?")) {
+            $.ajax({
+                url: baseUrl + '/' + id,
+                type: 'DELETE',
+                data: {
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function (response) {
+                    if (response.status === 200) {
+                        $('#table-data' + id).remove();
+                        alert('Deleted successfully!');
+                    } else {
+                        alert('Delete failed. Please try again.');
+                    }
+                },
+                error: function () {
+                    alert('Something went wrong!');
+                }
+            });
+        }
+    }
+</script>
 @endpush
+

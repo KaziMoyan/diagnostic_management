@@ -120,17 +120,19 @@ class EarnController extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
-    {
-        $this->checkOwnPermission('earns.edit');
-        $data['pageHeader'] = $this->pageHeader;
-        if($data['edited'] = Earn::where('branch_id', auth()->user()->branch_id)
-            ->find($id)) {
+    public function edit($id) 
+{
+    $this->checkOwnPermission('earns.edit');
+
+    $data['pageHeader'] = $this->pageHeader;
+
+    if ($data['data'] = Earn::where('branch_id', auth()->user()->branch_id)->find($id)) {
         return view('backend.pages.earns.edit', $data);
-        }else{
-            return RedirectHelper::backWithInputFromException();
-        }
+    } else {
+        return RedirectHelper::backWithInputFromException();
     }
+}
+
 
     /**
      * Update the specified resource in storage.
@@ -142,30 +144,33 @@ class EarnController extends Controller
     public function update(Request $request, $id)
     {
         $this->checkOwnPermission('earns.edit');
-            $request->validate([
-                'name' => 'required|max:200',
-            ]);
-            try {
-                if($row = Earn::where('branch_id', auth()->user()->branch_id)
-                    ->find($id)){
+        $request->validate([
+            'name' => 'required|max:200',
+            'type' => 'required|max:200',
+            'amount' => 'required|numeric',
+            'date' => 'required|date',
+        ]);
+    
+        try {
+            $row = Earn::where('branch_id', auth()->user()->branch_id)->find($id);
+            if ($row) {
                 $row->name = $request->name;
-                    $row->room_no = $request->room_no;
-                    $row->room_name = $request->room_name;
-                    if ($row->save()) {
-                    return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Earn Created Successfully');
-
+                $row->type = $request->type;
+                $row->amount = $request->amount;
+                $row->note = $request->note;
+                $row->date = $request->date;
+    
+                if ($row->save()) {
+                    return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Earn updated successfully.');
                 } else {
                     return RedirectHelper::backWithInput();
                 }
-                }else{
-                    return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
-
-                }
-            } catch (QueryException $e) {
-                return $e;
-                return RedirectHelper::backWithInputFromException();
+            } else {
+                return RedirectHelper::routeError($this->index_route, '<strong>Sorry!!!</strong> Data not found.');
             }
-
+        } catch (QueryException $e) {
+            return RedirectHelper::backWithInputFromException($e);
+        }
     }
 
     /**
@@ -174,19 +179,33 @@ class EarnController extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public
-    function destroy($id)
-    {
-        $this->checkOwnPermission('earns.delete');
-        $deleteData = Earn::where('branch_id', auth()->user()->branch_id)
-            ->find($id);
+    public function destroy($id)
+{
+    $this->checkOwnPermission('earns.delete');
 
-        if (!is_null($deleteData)) {
-            if ($deleteData->delete()) {
-                return response()->json(['status' => 200]);
-            } else {
-                return response()->json(['status' => 422]);
-            }
+    $deleteData = Earn::where('branch_id', auth()->user()->branch_id)->find($id);
+
+    if ($deleteData) {
+        if ($deleteData->delete()) {
+            return response()->json([
+                'status' => 200,
+                'success' => true,
+                'message' => 'Data deleted successfully.'
+            ]);
+        } else {
+            return response()->json([
+                'status' => 422,
+                'success' => false,
+                'message' => 'Failed to delete the data.'
+            ]);
         }
+    } else {
+        return response()->json([
+            'status' => 404,
+            'success' => false,
+            'message' => 'Data not found.'
+        ]);
     }
+}
+
 }
