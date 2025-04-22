@@ -4,7 +4,7 @@
 <header class="topbar">
     <div class="container-fluid">
         <div class="navbar-header">
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-5">
                 <!-- Menu Toggle Button -->
                 <div class="topbar-item">
                     <button type="button" class="button-toggle-menu topbar-button">
@@ -13,12 +13,15 @@
                 </div>
 
                 <!-- App Search-->
-                <form class="app-search d-none d-md-block me-auto">
+                {{-- <form class="app-search d-none d-md-block me-auto">
                     <div class="position-relative">
                         <input type="search" class="form-control" placeholder="Search..." autocomplete="off" value="">
                         <iconify-icon icon="solar:magnifer-broken" class="search-widget-icon"></iconify-icon>
                     </div>
-                </form>
+                    
+                </form> --}}
+
+
                 @if ( $userGuard->can('invoices.index') || $userGuard->can('invoices.create') || $userGuard->can('invoices.edit') || $userGuard->can('invoices.delete'))
                 <a href="{{ route('admin.invoices.create') }}" class="btn btn-info"> Invoice Creation </a>
                 <a href="{{ route('admin.invoices.index') }}" class="btn btn-success"> Invoice List </a>

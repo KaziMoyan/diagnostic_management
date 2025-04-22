@@ -116,6 +116,14 @@
                 }
             });
 
+            // Calculate due amount automatically
+            $("#paid_amount, #total_cost").on("input", function () {
+                let total = parseFloat($("#total_cost").val()) || 0;
+                let paid = parseFloat($("#paid_amount").val()) || 0;
+                let due = total - paid;
+                $("#due_amount").val(due.toFixed(2));
+            });
+
             // Submit form data
             $("#submit-form").click(function () {
                 items = []; // Reset items array
@@ -158,6 +166,6 @@
                 });
             });
         });
-
     </script>
 @endpush
+
