@@ -79,7 +79,7 @@ class PurchaseController extends Controller
      */
     public function store(Request $request)
     {
-//        return $request['items'];
+        //return $request;
         $branchId = auth()->user()->branch_id;
         $this->checkOwnPermission('purchases.create');
         $rules = [
@@ -105,6 +105,7 @@ class PurchaseController extends Controller
             foreach ($request['items'] as $item) {
                 PurchaseItem::create([
                     'branch_id' => $branchId,
+                    'item_id' => $request['item_id'],
                     'supplier_id' => $request['supplier_id'],
                     'purchase_id' => $purchase->id,
                     'quantity' => $item['quantity'],

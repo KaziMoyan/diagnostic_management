@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('purchase_items', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('branch_id');
+            $table->unsignedBigInteger('item_id');
             $table->unsignedBigInteger('supplier_id');
             $table->unsignedBigInteger('purchase_id');
             $table->integer('quantity');

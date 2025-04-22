@@ -22,8 +22,8 @@
                                     <div id="step1-items">
                                         <div class="row item-row">
                                             <div class="form-group col-md-4">
-                                                <label>Purchase</label>
-                                                <select class="form-control supplier">
+                                                <label>Item Name </label>
+                                                <select id="item_id" class="form-control item">
                                                     <option value="">--Choose--</option>
                                                     @foreach($items as $item)
                                                         <option value="{{ $item->id }}">{{ $item->name }}</option>
@@ -130,7 +130,9 @@
 
                 $(".item-row").each(function () {
                     let item = {
-                        supplier_id: $(this).find(".supplier").val(),
+                        //supplier_id: $(this).find(".supplier").val(),
+                        
+                        item_id: $(this).find(".item").val(),
                         quantity: $(this).find(".quantity").val(),
                         unit_price: $(this).find(".unit_price").val(),
                         discount_amount: $(this).find(".discount_amount").val(),
@@ -141,7 +143,8 @@
 
                 let data = {
                     items: items,
-                    supplier_id: $("#supplier_id").val(),
+                   // supplier_id: $("#supplier_id").val(),
+                    item_id: $("#item_id").val(),
                     purchase_date: $("#purchase_date").val(),
                     total_cost: $("#total_cost").val(),
                     paid_amount: $("#paid_amount").val(),

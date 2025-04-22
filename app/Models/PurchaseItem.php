@@ -11,6 +11,7 @@ class PurchaseItem extends Model
 
     protected $fillable = [
         'branch_id',
+        'item_id',
         'supplier_id',
         'purchase_id',
         'quantity',
