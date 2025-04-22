@@ -25,6 +25,7 @@
                 <thead>
                 <tr>
                     <th>#</th>
+                    <th>Item Name</th>
                     <th>Supplier</th>
                     <th>Quantity</th>
                     <th>Unit Price</th>
@@ -36,6 +37,7 @@
                 @foreach($purchase->purchaseItems as $item)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
+                        <td>{{ $item->item->name }}</td>
                         <td>{{ $item->supplier->name }}</td>
                         <td>{{ $item->quantity }}</td>
                         <td>${{ number_format($item->unit_price, 2) }}</td>

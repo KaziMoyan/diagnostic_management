@@ -79,7 +79,7 @@ class PurchaseController extends Controller
      */
     public function store(Request $request)
     {
-        //return $request;
+//        return $request;
         $branchId = auth()->user()->branch_id;
         $this->checkOwnPermission('purchases.create');
         $rules = [
@@ -105,7 +105,7 @@ class PurchaseController extends Controller
             foreach ($request['items'] as $item) {
                 PurchaseItem::create([
                     'branch_id' => $branchId,
-                    'item_id' => $request['item_id'],
+                    'item_id' => $item['item_id'],
                     'supplier_id' => $request['supplier_id'],
                     'purchase_id' => $purchase->id,
                     'quantity' => $item['quantity'],
@@ -147,7 +147,7 @@ class PurchaseController extends Controller
     {
         $this->checkOwnPermission('purchases.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['purchase'] = Purchase::with('supplier', 'purchaseItems')->findOrFail($id);
+        $data['purchase'] = Purchase::with('supplier', 'purchaseItems','item')->findOrFail($id);
 
         return view('backend.pages.purchases.show', $data);
     }

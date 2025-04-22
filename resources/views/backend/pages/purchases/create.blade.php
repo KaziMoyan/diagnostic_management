@@ -130,21 +130,18 @@
 
                 $(".item-row").each(function () {
                     let item = {
-                        //supplier_id: $(this).find(".supplier").val(),
-                        
                         item_id: $(this).find(".item").val(),
                         quantity: $(this).find(".quantity").val(),
                         unit_price: $(this).find(".unit_price").val(),
                         discount_amount: $(this).find(".discount_amount").val(),
                         expiry_date: $(this).find(".expiry_date").val(),
                     };
-                    if (item.supplier_id) items.push(item);
+                    if (item.item_id) items.push(item);
                 });
 
                 let data = {
                     items: items,
-                   // supplier_id: $("#supplier_id").val(),
-                    item_id: $("#item_id").val(),
+                    supplier_id: $("#supplier_id").val(),
                     purchase_date: $("#purchase_date").val(),
                     total_cost: $("#total_cost").val(),
                     paid_amount: $("#paid_amount").val(),

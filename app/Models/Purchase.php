@@ -18,5 +18,8 @@ class Purchase extends Model
     public function purchaseItems() {
         return $this->hasMany(PurchaseItem::class);
     }
+    public function item() {
+        return $this->belongsTo(Item::class);
+    }
     public static $purchaseStatusArray = ['Pending', 'Partially Paid', 'Paid'];
 }
