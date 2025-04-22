@@ -115,7 +115,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('earns', EarnController::class, ['names' => 'earns']);
     Route::resource('items', ItemController::class, ['names' => 'items']);
     Route::resource('purchases', PurchaseController::class, ['names' => 'purchases']);
-    Route::get('/purchases/items', [PurchaseController::class, 'items'])->name('purchases.items');
+        Route::get('/purchases/items/data', [PurchaseController::class, 'items'])->name('items.purchases');
     Route::resource('purchase_items', PurchaseItemController::class, ['names' => 'purchase_items']);
     Route::resource('payments', PaymentController::class, ['names' => 'payments']);
     Route::resource('suppliers', SupplierController::class, ['names' => 'suppliers']);

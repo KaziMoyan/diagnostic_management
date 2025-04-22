@@ -654,7 +654,7 @@
                                 @if ($userGuard->can('purchases.index'))
                                 <li class="sub-nav-item">
                                     <a class="sub-nav-link"
-                                       href="{{ route('admin.purchases.items') }}">My items</a>
+                                       href="{{ route('admin.items.purchases') }}">My items</a>
                                 </li>
                             @endif
                         </ul>
