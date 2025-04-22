@@ -244,12 +244,11 @@ class PurchaseController extends Controller
      */
     public function items()
     {
-        dd(true);
-//        $this->checkOwnPermission('purchases.index');
-//        $data['pageHeader'] = $this->pageHeader;
-//        $data['datas'] = PurchaseItem::with('item','purchase')->where('branch_id', auth()->user()->branch_id)
-//            ->latest()->paginate(10);
-//        return view('backend.pages.purchases.items', $data);
+        $this->checkOwnPermission('purchases.index');
+        $data['pageHeader'] = $this->pageHeader;
+        $data['datas'] = PurchaseItem::with('item','purchase')->where('branch_id', auth()->user()->branch_id)
+            ->latest()->paginate(10);
+        return view('backend.pages.purchases.items', $data);
     }
 
 }
