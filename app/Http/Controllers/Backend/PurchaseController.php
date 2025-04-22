@@ -162,14 +162,19 @@ class PurchaseController extends Controller
     {
         $this->checkOwnPermission('purchases.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if ($data['edited'] = Purchase::where('branch_id', auth()->user()->branch_id)
-            ->find($id)) {
-            $data['suppliers'] = Supplier::all();
-            return view('backend.pages.purchases.edit', $data);
-        } else {
-            return RedirectHelper::backWithInputFromException();
-        }
+    
+        // Retrieve the purchase and associated items
+        $data['purchase'] = Purchase::with('purchaseItems.item', 'supplier')
+            ->where('branch_id', auth()->user()->branch_id)
+            ->findOrFail($id);
+    
+        // Get all available items and suppliers for the form
+        $data['items'] = Item::where('branch_id', auth()->user()->branch_id)->get();
+        $data['suppliers'] = Supplier::where('branch_id', auth()->user()->branch_id)->get();
+    
+        return view('backend.pages.purchases.edit', $data);
     }
+
 
     /**
      * Update the specified resource in storage.
@@ -181,38 +186,59 @@ class PurchaseController extends Controller
     public function update(Request $request, $id)
     {
         $this->checkOwnPermission('purchases.edit');
-        $request->validate([
-            'supplier_id' => 'required|exists:suppliers,id',
+        $rules = [
+            'supplier_id' => 'required',
             'purchase_date' => 'required|date',
             'total_cost' => 'required|numeric|min:0',
             'paid_amount' => 'required|numeric|min:0',
-            'notes' => 'nullable|string'
-        ]);
+            'due_amount' => 'required|numeric|min:0',
+            'items' => 'required|array|min:1',
+        ];
+        $request->validate($rules);
+    
         try {
-            if ($row = Purchase::where('branch_id', auth()->user()->branch_id)
-                ->find($id)) {
-                $due_amount = $request->total_cost - $request->paid_amount;
-                $row->supplier_id = $request->supplier_id;
-                $row->purchase_date = $request->purchase_date;
-                $row->total_cost = $request->total_cost;
-                $row->paid_amount = $request->paid_amount;
-                $row->due_amount = $due_amount;
-                $row->notes = $request->notes;
-                if ($row->save()) {
-                    return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Purchase Created Successfully');
-
-                } else {
-                    return RedirectHelper::backWithInput();
-                }
-            } else {
-                return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
-
+            // Retrieve the existing purchase
+            $purchase = Purchase::findOrFail($id);
+    
+            // Update the purchase details
+            $purchase->update([
+                'supplier_id' => $request['supplier_id'],
+                'purchase_date' => $request['purchase_date'],
+                'total_cost' => $request['total_cost'],
+                'paid_amount' => $request['paid_amount'],
+                'due_amount' => $request['due_amount'],
+            ]);
+    
+            // Update the items associated with this purchase
+            foreach ($request['items'] as $item) {
+                PurchaseItem::updateOrCreate(
+                    ['purchase_id' => $purchase->id, 'item_id' => $item['item_id']],
+                    [
+                        'branch_id' => auth()->user()->branch_id,
+                        'quantity' => $item['quantity'],
+                        'unit_price' => $item['unit_price'],
+                        'discount_amount' => $item['discount_amount'],
+                        'total_amount' => ($item['unit_price'] * $item['quantity']),
+                        'expiry_date' => $item['expiry_date'],
+                    ]
+                );
             }
+    
+            // Optionally update the cost (if needed)
+            $cost = Cost::where('purchase_id', $id)->first();
+            if ($cost) {
+                $cost->update([
+                    'amount' => $request['paid_amount'],
+                    'cost_category_id' => Setting::get('purchase_category'),
+                    'reason' => 'Purchase',
+                    'creation_date' => $request->date ?? Carbon::now('Asia/Dhaka')->format('Y-m-d'),
+                ]);
+            }
+    
+            return RedirectHelper::routeSuccess($this->index_route, '<strong>Success!</strong> Purchase Updated Successfully');
         } catch (QueryException $e) {
-            return $e;
             return RedirectHelper::backWithInputFromException();
         }
-
     }
 
     /**
@@ -221,19 +247,22 @@ class PurchaseController extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public
-    function destroy($id)
+    public function destroy($id)
     {
         $this->checkOwnPermission('purchases.delete');
-        $deleteData = Purchase::where('branch_id', auth()->user()->branch_id)
-            ->find($id);
-
-        if (!is_null($deleteData)) {
-            if ($deleteData->delete()) {
-                return response()->json(['status' => 200]);
-            } else {
-                return response()->json(['status' => 422]);
-            }
+        try {
+            // Retrieve the purchase
+            $purchase = Purchase::findOrFail($id);
+    
+            // Delete associated items first
+            $purchase->purchaseItems()->delete();
+    
+            // Delete the purchase record
+            $purchase->delete();
+    
+            return RedirectHelper::routeSuccess($this->index_route, '<strong>Success!</strong> Purchase Deleted Successfully');
+        } catch (QueryException $e) {
+            return RedirectHelper::backWithInputFromException();
         }
     }
 
