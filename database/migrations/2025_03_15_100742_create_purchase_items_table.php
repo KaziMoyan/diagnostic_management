@@ -17,6 +17,7 @@ return new class extends Migration
             $table->unsignedBigInteger('supplier_id');
             $table->unsignedBigInteger('purchase_id');
             $table->integer('quantity');
+            $table->integer('quantity_spend')->default(0);
             $table->decimal('unit_price', 10, 2);
             $table->decimal('discount_amount', 10, 2);
             $table->decimal('total_amount', 10, 2);

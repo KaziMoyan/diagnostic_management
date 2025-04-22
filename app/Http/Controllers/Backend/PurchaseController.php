@@ -235,4 +235,20 @@ class PurchaseController extends Controller
             }
         }
     }
+
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function items()
+    {
+        $this->checkOwnPermission('purchases.index');
+        $data['pageHeader'] = $this->pageHeader;
+        $data['datas'] = PurchaseItem::with('item','purchase')->where('branch_id', auth()->user()->branch_id)
+            ->latest()->paginate(10);
+        return view('backend.pages.purchases.items', $data);
+    }
+
 }

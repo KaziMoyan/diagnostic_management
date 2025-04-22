@@ -651,6 +651,12 @@
                                        href="{{ route('admin.purchases.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
+                                @if ($userGuard->can('purchases.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.purchases.items') }}">My items</a>
+                                </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
