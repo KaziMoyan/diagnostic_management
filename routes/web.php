@@ -115,8 +115,20 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('earns', EarnController::class, ['names' => 'earns']);
     Route::resource('items', ItemController::class, ['names' => 'items']);
     Route::resource('purchases', PurchaseController::class, ['names' => 'purchases']);
-        Route::get('/purchases/items/data', [PurchaseController::class, 'items'])->name('items.purchases');
+    Route::get('/purchases/items/data', [PurchaseController::class, 'items'])->name('items.purchases');
     Route::resource('purchase_items', PurchaseItemController::class, ['names' => 'purchase_items']);
+
+    Route::get('purchases/edititem/{id}', [PurchaseController::class, 'editItem'])->name('purchases.edititem');
+
+
+    //Route::get('purchases/{purchaseItemId}/edititem', [PurchaseController::class, 'editItem'])->name('admin.purchases.edititem');
+   // Route::put('purchases/{purchaseItemId}/updateitem', [PurchaseController::class, 'updateItem'])->name('admin.purchases.updateitem');
+
+   
+
+   //Route::get('/purchases/edititems/{id}', [PurchaseController::class, 'edititems'])->name('admin.purchases.edititems');
+
+
     Route::resource('payments', PaymentController::class, ['names' => 'payments']);
     Route::resource('suppliers', SupplierController::class, ['names' => 'suppliers']);
     Route::resource('labs', LabController::class, ['names' => 'labs']);

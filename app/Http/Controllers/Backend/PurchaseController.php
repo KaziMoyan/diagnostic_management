@@ -174,8 +174,7 @@ class PurchaseController extends Controller
     
         return view('backend.pages.purchases.edit', $data);
     }
-
-
+    
     /**
      * Update the specified resource in storage.
      *
@@ -240,7 +239,6 @@ class PurchaseController extends Controller
             return RedirectHelper::backWithInputFromException();
         }
     }
-
     /**
      * Remove the specified resource from storage.
      *
@@ -265,8 +263,6 @@ class PurchaseController extends Controller
             return RedirectHelper::backWithInputFromException();
         }
     }
-
-
     /**
      * Display a listing of the resource.
      *
@@ -280,5 +276,20 @@ class PurchaseController extends Controller
             ->latest()->paginate(10);
         return view('backend.pages.purchases.items', $data);
     }
+    public function editItem($id)
+   {
+        $this->checkOwnPermission('purchases.edititem');
+
+        $item = PurchaseItem::with('item', 'purchase')->findOrFail($id);
+    
+        $items = Item::where('branch_id', auth()->user()->branch_id)->get();
+        $suppliers = Supplier::where('branch_id', auth()->user()->branch_id)->get();
+    
+ 
+        return view('backend.pages.purchases.edititem', compact('item', 'items', 'suppliers'));
+   }
+
+
+
 
 }

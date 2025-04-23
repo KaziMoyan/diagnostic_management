@@ -72,9 +72,16 @@
                                                 <a href="{{ route('admin.purchases.show', $item->purchase_id) }}" class="badge bg-success" title="View">
                                                     <i class="fas fa-eye"></i>
                                                 </a>
-                                                <a href="{{ route($pageHeader['edit_route'], $item->id) }}" class="badge bg-info" title="Edit">
+                                                
+                                               
+                                                <a href="{{ route('purchases.edititem', $item->id) }}" class="badge bg-info" title="Edit Item">
                                                     <i class="fas fa-pen"></i>
                                                 </a>
+                                                
+                                                
+                                            
+
+
                                                 <a class="badge bg-danger" href="javascript:void(0)" title="Delete"
                                                     onclick="dataDelete({{ $item->id }}, '{{ $pageHeader['base_url'] }}')">
                                                     <i class="fas fa-trash"></i>
