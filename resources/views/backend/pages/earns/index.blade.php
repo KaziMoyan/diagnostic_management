@@ -18,7 +18,40 @@
                             <p class="card-description">
                                 @include('backend.layouts.partials.message')
                             </p>
+                            <form method="get">
+                                <div class="form-group">
+                                    <x-default.label  required="true" for="month">Month</x-default.label>
+                                    <select  class="form-control" name="month" id="">
+                                        <option value="">Choose Month</option>
+                                        <option value="january">January</option>
+                                        <option value="">January</option>
+                                        <option value="">January</option>
+                                        <option value="">January</option>
+                                        <option value="">January</option>
+                                        <option value="">January</option>
+                                        <option value="">January</option>
+
+                                        
+                                    </select>
+                                    <x-default.input-error name="month"></x-default.input-error>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <x-default.label  required="true" for="type">Type</x-default.label>
+                                    <select  class="form-control" name="type" id="">
+                                        <option value="Loan">Loan</option>
+                                        <option value="Deposit">Deposit</option>
+                                        <option value="Advance From Shareholder">Advance From Shareholder</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <x-default.input-error name="type"></x-default.input-error>
+                                </div>
+                                <button type="submit">Search</button>
+
+                            </form>
                             <div class="table-responsive">
+
                                 <table class="table table-striped">
                                     <thead>
                                     <tr>

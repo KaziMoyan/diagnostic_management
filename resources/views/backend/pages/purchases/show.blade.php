@@ -15,9 +15,9 @@
             <div class="card p-3">
                 <h4>Supplier: {{ $purchase->supplier->name }}</h4>
                 <p><strong>Purchase Date:</strong> {{ $purchase->purchase_date }}</p>
-                <p><strong>Total Cost:</strong> ${{ number_format($purchase->total_cost, 2) }}</p>
-                <p><strong>Paid Amount:</strong> ${{ number_format($purchase->paid_amount, 2) }}</p>
-                <p><strong>Due Amount:</strong> ${{ number_format($purchase->due_amount, 2) }}</p>
+                <p><strong>Total Cost:</strong> Taka {{ number_format($purchase->total_cost, 2) }}</p>
+                <p><strong>Paid Amount:</strong>Taka {{ number_format($purchase->paid_amount, 2) }}</p>
+                <p><strong>Due Amount:</strong> Taka {{ number_format($purchase->due_amount, 2) }}</p>
             </div>
 
             <h3 class="mt-4">Purchased Items</h3>
@@ -28,6 +28,7 @@
                     <th>Item Name</th>
                     <th>Supplier</th>
                     <th>Quantity</th>
+                    <th>Left</th>
                     <th>Unit Price</th>
                     <th>Discount</th>
                     <th>Expiry Date</th>
@@ -40,8 +41,9 @@
                         <td>{{ $item->item->name }}</td>
                         <td>{{ $item->supplier->name }}</td>
                         <td>{{ $item->quantity }}</td>
-                        <td>${{ number_format($item->unit_price, 2) }}</td>
-                        <td>${{ number_format($item->discount_amount, 2) }}</td>
+                        <td>{{ $item->quantity_spend }}</td>
+                        <td>Taka {{ number_format($item->unit_price, 2) }}</td>
+                        <td>Taka {{ number_format($item->discount_amount, 2) }}</td>
                         <td>{{ $item->expiry_date ?? 'N/A' }}</td>
                     </tr>
                 @endforeach

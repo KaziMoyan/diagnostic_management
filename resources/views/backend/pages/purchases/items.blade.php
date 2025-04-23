@@ -16,24 +16,23 @@
             <div class="col-lg-12 grid-margin stretch-card">
                 <div class="card">
                     <div class="card-body">
-                        <h4 class="card-title">{{ $pageHeader['title'] }} Items List     <div class="d-flex justify-content-end mb-3">
-                            <div class="dropdown">
-                                <button class="btn btn-outline-primary dropdown-toggle" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                                    Filter by Expiry
-                                </button>
-                                <ul class="dropdown-menu" aria-labelledby="filterDropdown">
-                                    <li><a class="dropdown-item filter-option" href="#" data-filter="all">Show All</a></li>
-                                    <li><a class="dropdown-item filter-option" href="#" data-filter="expired">Expired</a></li>
-                                    <li><a class="dropdown-item filter-option" href="#" data-filter="unexpired">Not Expired</a></li>
-                                </ul>
+                        <h4 class="card-title">{{ $pageHeader['title'] }} Items List
+                            <div class="d-flex justify-content-end mb-3">
+                                <div class="dropdown">
+                                    <button class="btn btn-outline-primary dropdown-toggle" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Filter by Expiry
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="filterDropdown">
+                                        <li><a class="dropdown-item filter-option" href="#" data-filter="all">Show All</a></li>
+                                        <li><a class="dropdown-item filter-option" href="#" data-filter="expired">Expired</a></li>
+                                        <li><a class="dropdown-item filter-option" href="#" data-filter="unexpired">Not Expired</a></li>
+                                    </ul>
+                                </div>
                             </div>
-                        </div></h4>
+                        </h4>
                         <p class="card-description">
                             @include('backend.layouts.partials.message')
                         </p>
-
-                        <!-- Filter Dropdown (Top Right) -->
-
 
                         <div class="table-responsive">
                             <table class="table table-striped">
@@ -45,7 +44,6 @@
                                         <th>Quantity</th>
                                         <th>Left</th>
                                         <th>Expiry Date</th>
-
                                         <th>Action</th>
                                     </tr>
                                 </thead>
@@ -53,19 +51,19 @@
                                     @forelse($datas as $item)
                                         @php
                                             $isExpired = \Carbon\Carbon::parse($item->expiry_date)->isPast();
+                                            $expiryDate = \Carbon\Carbon::parse($item->expiry_date)->format('Y-m-d'); // Format the expiry date
                                         @endphp
                                         <tr id="table-data{{ $item->id }}" data-expired="{{ $isExpired ? 'yes' : 'no' }}">
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ $item->item->name ?? 'N/A' }}</td>
                                             <td>{{ $item->supplier->name ?? 'N/A' }}</td>
                                             <td>{{ $item->quantity }}</td>
-                                            <td>{{ $item->quantity_spend }}</td>
+                                            <td>{{ $item->quantity-$item->quantity_spend }}</td>
                                             <td>
-                                                @if(!$isExpired)
-                                                    <span class="badge bg-success">Not Expired</span>
-                                                @else
-                                                    <span class="badge bg-danger">Expired</span>
-                                                @endif
+                                                <!-- Show the expiry date instead of "Not Expired" or "Expired" -->
+                                                <span class="badge {{ $isExpired ? 'bg-danger' : 'bg-success' }}">
+                                                    {{ $expiryDate }}
+                                                </span>
                                             </td>
 
                                             <td>

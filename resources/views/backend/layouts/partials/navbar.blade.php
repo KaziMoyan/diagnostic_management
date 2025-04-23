@@ -54,7 +54,7 @@
                         <div class="p-3 border-top-0 border-start-0 border-end-0 border-dashed border">
                             <div class="row align-items-center">
                                 <div class="col">
-                                    <h6 class="m-0 fs-16 fw-semibold"> Notifications</h6>
+                                    <h6 class="m-0 fs-16 fw-semibold">Notifications</h6>
                                 </div>
                                 <div class="col-auto">
                                     <a href="javascript: void(0);" class="text-dark text-decoration-underline">
@@ -67,21 +67,19 @@
                             <!-- Item -->
                             <a href="javascript:void(0);" class="dropdown-item py-3 border-bottom text-wrap">
                                 <div class="d-flex">
-                                    <div class="flex-shrink-0">
-                                        <img src="" class="img-fluid me-2 avatar-sm rounded-circle" alt="avatar-1" />
-                                    </div>
+                                    
                                     <div class="flex-grow-1">
-                                        <p class="mb-0"><span class="fw-medium">No Notification</span></p>
+                                        {!! expairyAlertNotification() !!}
                                     </div>
                                 </div>
                             </a>
-
                         </div>
                         <div class="text-center py-3">
                             <a href="javascript:void(0);" class="btn btn-primary btn-sm">View All Notification <i class="bx bx-right-arrow-alt ms-1"></i></a>
                         </div>
                     </div>
                 </div>
+                
 
                 <!-- Theme Setting -->
                 <div class="topbar-item d-none d-md-flex">

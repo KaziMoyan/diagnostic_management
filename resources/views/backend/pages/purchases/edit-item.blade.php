@@ -27,7 +27,7 @@
                                     <input type="number" name="quantity" value="{{ old('quantity',$edited->quantity) }}" class="form-control">
                                 </div><div class="form-group col-md-4">
                                     <label>Quantity Spend</label>
-                                    <input type="number" name="quantity_spend" value="{{ old('quantity',$edited->quantity_spend) }}" class="form-control">
+                                    <input type="number" name="quantity_spend" max="{{ $edited->quantity }}" value="{{ old('quantity',$edited->quantity_spend) }}" class="form-control">
                                 </div>
                                 <button type="submit" class="btn btn-success float-end mt-2">Update</button>
                             </fieldset>
