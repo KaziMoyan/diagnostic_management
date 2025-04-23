@@ -278,6 +278,27 @@ class RolePermissionSeeder extends Seeder
                     'earns.delete',
                 ]
             ],
+  //            test_reports
+            [
+                'group_name' => 'test_reports',
+                'permissions' => [
+                    'test_reports.index',
+                    'test_reports.create',
+                    'test_reports.edit',
+                    'test_reports.delete',
+                ]
+            ],
+
+            //            test_report_demos
+            [
+                'group_name' => 'test_report_demos',
+                'permissions' => [
+                    'test_report_demos.index',
+                    'test_report_demos.create',
+                    'test_report_demos.edit',
+                    'test_report_demos.delete',
+                ]
+            ],
 
 
 

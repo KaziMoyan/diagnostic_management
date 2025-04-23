@@ -25,6 +25,8 @@ use App\Http\Controllers\Backend\ReeferController;
 use App\Http\Controllers\Backend\ReportController;
 use App\Http\Controllers\Backend\RolesController;
 use App\Http\Controllers\Backend\SupplierController;
+use App\Http\Controllers\Backend\TestReportController;
+use App\Http\Controllers\Backend\TestReportDemoController;
 use App\Http\Controllers\Backend\UserController;
 use App\Http\Controllers\Backend\SettingController;
 use App\Http\Controllers\SerialController;
@@ -119,6 +121,8 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::get('purchases/edit-item/{id}', [PurchaseController::class, 'editItem'])->name('purchases.edit-item');
     Route::post('purchases/update-item/{id}', [PurchaseController::class, 'updateItem'])->name('purchases.update-item');
     Route::resource('purchase_items', PurchaseItemController::class, ['names' => 'purchase_items']);
+    Route::resource('test_reports', TestReportController::class, ['names' => 'test_reports']);
+    Route::resource('test_report_demos', TestReportDemoController::class, ['names' => 'test_report_demos']);
 
 
 

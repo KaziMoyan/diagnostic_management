@@ -129,6 +129,35 @@
                     </div>
                 </li>
             @endif
+
+
+            {{--   Test Report Demo's   --}}
+            @if ( $userGuard->can('test_report_demos.index') || $userGuard->can('test_report_demos.create') || $userGuard->can('test_report_demos.edit') || $userGuard->can('test_report_demos.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.test_report_demos.create') || Route::is('admin.test_report_demos.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarTestReportDemo" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarTestReportDemo">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> Test Report Demo's </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.test_report_demos.create') || Route::is('admin.test_report_demos.index') ? 'active' : 'collapse' }}"
+                        id="sidebarTestReportDemo">
+                        <ul class="nav sub-navbar-nav">
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link"
+                                   href="{{ route('admin.test_report_demos.create') }}">{{ __('language.create') }}</a>
+                            </li>
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link"
+                                   href="{{ route('admin.test_report_demos.index') }}">{{ __('language.list') }}</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
         {{--   Prescriptions   --}}
 @if (
     $userGuard->can('prescriptions.index') || $userGuard->can('prescriptions.create') ||
@@ -187,11 +216,6 @@
         </div>
     </li>
 @endif
-
-
-
-
-
             {{--   Category's   --}}
             @if ( $userGuard->can('categories.index') || $userGuard->can('categories.create') || $userGuard->can('categories.edit') || $userGuard->can('categories.delete'))
                 <li class="nav-item">

@@ -9,6 +9,7 @@ use App\Models\Invoice;
 use App\Models\InvoiceList;
 use App\Models\Lab;
 use App\Models\Setting;
+use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -46,7 +47,7 @@ class LabController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function indexTest(Request $request)
     {
         $this->checkOwnPermission('labs.index');
         $data['pageHeader'] = $this->pageHeader;
@@ -92,6 +93,40 @@ class LabController extends Controller
         $data['datas'] = $query->orderBy('id', 'desc')->paginate(20);
 
         return view('backend.pages.labs.index', $data);
+    }
+
+    public function index(Request $request)
+    {
+        $this->checkOwnPermission('labs.index');
+        $data['pageHeader'] = $this->pageHeader;
+        $nowDhaka = Carbon::now('Asia/Dhaka')->toDateString();
+        $query = Invoice::withSum('paidAmount', 'paid_amount')
+            ->where('branch_id', auth()->user()->branch_id);
+
+        // Date Filtering
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            // Show today's data if no filter is applied
+            $query->whereDate('creation_date', $nowDhaka);
+        } else {
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $query->where('creation_date', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $query->where('creation_date', '<=', $request->end_date);
+            }
+        }
+
+        // Invoice number filtering
+        if ($request->filled('invoice_number')) {
+            $query->where('invoice_number', $request->invoice_number);
+        }
+        // Clone the query before executing
+        $queryTotal = clone $query;
+        $data['datas'] = $query->orderBy('id', 'desc')->paginate(30);
+
+        return view('backend.pages.labs.index-invoice', $data);
+
     }
 
     /**
@@ -146,7 +181,17 @@ class LabController extends Controller
      */
     public function show($id)
     {
-        //
+        $this->checkOwnPermission('labs.index');
+        $data['pageHeader'] = $this->pageHeader;
+        if ($data['singleData'] = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->find($id)) {
+            return view('backend.pages.labs.show', $data);
+        } else {
+            return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
+
+        }
+        return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
+
 
     }
 
@@ -239,7 +284,7 @@ class LabController extends Controller
         $row = InvoiceList::where('branch_id', auth()->user()->branch_id)
             ->find($id);
         if (InvoiceList::$statusArray[0] == $row->status) {
-            $row->status = InvoiceList::$statusArray[1];
+            $row->status = InvoiceList::$statusArray[2];
             $row->admin_id = auth()->id();
         }
         if (($row->save())) {
