@@ -1,4 +1,4 @@
-@extends('backend.layouts.master') 
+@extends('backend.layouts.master')
 
 @section('title')
     List of {{ $pageHeader['title'] }} Items
@@ -33,7 +33,7 @@
                         </p>
 
                         <!-- Filter Dropdown (Top Right) -->
-                        
+
 
                         <div class="table-responsive">
                             <table class="table table-striped">
@@ -45,7 +45,7 @@
                                         <th>Quantity</th>
                                         <th>Left</th>
                                         <th>Expiry Date</th>
-                                        
+
                                         <th>Action</th>
                                     </tr>
                                 </thead>
@@ -59,7 +59,7 @@
                                             <td>{{ $item->item->name ?? 'N/A' }}</td>
                                             <td>{{ $item->supplier->name ?? 'N/A' }}</td>
                                             <td>{{ $item->quantity }}</td>
-                                            <td>{{ $item->quantity_left }}</td>
+                                            <td>{{ $item->quantity_spend }}</td>
                                             <td>
                                                 @if(!$isExpired)
                                                     <span class="badge bg-success">Not Expired</span>
@@ -67,25 +67,12 @@
                                                     <span class="badge bg-danger">Expired</span>
                                                 @endif
                                             </td>
-                                          
+
                                             <td>
-                                                <a href="{{ route('admin.purchases.show', $item->purchase_id) }}" class="badge bg-success" title="View">
-                                                    <i class="fas fa-eye"></i>
-                                                </a>
-                                                
-                                               
-                                                <a href="{{ route('purchases.edititem', $item->id) }}" class="badge bg-info" title="Edit Item">
+                                                <a href="{{ route('admin.purchases.edit-item', $item->id) }}" class="badge bg-info" title="Edit Item">
                                                     <i class="fas fa-pen"></i>
                                                 </a>
-                                                
-                                                
-                                            
 
-
-                                                <a class="badge bg-danger" href="javascript:void(0)" title="Delete"
-                                                    onclick="dataDelete({{ $item->id }}, '{{ $pageHeader['base_url'] }}')">
-                                                    <i class="fas fa-trash"></i>
-                                                </a>
                                             </td>
                                         </tr>
                                     @empty

@@ -162,19 +162,19 @@ class PurchaseController extends Controller
     {
         $this->checkOwnPermission('purchases.edit');
         $data['pageHeader'] = $this->pageHeader;
-    
+
         // Retrieve the purchase and associated items
         $data['purchase'] = Purchase::with('purchaseItems.item', 'supplier')
             ->where('branch_id', auth()->user()->branch_id)
             ->findOrFail($id);
-    
+
         // Get all available items and suppliers for the form
         $data['items'] = Item::where('branch_id', auth()->user()->branch_id)->get();
         $data['suppliers'] = Supplier::where('branch_id', auth()->user()->branch_id)->get();
-    
+
         return view('backend.pages.purchases.edit', $data);
     }
-    
+
     /**
      * Update the specified resource in storage.
      *
@@ -194,11 +194,11 @@ class PurchaseController extends Controller
             'items' => 'required|array|min:1',
         ];
         $request->validate($rules);
-    
+
         try {
             // Retrieve the existing purchase
             $purchase = Purchase::findOrFail($id);
-    
+
             // Update the purchase details
             $purchase->update([
                 'supplier_id' => $request['supplier_id'],
@@ -207,7 +207,7 @@ class PurchaseController extends Controller
                 'paid_amount' => $request['paid_amount'],
                 'due_amount' => $request['due_amount'],
             ]);
-    
+
             // Update the items associated with this purchase
             foreach ($request['items'] as $item) {
                 PurchaseItem::updateOrCreate(
@@ -222,7 +222,7 @@ class PurchaseController extends Controller
                     ]
                 );
             }
-    
+
             // Optionally update the cost (if needed)
             $cost = Cost::where('purchase_id', $id)->first();
             if ($cost) {
@@ -233,7 +233,7 @@ class PurchaseController extends Controller
                     'creation_date' => $request->date ?? Carbon::now('Asia/Dhaka')->format('Y-m-d'),
                 ]);
             }
-    
+
             return RedirectHelper::routeSuccess($this->index_route, '<strong>Success!</strong> Purchase Updated Successfully');
         } catch (QueryException $e) {
             return RedirectHelper::backWithInputFromException();
@@ -251,13 +251,13 @@ class PurchaseController extends Controller
         try {
             // Retrieve the purchase
             $purchase = Purchase::findOrFail($id);
-    
+
             // Delete associated items first
             $purchase->purchaseItems()->delete();
-    
+
             // Delete the purchase record
             $purchase->delete();
-    
+
             return RedirectHelper::routeSuccess($this->index_route, '<strong>Success!</strong> Purchase Deleted Successfully');
         } catch (QueryException $e) {
             return RedirectHelper::backWithInputFromException();
@@ -278,15 +278,29 @@ class PurchaseController extends Controller
     }
     public function editItem($id)
    {
-        $this->checkOwnPermission('purchases.edititem');
+        $this->checkOwnPermission('purchases.edit');
+       $data['pageHeader'] = $this->pageHeader;
+        $data['edited'] = PurchaseItem::with('item', 'purchase')->findOrFail($id);
 
-        $item = PurchaseItem::with('item', 'purchase')->findOrFail($id);
-    
-        $items = Item::where('branch_id', auth()->user()->branch_id)->get();
-        $suppliers = Supplier::where('branch_id', auth()->user()->branch_id)->get();
-    
- 
-        return view('backend.pages.purchases.edititem', compact('item', 'items', 'suppliers'));
+
+        return view('backend.pages.purchases.edit-item',$data);
+   }
+
+ public function updateItem(Request $request,$id)
+   {
+        if($row = PurchaseItem::find($id)){
+            $row->quantity = $request->quantity;
+            $row->quantity_spend = $request->quantity_spend;
+            $row->save();
+            return RedirectHelper::routeSuccess('admin.items.purchases', '<strong>Success!</strong> Purchase Deleted Successfully');
+
+        }else{
+            return RedirectHelper::backWithInputFromException();
+
+        }
+
+
+        return view('backend.pages.purchases.edit-item',$data);
    }
 
 
