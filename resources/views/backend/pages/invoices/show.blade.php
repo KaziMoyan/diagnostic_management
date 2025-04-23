@@ -193,6 +193,29 @@
                                     </tbody>
                                 </table>
 
+{{--                                Test Report For Download --}}
+                                <table class="table table-striped mt-3">
+                                    <thead>
+                                    <tr>
+                                        <th>Test Name</th>
+                                        <th>Export</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    @foreach($reports as $item)
+                                        <tr>
+                                            <td>{{ $item->reportDemo->name }}</td>
+                                            <td>
+                                                <a class="badge bg-danger" target="_blank" href="{{ route('admin.preview-pdf-report',$item->id) }}"><i class="fas fa-download"></i></a>
+                                            </td>
+
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                </table>
+
+
+                                {{--                                Test Report For Download --}}
                             </div>
                         </div>
                     </div>

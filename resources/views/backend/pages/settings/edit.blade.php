@@ -69,6 +69,16 @@
                                             @endforeach
                                         </select>
                                     </div>
+                                    <div class="form-group">
+                                        <label for="salary_category">Salary Category</label>
+                                        <select name="salary_category" id="salary_category" class="form-control">
+                                            <option value="">Choose</option>
+                                            @foreach(\App\Models\CostCategory::where('branch_id',auth()->user()->branch_id)->get() as $item)
+                                                <option
+                                                    value="{{ $item->id }}" @selected(old('salary_category', $edited['salary_category'] ?? '') == $item->id)>{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
 
                                     <div class="form-group">
                                         <label for="footer_invoice">Footer Invoice</label>

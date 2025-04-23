@@ -8,6 +8,7 @@ use App\Models\Invoice;
 use App\Models\InvoiceList;
 use App\Models\InvoicePayment;
 use App\Models\Reefer;
+use App\Models\TestReport;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Endroid\QrCode\QrCode;
@@ -94,7 +95,7 @@ class InvoiceController extends Controller
                 )');
             }
         }
-        
+
 
 
         // Clone the query before executing
@@ -266,6 +267,7 @@ class InvoiceController extends Controller
         $data['pageHeader'] = $this->pageHeader;
         if ($data['singleData'] = Invoice::where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
+            $data['reports']  = TestReport::where('invoice_id',$id)->get();
             return view('backend.pages.invoices.show', $data);
         } else {
             return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
