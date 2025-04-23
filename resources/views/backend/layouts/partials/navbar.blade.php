@@ -18,7 +18,7 @@
                         <input type="search" class="form-control" placeholder="Search..." autocomplete="off" value="">
                         <iconify-icon icon="solar:magnifer-broken" class="search-widget-icon"></iconify-icon>
                     </div>
-                    
+
                 </form> --}}
 
 
@@ -67,7 +67,7 @@
                             <!-- Item -->
                             <a href="javascript:void(0);" class="dropdown-item py-3 border-bottom text-wrap">
                                 <div class="d-flex">
-                                    
+
                                     <div class="flex-grow-1">
                                         {!! expairyAlertNotification() !!}
                                     </div>
@@ -80,19 +80,29 @@
                     </div>
                 </div>
 
-                <!-- Dropdown Button (Normal) -->
-                <div class="dropdown topbar-item">
-                    <button class="btn btn-secondary dropdown-toggle" type="button" id="normalDropdownButton" data-bs-toggle="dropdown" aria-expanded="false">
-                        Dropdown Button
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="normalDropdownButton">
-                        <li><a class="dropdown-item" href="#">Action 1</a></li>
-                        <li><a class="dropdown-item" href="#">Action 2</a></li>
-                        <li><a class="dropdown-item" href="#">Action 3</a></li>
-                     </ul>
+                <!-- Trigger Button -->
+                <button id="openBalanceModal" class="btn btn-info">
+                    <i class="fas fa-eye"></i>
+                </button>
+
+                <!-- Modal Structure -->
+                <div id="balanceModal" class="modal fade" tabindex="-1" role="dialog" style="display: none;">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Current Month Summary</h5>
+                                <button type="button" class="btn-close close-modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                {!! currentBalanceMonth() !!}
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary close-modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                
 
                 <!-- Theme Setting -->
                 <div class="topbar-item d-none d-md-flex">
@@ -236,3 +246,24 @@
         </div>
     </div>
 </div>
+<script src="{{ asset('backend/assets/vendor/jsvectormap/jquery.min.js') }}"></script>
+
+
+<script>
+    $(document).ready(function () {
+        $('#openBalanceModal').on('click', function () {
+            $('#balanceModal').fadeIn().addClass('show').css('display', 'block');
+        });
+
+        $('.close-modal').on('click', function () {
+            $('#balanceModal').fadeOut().removeClass('show').css('display', 'none');
+        });
+
+        // Optional: close modal when clicking outside modal-content
+        $('#balanceModal').on('click', function (e) {
+            if ($(e.target).is('#balanceModal')) {
+                $(this).fadeOut().removeClass('show').css('display', 'none');
+            }
+        });
+    });
+</script>
