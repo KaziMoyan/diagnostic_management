@@ -107,9 +107,7 @@
                                     <thead>
                                     <tr>
                                         <th>Test Name</th>
-                                        <th>price</th>
-                                        <th>Status</th>
-                                        <th>Action</th>
+                                        <th>Export</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -117,7 +115,7 @@
                                         <tr>
                                             <td>{{ $item->reportDemo->name }}</td>
                                             <td>
-                                                <a href="">Download</a>
+                                                <a class="badge bg-danger" target="_blank" href="{{ route('admin.preview-pdf-report',$item->id) }}"><i class="fas fa-download"></i></a>
                                             </td>
 
                                         </tr>

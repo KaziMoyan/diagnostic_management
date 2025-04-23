@@ -296,4 +296,12 @@ class LabController extends Controller
 
         }
     }
+
+    public function reportPdfPreview($id)
+    {
+        $data['pageHeader'] = $this->pageHeader;
+        $data['invoice'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
+            ->with('invoice')->find($id);
+        return view('backend.pages.labs.report-pdf', $data);
+    }
 }

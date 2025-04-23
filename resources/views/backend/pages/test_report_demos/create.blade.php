@@ -24,6 +24,11 @@
                                         <x-default.input-error name="name"></x-default.input-error>
                                     </div>
                                     <div class="form-group">
+                                        <x-default.label required="true" for="type">Type</x-default.label>
+                                        <x-default.input name="type"  class="form-control" id="type" type="text"></x-default.input>
+                                        <x-default.input-error name="type"></x-default.input-error>
+                                    </div>
+                                    <div class="form-group">
                                         <x-default.label required="true" for="test_report">Test Report</x-default.label>
                                         <textarea name="test_report" id="test_report" class="form-control" cols="30" rows="10"></textarea>
                                         <x-default.input-error name="room_no"></x-default.input-error>

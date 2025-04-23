@@ -81,6 +81,7 @@ class TestReportDemoController extends Controller
             $row = new TestReportDemo();
             $row->name = $request->name;
             $row->test_report = $request->test_report;
+            $row->type = $request->type;
 
             if ($row->save()) {
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> TestReportDemo Created Successfully');
@@ -142,6 +143,7 @@ class TestReportDemoController extends Controller
                 if($row = TestReportDemo::find($id)){
                     $row->name = $request->name;
                     $row->test_report = $request->test_report;
+                    $row->type = $request->type;
                     if ($row->save()) {
                     return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> TestReportDemo Created Successfully');
 

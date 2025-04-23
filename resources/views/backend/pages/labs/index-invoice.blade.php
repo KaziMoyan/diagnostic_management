@@ -56,7 +56,6 @@
                                         <th>Name</th>
                                         <th>DR</th>
                                         <th>LAB</th>
-                                        <th>Status</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -72,13 +71,7 @@
                                                 <strong
                                                     class="badge  {{ $item->isFullyProcessed() ? 'bg-success' : 'bg-warning' }}">{{ $item->isFullyProcessed() ? 'Complete' : 'Pending' }}</strong>
                                             </td>
-                                            <td>
-                                                <span
-                                                    class="badge bg-{{ $item->status==\App\Models\Invoice::$deliveryStatusArray[0] ? 'danger' : 'success' }}">
-                                                    {{ $item->status }}
 
-                                                </span>
-                                            </td>
                                             <td>
                                                 <a target="_blank"
                                                    href="{{ route('admin.invoices.pdf-preview',$item->id) }}"

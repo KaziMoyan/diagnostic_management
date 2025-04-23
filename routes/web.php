@@ -123,7 +123,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('purchase_items', PurchaseItemController::class, ['names' => 'purchase_items']);
     Route::resource('test_reports', TestReportController::class, ['names' => 'test_reports']);
     Route::resource('test_report_demos', TestReportDemoController::class, ['names' => 'test_report_demos']);
-    Route::get('api/get-test-report/{id}', [TestReportDemoController::class, 'getReport']);
+    Route::get('test-report-preview/{id}', [TestReportController::class, 'reportPdfPreview'])->name('preview-pdf-report');
 
 
 

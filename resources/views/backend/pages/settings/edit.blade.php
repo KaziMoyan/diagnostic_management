@@ -76,9 +76,19 @@
                                                   class="form-control">{{ $edited['footer_invoice'] ?? '' }}</textarea>
                                     </div>
                                     <div class="form-group">
-                                        <label for="footer_test_report">Footer Test Report</label>
-                                        <textarea name="footer_test_report" id="footer_test_report"
-                                                  class="form-control">{{ $edited['footer_test_report'] ?? '' }}</textarea>
+                                        <label for="footer_test_report_left">Footer Test Report(Left)</label>
+                                        <textarea name="footer_test_report_left" id="footer_test_report_left"
+                                                  class="form-control">{{ $edited['footer_test_report_left'] ?? '' }}</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="footer_test_report_center">Footer Test Report(Center)</label>
+                                        <textarea name="footer_test_report_center" id="footer_test_report_center"
+                                                  class="form-control">{{ $edited['footer_test_report_center'] ?? '' }}</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="footer_test_report_right">Footer Test Report(Right)</label>
+                                        <textarea name="footer_test_report_right" id="footer_test_report_right"
+                                                  class="form-control">{{ $edited['footer_test_report_right'] ?? '' }}</textarea>
                                     </div>
 
                                     <x-default.button class="float-end mt-2 btn-success">Update</x-default.button>
@@ -103,7 +113,15 @@
                 tabsize: 2,
                 height: 150,
             })
-            $('#footer_test_report').summernote({
+            $('#footer_test_report_left').summernote({
+                tabsize: 2,
+                height: 150,
+            })
+            $('#footer_test_report_center').summernote({
+                tabsize: 2,
+                height: 150,
+            })
+            $('#footer_test_report_right').summernote({
                 tabsize: 2,
                 height: 150,
             })

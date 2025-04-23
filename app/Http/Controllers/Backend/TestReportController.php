@@ -188,4 +188,11 @@ class TestReportController extends Controller
             }
         }
     }
+
+    public function reportPdfPreview($id)
+    {
+        $data['pageHeader'] = $this->pageHeader;
+        $data['invoice'] = TestReport::with('invoice')->find($id);
+        return view('backend.pages.invoices.report-pdf', $data);
+    }
 }
