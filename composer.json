@@ -33,10 +33,14 @@
             "Database\\Seeders\\": "database/seeders/"
         }
     },
-    "autoload-dev": {
+   "autoload-dev": {
         "psr-4": {
             "Tests\\": "tests/"
-        }
+        },
+        "files": [
+
+            "app/helpers.php"
+        ]
     },
     "scripts": {
         "post-autoload-dump": [

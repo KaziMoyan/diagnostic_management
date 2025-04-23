@@ -47,8 +47,36 @@ function imageUpload($file, $file_path = null)
     return $file_name;
 }
 
+
 function removeOldImage($file)
 {
     unset($file);
 }
 
+function expairyAlertNotification() { 
+    $text = "";
+
+  
+    $today = \Carbon\Carbon::today();
+    $in7days = $today->copy()->addDays(7);
+
+    
+    $rows = \App\Models\PurchaseItem::whereDate('expiry_date', '<=', $in7days)
+        ->whereDate('expiry_date', '>=', $today) 
+        ->get();
+
+  
+    foreach ($rows as $row) {
+        $remainingQuantity = $row->quantity - $row->quantity_spend;
+        $expiryDate = \Carbon\Carbon::parse($row->expiry_date)->format('d-m-Y');
+
+        
+        $text .= "<div style='background-color: #ffffff; border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); transition: background-color 0.3s ease;'>
+                    <p style='font-size: 1rem; color: #333; margin: 5px 0;'><strong>Item:</strong> " . $row->item->name . "</p>
+                    <p style='font-size: 1rem; color: #333; margin: 5px 0;'><strong>Remaining Quantity:</strong> " . $remainingQuantity . "</p>
+                    <p style='font-size: 1rem; color: #333; margin: 5px 0;'><strong>Expiry Date:</strong> <span style='color: #d9534f; font-weight: bold;'>" . $expiryDate . "</span></p>
+                  </div>";
+    }
+
+    return $text;
+}

@@ -42,14 +42,37 @@ class EarnController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
+        // Check permission
         $this->checkOwnPermission('earns.index');
+    
+        // Initialize pageHeader
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = Earn::where('branch_id', auth()->user()->branch_id)
-            ->orderBy('id', 'DESC')->paginate(10);
+    
+        // Start building the query
+        $query = Earn::where('branch_id', auth()->user()->branch_id);
+    
+        // Apply month filter if requested
+        if ($request->has('month') && $request->month != '') {
+            $query->whereMonth('date', $request->month); // Filter by month using the 'date' column
+        }
+    
+        // Apply type filter if requested
+        if ($request->has('type') && $request->type != '') {
+            $query->where('type', $request->type);
+        }
+    
+        // Fetch the filtered and paginated data
+        $data['datas'] = $query->orderBy('id', 'DESC')->paginate(10);
+    
+        // Calculate the total earnings based on the filters
+        $data['totalEarnings'] = $query->sum('amount');
+    
+        // Return the view with the data
         return view('backend.pages.earns.index', $data);
     }
+    
 
     /**
      * Show the form for creating a new resource.
