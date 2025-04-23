@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Cost;
 use App\Models\Employee;
 use App\Models\EmployeeSalary;
+use App\Models\Setting;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
@@ -251,17 +252,19 @@ class EmployeeController extends Controller
 //            $row->created_at = $request->created_at;
 
             if ($row->save()) {
-                // Create Cost record
-//                $cost = new Cost();
-//                $row->branch_id = auth()->user()->branch_id;
-//                $cost->name = 'Salary';
-//                $cost->reason = 'Salary - '.$request->month.'-'.$request->year;
-//                $cost->amount = $request->salary;
-//                $cost->payment_type = $request->payment_type;
-//                $cost->created_at = Carbon::now('Asia/Dhaka');
 
-                // Save Cost record
-//                $cost->save();
+                $cost = new Cost();
+                $cost->branch_id = auth()->user()->branch_id;
+                $cost->cost_category_id = Setting::get('salary_category');
+                $cost->reason = 'Salary - '.$request->month.'-'.$request->year;
+                $cost->amount = $request->salary;
+                $cost->invoice_id =  null;
+                $cost->refer_id =  null;
+                $cost->account_details =  null;
+                $cost->account_type = null;
+                $cost->payment_type = $request->payment_type;
+                $cost->creation_date = $request->date ?? Carbon::now('Asia/Dhaka')->format('Y-m-d');
+                $cost->save();
 
                 \DB::commit();
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Employee Created Successfully');
