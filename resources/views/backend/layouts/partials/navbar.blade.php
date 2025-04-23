@@ -79,6 +79,19 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Dropdown Button (Normal) -->
+                <div class="dropdown topbar-item">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="normalDropdownButton" data-bs-toggle="dropdown" aria-expanded="false">
+                        Dropdown Button
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="normalDropdownButton">
+                        <li><a class="dropdown-item" href="#">Action 1</a></li>
+                        <li><a class="dropdown-item" href="#">Action 2</a></li>
+                        <li><a class="dropdown-item" href="#">Action 3</a></li>
+                     </ul>
+                </div>
+
                 
 
                 <!-- Theme Setting -->
