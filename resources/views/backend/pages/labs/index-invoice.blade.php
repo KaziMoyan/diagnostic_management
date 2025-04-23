@@ -22,7 +22,7 @@
                                 @include('backend.layouts.partials.message')
 
                             </p>
-                            <form action="{{ route('admin.invoices.index') }}" method="GET" class="mb-4">
+                            <form action="" method="GET" class="mb-4">
                                 <div class="row">
                                     <div class="col-md-2">
                                         <label for="start_date">Start Date:</label>

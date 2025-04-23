@@ -136,13 +136,12 @@ class TestReportDemoController extends Controller
         $this->checkOwnPermission('test_report_demos.edit');
             $request->validate([
                 'name' => 'required|max:200',
-                'test_report_demos' => 'required',
+                'test_report' => 'required',
             ]);
             try {
-                if($row = TestReportDemo::where('branch_id', auth()->user()->branch_id)
-                    ->find($id)){
+                if($row = TestReportDemo::find($id)){
                     $row->name = $request->name;
-                    $row->test_report_demos = $request->test_report_demos;
+                    $row->test_report = $request->test_report;
                     if ($row->save()) {
                     return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> TestReportDemo Created Successfully');
 
@@ -181,4 +180,6 @@ class TestReportDemoController extends Controller
             }
         }
     }
+
+
 }

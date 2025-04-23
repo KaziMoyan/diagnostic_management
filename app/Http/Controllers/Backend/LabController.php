@@ -9,6 +9,7 @@ use App\Models\Invoice;
 use App\Models\InvoiceList;
 use App\Models\Lab;
 use App\Models\Setting;
+use App\Models\TestReport;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
@@ -185,6 +186,7 @@ class LabController extends Controller
         $data['pageHeader'] = $this->pageHeader;
         if ($data['singleData'] = Invoice::where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
+           $data['reports']  = TestReport::where('invoice_id',$id)->get();
             return view('backend.pages.labs.show', $data);
         } else {
             return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');

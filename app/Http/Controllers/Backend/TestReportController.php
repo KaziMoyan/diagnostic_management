@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\TestReport;
+use App\Models\TestReportDemo;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -59,6 +60,11 @@ class TestReportController extends Controller
     {
         $this->checkOwnPermission('test_reports.create');
         $data['pageHeader'] = $this->pageHeader;
+        $data['invoiceId'] = \request('invoiceId');
+        $data['testReport'] = \request('testReport');
+        $data['reportDemo'] = TestReportDemo::get();
+        if(request()->query('testReport')){
+        $data['edited'] = TestReportDemo::findOrFail(request()->query('testReport'));        }
         return view('backend.pages.test_reports.create', $data);
     }
 
@@ -73,17 +79,18 @@ class TestReportController extends Controller
 //        return $request;
         $this->checkOwnPermission('test_reports.create');
         $rules = [
-            'name' => 'required|max:200',
-            'test_report' => 'required',
+//            'name' => 'required|max:200',
+            'report' => 'required',
         ];
         $request->validate($rules);
         try {
             $row = new TestReport();
-            $row->name = $request->name;
-            $row->test_report = $request->test_report;
+            $row->invoice_id = $request->invoiceId;
+            $row->test_report_id = $request->testReport;
+            $row->report = $request->report;
 
             if ($row->save()) {
-                return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> TestReport Created Successfully');
+                return RedirectHelper::routeSuccessWithSubParam('admin.labs.show',$request->invoiceId, '<strong>Congratulations!!!</strong> TestReport Created Successfully');
 
             } else {
                 return RedirectHelper::backWithInput();

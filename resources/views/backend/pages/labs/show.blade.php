@@ -102,6 +102,33 @@
                                     </tbody>
                                 </table>
 
+{{--                                Test Report For Download --}}
+                                <table class="table table-striped mt-3">
+                                    <thead>
+                                    <tr>
+                                        <th>Test Name</th>
+                                        <th>price</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    @foreach($reports as $item)
+                                        <tr>
+                                            <td>{{ $item->reportDemo->name }}</td>
+                                            <td>
+                                                <a href="">Download</a>
+                                            </td>
+
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                </table>
+
+
+{{--                                Test Report For Download --}}
+
+
                             </div>
                         </div>
                     </div>

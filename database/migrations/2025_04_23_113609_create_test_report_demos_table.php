@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('test_report_demos', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('type');
             $table->longText('test_report');
             $table->timestamps();
         });

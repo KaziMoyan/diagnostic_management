@@ -27,7 +27,7 @@
                                     </div>
                                     <div class="form-group">
                                         <x-default.label required="true" for="test_report">Test Report</x-default.label>
-                                        <textarea name="test_report"  value="{{ old('test_report',$edited->test_report) }}" id="test_report" class="form-control" cols="30" rows="10"></textarea>
+                                        <textarea name="test_report" id="test_report" class="form-control" cols="30" rows="10">{!! old('test_report', $edited->test_report) !!}</textarea>
                                         <x-default.input-error name="room_no"></x-default.input-error>
                                     </div>
 
