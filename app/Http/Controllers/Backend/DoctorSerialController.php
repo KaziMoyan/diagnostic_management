@@ -24,7 +24,7 @@ class DoctorSerialController extends Controller
     public function __construct()
     {
         $this->checkGuard();
-        
+
         Paginator::useBootstrapFive();
         $this->pageHeader = [
             'title' => "Doctor Serials",
@@ -62,8 +62,14 @@ class DoctorSerialController extends Controller
             $date = now()->setTimezone('Asia/Dhaka')->toDateString();
         $query->whereDate('date', $date);
         }
-    
-        $data['datas'] = $query->orderBy('id', 'DESC')->paginate(10);
+
+        $query->orderBy('serial_number', 'ASC');
+        if (request()->input('export')=='pdf'){
+            $data['datas'] = $query->get();
+            return view('backend.pages.doctor_serials.pdf-serial', $data);
+        }else{
+            $data['datas'] = $query->paginate(20);
+        }
 
         return view('backend.pages.doctor_serials.index', $data);
     }
@@ -168,17 +174,17 @@ class DoctorSerialController extends Controller
 {
     $this->checkOwnPermission('doctor_serials.edit');
 
-   
+
     $data['edited'] = DoctorSerial::where('branch_id', auth()->user()->branch_id)
         ->find($id);
 
-    
+
     $data['reefers'] = Reefer::where('branch_id', auth()->user()->branch_id)
-        ->get(); 
+        ->get();
 
     $data['pageHeader'] = $this->pageHeader;
 
-    
+
     if ($data['edited']) {
         return view('backend.pages.doctor_serials.edit', $data);
     } else {
@@ -186,7 +192,7 @@ class DoctorSerialController extends Controller
     }
 }
 
-    
+
 
     /**
      * Update the specified resource in storage.
@@ -198,19 +204,19 @@ class DoctorSerialController extends Controller
     public function update(Request $request, $id)
     {
         $this->checkOwnPermission('doctor_serials.edit');
-    
+
         $request->validate([
             'reefer_id' => 'required',
             'patient_name' => 'required|max:200',
-            'date' => 'required|date', 
+            'date' => 'required|date',
         ]);
-    
+
         try {
-            
+
             $doctorSerial = DoctorSerial::where('branch_id', auth()->user()->branch_id)
-                ->findOrFail($id); 
-    
-            
+                ->findOrFail($id);
+
+
             $doctorSerial->reefer_id = $request->reefer_id;
             $doctorSerial->patient_name = $request->patient_name;
             $doctorSerial->patient_age_year = $request->patient_age_year;
@@ -223,20 +229,20 @@ class DoctorSerialController extends Controller
             $doctorSerial->date = $request->date;
             $doctorSerial->remarks = $request->remarks;
             $doctorSerial->status = $request->status;
-    
-            
+
+
             $doctorSerial->save();
-    
-           
+
+
             return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Doctor Serial updated successfully.');
-    
+
         } catch (QueryException $e) {
-            
+
             \Log::error('Update failed: ' . $e->getMessage());
             return RedirectHelper::backWithInputFromException();
         }
     }
-    
+
 
 
     /**
@@ -260,15 +266,15 @@ class DoctorSerialController extends Controller
             }
         }
     }
-    
+
 
     public function print(Request $request)
     {
-      
+
         $reefer_id = $request->get('reefer_id');
         $date = $request->get('date');
-    
-        
+
+
         $serials = DoctorSerial::where('branch_id', auth()->user()->branch_id)
             ->when($reefer_id, function ($query) use ($reefer_id) {
                 return $query->where('reefer_id', $reefer_id);
@@ -277,16 +283,16 @@ class DoctorSerialController extends Controller
                 return $query->whereDate('date', $date);
             })
             ->get();
-    
+
             return $pdf->stream('doctor_serials.pdf');
 
     }
-    
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
+
 
 }

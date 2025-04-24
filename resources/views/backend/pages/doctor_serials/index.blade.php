@@ -53,13 +53,13 @@
                             </p>
 
                             <form method="get" class="row gx-2 gy-2 align-items-end" style="margin-top: 10px; margin-bottom: 20px;">
-                              
+
                                 <div class="col-md-3">
                                     <div class="form-group mb-0">
                                         <x-default.label required="true" for="reefer_id">Reefer Type</x-default.label>
                                         <select name="reefer_id" id="reefer_id"
                                                 style="height: 50px; font-size: 14px; padding: 10px; border-radius: 4px; width: 100%;"
-                                                class="form-control form-control-sm">
+                                                class="form-control">
                                             <option value="">Choose Reefer</option>
                                             @foreach($reefers as $reefer)
                                                 <option value="{{ $reefer->id }}" @if(request('reefer_id') == $reefer->id) selected @endif>
@@ -69,8 +69,8 @@
                                         </select>
                                     </div>
                                 </div>
-                            
-                               
+
+
                                 <div class="col-md-3">
                                     <div class="form-group mb-0">
                                         <x-default.label required="true" for="date">Date</x-default.label>
@@ -83,8 +83,8 @@
                                         />
                                     </div>
                                 </div>
-                            
-                                <div class="col-md-1">
+
+                                <div class="col-md-2">
                                     <div class="form-group mb-0">
                                         <label for="export">Export</label>
                                         <select name="export"
@@ -95,8 +95,8 @@
                                         </select>
                                     </div>
                                 </div>
-                            
-                                
+
+
                                 <div class="col-md-3 d-flex justify-content-end gap-1">
                                     <button type="submit"
                                             class="btn btn-primary btn-sm"
@@ -108,15 +108,10 @@
                                        style="height: 40px; font-size: 14px; padding: 10px 15px; border-radius: 4px;">
                                         Reset
                                     </a>
-                                    <a href="{{ route('admin.doctor_serials.print', ['reefer_id' => request('reefer_id'), 'date' => request('date')]) }}"
-                                       class="btn btn-success btn-sm"
-                                       style="height: 40px; font-size: 14px; padding: 10px 15px; border-radius: 4px;">
-                                        Print PDF
-                                    </a>
                                 </div>
                             </form>
-                            
-                            
+
+
 
                             {{-- <!-- Print Button -->
                             <a href="{{ route('admin.doctor_serials.print', ['reefer_id' => request('reefer_id'), 'date' => request('date')]) }}" class="btn btn-success btn-sm">
@@ -133,7 +128,7 @@
                                             <th>Date</th>
                                             <th>Patient Name</th>
                                             <th>Serial Number</th>
-                                            <th>Status</th>
+                                            <th>remarks</th>
                                             <th>Actions</th>
                                         </tr>
                                     </thead>
@@ -145,7 +140,7 @@
                                                 <td>{{ \Carbon\Carbon::parse($item->date)->format('Y-m-d') }}</td>
                                                 <td>{{ $item->patient_name }}</td>
                                                 <td>{{ $item->serial_number }}</td>
-                                                <td>{{ $item->status }}</td>
+                                                <td>{{ $item->remarks }}</td>
                                                 <td>
                                                     <a href="{{ route($pageHeader['edit_route'], $item->id) }}" class="badge bg-info"><i class="fas fa-pen"></i></a>
                                                     <a class="badge bg-danger" href="javascript:void(0)" onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')"><i class="fas fa-trash"></i></a>
