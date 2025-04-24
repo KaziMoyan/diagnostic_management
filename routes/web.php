@@ -61,6 +61,16 @@ Route::get('/clearall', function () {
     echo "Cleared all caches successfully.";
 });
 
+// Route for the print view
+Route::get('/doctor-serials/print', [DoctorSerialController::class, 'print'])->name('admin.doctor_serials.print');
+
+// Route::middleware(['auth'])->group(function () {
+//     Route::get('/doctor-serials/print', [DoctorSerialController::class, 'print'])->name('admin.doctor_serials.print');
+// });
+
+
+
+
 //Route::get('/dashboard', function () {
 //    return view('dashboard');
 //})->middleware(['auth', 'verified'])->name('dashboard');
