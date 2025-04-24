@@ -75,7 +75,7 @@
                                 <strong></strong> {{ $drug->duration }}
                                 <strong></strong> {{ $drug->note }}
                             </div>
-                            <hr>
+                        
                         @endforeach
                         @if($prescription->drugs->isEmpty())
                             <p>No prescribed drugs found for this prescription.</p>
@@ -84,7 +84,7 @@
 
                 </div>
 
-                <hr>
+            
 
                 <!-- Print Button and Back Button Section -->
                 <div class="d-flex justify-content-between mt-4">
