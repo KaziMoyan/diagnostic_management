@@ -97,7 +97,6 @@ class InvoiceController extends Controller
         }
 
 
-
         // Clone the query before executing
         $queryTotal = clone $query;
 
@@ -109,10 +108,28 @@ class InvoiceController extends Controller
         $discountAmount = $queryTotal->sum('discount_amount');
 
         // Get total paid amount efficiently
-        $invoiceIds = $queryTotal->pluck('id')->toArray(); // Avoid direct DB query inside another query
+//        $invoiceIds = $queryTotal->pluck('id')->toArray(); // Avoid direct DB query inside another query
 
-        $totalPaidAmount = InvoicePayment::whereIn('invoice_id', $invoiceIds)->sum('paid_amount');
-
+//        $totalPaidAmount = InvoicePayment::whereIn('invoice_id', $invoiceIds)->sum('paid_amount');
+//Payment new query
+        $query = InvoicePayment::with(['invoice.invoiceList'])
+            ->whereHas('invoice', function ($q) {
+                $q->where('branch_id', auth()->user()->branch_id);
+            });
+        // Apply date filters
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            $query->whereDate('creation_date', $nowDhaka->toDateString());
+        } else {
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $query->where('creation_date', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $query->where('creation_date', '<=', $request->end_date);
+            }
+        }
+        $totalPaidAmount = $query->sum('paid_amount');
+//Payment new query
         // Store summary data
         $data['totalAmount'] = $totalCollection;
         $data['discount_amount'] = $discountAmount;
@@ -267,7 +284,7 @@ class InvoiceController extends Controller
         $data['pageHeader'] = $this->pageHeader;
         if ($data['singleData'] = Invoice::where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
-            $data['reports']  = TestReport::where('invoice_id',$id)->get();
+            $data['reports'] = TestReport::where('invoice_id', $id)->get();
             return view('backend.pages.invoices.show', $data);
         } else {
             return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
