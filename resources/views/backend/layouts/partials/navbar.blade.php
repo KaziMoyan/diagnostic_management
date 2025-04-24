@@ -23,34 +23,42 @@
 
 
                 @if ( $userGuard->can('invoices.index') || $userGuard->can('invoices.create') || $userGuard->can('invoices.edit') || $userGuard->can('invoices.delete'))
-                <a href="{{ route('admin.invoices.create') }}" class="btn btn-info"> Invoice Creation </a>
-                <a href="{{ route('admin.invoices.index') }}" class="btn btn-success"> Invoice List </a>
+                    <a href="{{ route('admin.invoices.create') }}" class="btn btn-info"> Invoice Creation </a>
+                    <a href="{{ route('admin.invoices.index') }}" class="btn btn-success"> Invoice List </a>
                 @endif
-                    @if ( $userGuard->can('labs.index') || $userGuard->can('labs.create') || $userGuard->can('labs.edit') || $userGuard->can('labs.delete'))
+                @if ( $userGuard->can('labs.index') || $userGuard->can('labs.create') || $userGuard->can('labs.edit') || $userGuard->can('labs.delete'))
                     <a href="{{ route('admin.labs.index') }}" class="btn btn-primary"> My Lab </a>
-                    @endif
+                @endif
                 @if ( $userGuard->can('costs.index') || $userGuard->can('costs.create') || $userGuard->can('costs.edit') || $userGuard->can('costs.delete'))
                     <a href="{{ route('admin.costs.create') }}" class="btn btn-dark"> Add Cost's </a>
-                    @endif
+                @endif
             </div>
 
             <div class="d-flex align-items-center gap-1">
-
+                <span class="badge bg-danger">
+                    {{ \App\Models\SmsBalance::where('branch_id',auth()->user()->branch_id)->first()->balance }} Point's
+                </span>
                 <!-- Category -->
                 <div class="dropdown topbar-item d-none d-lg-flex">
                     <button type="button" class="topbar-button" data-toggle="fullscreen">
-                        <iconify-icon icon="solar:full-screen-broken" class="fs-24 align-middle fullscreen"></iconify-icon>
-                        <iconify-icon icon="solar:quit-full-screen-broken" class="fs-24 align-middle quit-fullscreen"></iconify-icon>
+                        <iconify-icon icon="solar:full-screen-broken"
+                                      class="fs-24 align-middle fullscreen"></iconify-icon>
+                        <iconify-icon icon="solar:quit-full-screen-broken"
+                                      class="fs-24 align-middle quit-fullscreen"></iconify-icon>
                     </button>
                 </div>
 
                 <!-- Notification -->
                 <div class="dropdown topbar-item">
-                    <button type="button" class="topbar-button position-relative" id="page-header-notifications-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <button type="button" class="topbar-button position-relative"
+                            id="page-header-notifications-dropdown" data-bs-toggle="dropdown" aria-haspopup="true"
+                            aria-expanded="false">
                         <iconify-icon icon="solar:bell-bing-broken" class="fs-24 align-middle"></iconify-icon>
-                        <span class="position-absolute topbar-badge fs-10 translate-middle badge bg-danger rounded-pill">3<span class="visually-hidden">unread messages</span></span>
+                        <span class="position-absolute topbar-badge fs-10 translate-middle badge bg-danger rounded-pill">3<span
+                                    class="visually-hidden">unread messages</span></span>
                     </button>
-                    <div class="dropdown-menu py-0 dropdown-lg dropdown-menu-end" aria-labelledby="page-header-notifications-dropdown">
+                    <div class="dropdown-menu py-0 dropdown-lg dropdown-menu-end"
+                         aria-labelledby="page-header-notifications-dropdown">
                         <div class="p-3 border-top-0 border-start-0 border-end-0 border-dashed border">
                             <div class="row align-items-center">
                                 <div class="col">
@@ -75,7 +83,8 @@
                             </a>
                         </div>
                         <div class="text-center py-3">
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm">View All Notification <i class="bx bx-right-arrow-alt ms-1"></i></a>
+                            <a href="javascript:void(0);" class="btn btn-primary btn-sm">View All Notification <i
+                                        class="bx bx-right-arrow-alt ms-1"></i></a>
                         </div>
                     </div>
                 </div>
@@ -106,16 +115,20 @@
 
                 <!-- Theme Setting -->
                 <div class="topbar-item d-none d-md-flex">
-                    <button type="button" class="topbar-button" id="theme-settings-btn" data-bs-toggle="offcanvas" data-bs-target="#theme-settings-offcanvas" aria-controls="theme-settings-offcanvas">
+                    <button type="button" class="topbar-button" id="theme-settings-btn" data-bs-toggle="offcanvas"
+                            data-bs-target="#theme-settings-offcanvas" aria-controls="theme-settings-offcanvas">
                         <iconify-icon icon="solar:settings-broken" class="fs-24 align-middle"></iconify-icon>
                     </button>
                 </div>
 
                 <!-- User -->
                 <div class="dropdown topbar-item">
-                    <a type="button" class="topbar-button" id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <a type="button" class="topbar-button" id="page-header-user-dropdown" data-bs-toggle="dropdown"
+                       aria-haspopup="true" aria-expanded="false">
                                         <span class="d-flex align-items-center">
-                                             <img class="rounded-circle" width="32" src="{{ asset('backend/assets/images/users/avatar-1.jpg') }}" alt="avatar-3">
+                                             <img class="rounded-circle" width="32"
+                                                  src="{{ asset('backend/assets/images/users/avatar-1.jpg') }}"
+                                                  alt="avatar-3">
                                         </span>
                     </a>
                     <div class="dropdown-menu dropdown-menu-end">
@@ -123,12 +136,11 @@
                         <h6 class="dropdown-header">Welcome {{ auth()->user()->name }}!</h6>
 
 
-
-
                         <div class="dropdown-divider my-1"></div>
 
                         <a class="dropdown-item text-danger" href="{{ route('admin.logout.submit') }}">
-                            <i class="bx bx-log-out fs-18 align-middle me-1"></i><span class="align-middle">Logout</span>
+                            <i class="bx bx-log-out fs-18 align-middle me-1"></i><span
+                                    class="align-middle">Logout</span>
                         </a>
                     </div>
                 </div>
@@ -142,7 +154,8 @@
     <div class="offcanvas offcanvas-end border-0" tabindex="-1" id="theme-settings-offcanvas">
         <div class="d-flex align-items-center bg-primary p-3 offcanvas-header">
             <h5 class="text-white m-0">Theme Settings</h5>
-            <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
         </div>
 
         <div class="offcanvas-body p-0">
@@ -153,12 +166,14 @@
                         <h5 class="mb-3 font-16 fw-semibold">Color Scheme</h5>
 
                         <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="data-bs-theme" id="layout-color-light" value="light">
+                            <input class="form-check-input" type="radio" name="data-bs-theme" id="layout-color-light"
+                                   value="light">
                             <label class="form-check-label" for="layout-color-light">Light</label>
                         </div>
 
                         <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="data-bs-theme" id="layout-color-dark" value="dark">
+                            <input class="form-check-input" type="radio" name="data-bs-theme" id="layout-color-dark"
+                                   value="dark">
                             <label class="form-check-label" for="layout-color-dark">Dark</label>
                         </div>
                     </div>
@@ -167,11 +182,13 @@
                         <h5 class="my-3 font-16 fw-semibold">Topbar Color</h5>
 
                         <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="data-topbar-color" id="topbar-color-light" value="light">
+                            <input class="form-check-input" type="radio" name="data-topbar-color"
+                                   id="topbar-color-light" value="light">
                             <label class="form-check-label" for="topbar-color-light">Light</label>
                         </div>
                         <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="data-topbar-color" id="topbar-color-dark" value="dark">
+                            <input class="form-check-input" type="radio" name="data-topbar-color" id="topbar-color-dark"
+                                   value="dark">
                             <label class="form-check-label" for="topbar-color-dark">Dark</label>
                         </div>
                     </div>
@@ -181,14 +198,16 @@
                         <h5 class="my-3 font-16 fw-semibold">Menu Color</h5>
 
                         <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="data-menu-color" id="leftbar-color-light" value="light">
+                            <input class="form-check-input" type="radio" name="data-menu-color" id="leftbar-color-light"
+                                   value="light">
                             <label class="form-check-label" for="leftbar-color-light">
                                 Light
                             </label>
                         </div>
 
                         <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="data-menu-color" id="leftbar-color-dark" value="dark">
+                            <input class="form-check-input" type="radio" name="data-menu-color" id="leftbar-color-dark"
+                                   value="dark">
                             <label class="form-check-label" for="leftbar-color-dark">
                                 Dark
                             </label>
@@ -199,35 +218,40 @@
                         <h5 class="my-3 font-16 fw-semibold">Sidebar Size</h5>
 
                         <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="data-menu-size" id="leftbar-size-default" value="default">
+                            <input class="form-check-input" type="radio" name="data-menu-size" id="leftbar-size-default"
+                                   value="default">
                             <label class="form-check-label" for="leftbar-size-default">
                                 Default
                             </label>
                         </div>
 
                         <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="data-menu-size" id="leftbar-size-small" value="condensed">
+                            <input class="form-check-input" type="radio" name="data-menu-size" id="leftbar-size-small"
+                                   value="condensed">
                             <label class="form-check-label" for="leftbar-size-small">
                                 Condensed
                             </label>
                         </div>
 
                         <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="data-menu-size" id="leftbar-hidden" value="hidden">
+                            <input class="form-check-input" type="radio" name="data-menu-size" id="leftbar-hidden"
+                                   value="hidden">
                             <label class="form-check-label" for="leftbar-hidden">
                                 Hidden
                             </label>
                         </div>
 
                         <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="data-menu-size" id="leftbar-size-small-hover-active" value="sm-hover-active">
+                            <input class="form-check-input" type="radio" name="data-menu-size"
+                                   id="leftbar-size-small-hover-active" value="sm-hover-active">
                             <label class="form-check-label" for="leftbar-size-small-hover-active">
                                 Small Hover Active
                             </label>
                         </div>
 
                         <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="data-menu-size" id="leftbar-size-small-hover" value="sm-hover">
+                            <input class="form-check-input" type="radio" name="data-menu-size"
+                                   id="leftbar-size-small-hover" value="sm-hover">
                             <label class="form-check-label" for="leftbar-size-small-hover">
                                 Small Hover
                             </label>

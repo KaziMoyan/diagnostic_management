@@ -127,7 +127,6 @@ class CostController extends Controller
 //            dd($request->pc_payment);
             if ($request->pc_payment=='pc_payment'){
                 if(Setting::get('pc_payment_sms')=='Yes'){
-
                     if ($request->refer_id){
                         $ref = Reefer::find($request->refer_id);
                         $message = "{$request->amount} টাকা পরিশোধ হয়েছে। - " . Setting::get('company_name');
