@@ -59,7 +59,7 @@
                 </div>
 
              
-<div class="col-md-3">
+<div class="col-md-6">
     <h4 class="font-weight-bold">Rx </h4>
     @foreach($prescription->drugs as $index => $drug)
         <div class="mb-3">
