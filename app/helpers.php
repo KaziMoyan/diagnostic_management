@@ -2,6 +2,7 @@
 
 use App\Models\Invoice;
 use App\Models\InvoicePayment;
+use App\Models\SmsBalance;
 use Carbon\Carbon;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -135,5 +136,52 @@ function currentBalanceMonth()
         <h5><strong>💰 Current Balance:</strong> <span style="float:right;">৳ ' . number_format($currentBalance, 2) . '</span></h5>
     </div>';
 }
+
+
+function smsSent($branchId, $phoneNo, $message)
+{
+    $smsBalance = SmsBalance::where('branch_id', $branchId)->first();
+
+    if ($smsBalance && $smsBalance->balance > 0) {
+        $url = "https://api.bdbulksms.net/api.php?json";
+
+        $data = json_encode([
+            'token' => '1218900244217455190829fffe80bd63d3ca92c711b70e2aff2d4',
+            'smsdata' => [
+                [
+                    'to' => '+88' . $phoneNo,
+                    'message' => $message,
+                ]
+            ],
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_ENCODING, '');
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+        $response = curl_exec($ch);
+        curl_close($ch);
+
+        $result = json_decode($response, true);
+
+        if (isset($result[0]['status']) && $result[0]['status'] === 'SENT') {
+            // Decrement balance only if SMS is actually sent
+            $smsBalance->balance = $smsBalance->balance - 1;
+            $smsBalance->save();
+
+            return 'SMS sent successfully.';
+        } else {
+            return 'SMS not sent.';
+        }
+    }
+
+    return 'Insufficient balance.';
+}
+
 
 

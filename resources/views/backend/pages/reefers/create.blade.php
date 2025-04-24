@@ -23,7 +23,7 @@
                                         <x-default.input name="name" class="form-control" id="name" type="text"></x-default.input>
                                         <x-default.input-error name="name"></x-default.input-error>
                                     </div>
-                                    <div class="form-group">
+                                    <div class="form-group col-md-6">
                                         <x-default.label required="true" for="type">Type</x-default.label>
                                         <select class="form-control" name="type" id="type">
                                             <option value="">--Choose--</option>
@@ -50,6 +50,15 @@
                                                name="phone" type="text" value="{{ old('phone') }}">
                                         @error('phone')
                                         <strong class="text-danger">{{ $errors->first('phone') }}</strong>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="office_time">Time</label>
+                                        <input id="office_time"
+                                               class="form-control"
+                                               name="office_time" type="time" value="{{ old('office_time') }}">
+                                        @error('office_time')
+                                        <strong class="text-danger">{{ $errors->first('office_time') }}</strong>
                                         @enderror
                                     </div>
                                     <div class="form-group col-md-6">

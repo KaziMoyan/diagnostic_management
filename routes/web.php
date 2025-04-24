@@ -45,14 +45,14 @@ use App\Http\Controllers\Backend\PrescriptionController;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-Route::get('/serials/public/{uniqueCode}',[SerialController::class,'indexPublic'])->name('doctor.serials.indexPublic');
-Route::get('/serials/{uniqueCode}',[SerialController::class,'index'])->name('doctor.serials.index');
-Route::get('/serials/list/{dr}/{branchId}',[SerialController::class,'serialLists']);
+Route::get('/serials/public/{uniqueCode}', [SerialController::class, 'indexPublic'])->name('doctor.serials.indexPublic');
+Route::get('/serials/{uniqueCode}', [SerialController::class, 'index'])->name('doctor.serials.index');
+Route::get('/serials/list/{dr}/{branchId}', [SerialController::class, 'serialLists']);
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::post('/update-serial-status',[SerialController::class,'updateSerialStatus']);
+Route::post('/update-serial-status', [SerialController::class, 'updateSerialStatus']);
 Route::get('/clearall', function () {
     Artisan::call('cache:clear');
     Artisan::call('route:clear');
@@ -67,8 +67,6 @@ Route::get('/doctor-serials/print', [DoctorSerialController::class, 'print'])->n
 // Route::middleware(['auth'])->group(function () {
 //     Route::get('/doctor-serials/print', [DoctorSerialController::class, 'print'])->name('admin.doctor_serials.print');
 // });
-
-
 
 
 //Route::get('/dashboard', function () {
@@ -121,8 +119,8 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('invoice_lists', InvoiceListController::class, ['names' => 'invoice_lists']);
     Route::resource('reefers', ReeferController::class, ['names' => 'reefers']);
     Route::resource('employees', EmployeeController::class, ['names' => 'employees']);
-    Route::post('admin/employees/salary/{id}',[EmployeeController::class,'salary'])->name('employees.salary');
-    Route::resource('cost-categories',CostCategoryController::class, ['names' => 'cost_categories']);
+    Route::post('admin/employees/salary/{id}', [EmployeeController::class, 'salary'])->name('employees.salary');
+    Route::resource('cost-categories', CostCategoryController::class, ['names' => 'cost_categories']);
     Route::resource('costs', CostController::class, ['names' => 'costs']);
     Route::resource('earns', EarnController::class, ['names' => 'earns']);
     Route::resource('items', ItemController::class, ['names' => 'items']);
@@ -136,21 +134,19 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::get('test-report-preview/{id}', [TestReportController::class, 'reportPdfPreview'])->name('preview-pdf-report');
 
 
-
     //Route::get('purchases/{purchaseItemId}/edititem', [PurchaseController::class, 'editItem'])->name('admin.purchases.edititem');
-   // Route::put('purchases/{purchaseItemId}/updateitem', [PurchaseController::class, 'updateItem'])->name('admin.purchases.updateitem');
+    // Route::put('purchases/{purchaseItemId}/updateitem', [PurchaseController::class, 'updateItem'])->name('admin.purchases.updateitem');
 
 
-
-   //Route::get('/purchases/edititems/{id}', [PurchaseController::class, 'edititems'])->name('admin.purchases.edititems');
+    //Route::get('/purchases/edititems/{id}', [PurchaseController::class, 'edititems'])->name('admin.purchases.edititems');
 
 
     Route::resource('payments', PaymentController::class, ['names' => 'payments']);
     Route::resource('suppliers', SupplierController::class, ['names' => 'suppliers']);
     Route::resource('labs', LabController::class, ['names' => 'labs']);
     Route::get('/labs/status/{id}', [LabController::class, 'labTestStatus'])->name('lab.test.status');
-    Route::resource('doctor-serials',DoctorSerialController::class, ['names' => 'doctor_serials']);
-    Route::resource('doctor-rooms',DoctorRoomController::class, ['names' => 'doctor_rooms']);
+    Route::resource('doctor-serials', DoctorSerialController::class, ['names' => 'doctor_serials']);
+    Route::resource('doctor-rooms', DoctorRoomController::class, ['names' => 'doctor_rooms']);
 //    Reports
 
 // Route::middleware(['auth:admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -195,12 +191,11 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
 //
 
 
-
 //    API FOR AJAX
 
-    Route::get('/get-products',[ApiController::class,'getProducts']);
-    Route::get('/get-doctors',[ApiController::class,'getDoctors']);
-    Route::get('/get-referrals',[ApiController::class,'getReefs']);
+    Route::get('/get-products', [ApiController::class, 'getProducts']);
+    Route::get('/get-doctors', [ApiController::class, 'getDoctors']);
+    Route::get('/get-referrals', [ApiController::class, 'getReefs']);
 
 });
 

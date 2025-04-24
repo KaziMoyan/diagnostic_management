@@ -86,6 +86,7 @@ class ReeferController extends Controller
             $row->designation = $request->designation;
             $row->percent = $request->percent;
             $row->type = $request->type;
+            $row->office_time = $request->office_time;
 
             if ($row->save()) {
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Reefer Created Successfully');
@@ -154,6 +155,7 @@ class ReeferController extends Controller
                     $row->designation = $request->designation;
                     $row->percent = $request->percent;
                     $row->type = $request->type;
+                    $row->office_time = $request->office_time;
 
                 if ($row->save()) {
                     return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Reefer Created Successfully');

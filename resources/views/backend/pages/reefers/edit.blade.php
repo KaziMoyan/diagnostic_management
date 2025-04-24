@@ -28,7 +28,7 @@
                                         <strong class="text-danger">{{ $errors->first('name') }}</strong>
                                         @enderror
                                     </div>
-                                    <div class="form-group">
+                                    <div class="form-group col-md-6">
                                         <x-default.label required="true" for="type">Type</x-default.label>
                                         <select class="form-control" name="type" id="type">
                                             <option value="">--Choose--</option>
@@ -58,6 +58,18 @@
                                         <strong class="text-danger">{{ $errors->first('designation') }}</strong>
                                         @enderror
                                     </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="office_time">Time</label>
+                                        <input id="office_time"
+                                               class="form-control"
+                                               name="office_time"
+                                               type="time"
+                                               value="{{ old('office_time', $edited->office_time ?? '') }}">
+                                        @error('office_time')
+                                        <strong class="text-danger">{{ $message }}</strong>
+                                        @enderror
+                                    </div>
+
                                     <div class="form-group col-md-6">
                                         <label for="percent">Percent</label>
                                         <input id="percent"

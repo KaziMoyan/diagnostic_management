@@ -70,6 +70,22 @@
                                         </select>
                                     </div>
                                     <div class="form-group">
+                                        <label for="pc_payment_sms">PC Payment SMS</label>
+                                        <select name="pc_payment_sms" id="pc_payment_sms" class="form-control">
+                                            <option value="">Choose</option>
+                                                <option value="Yes" @selected(old('pc_payment_sms', $edited['pc_payment_sms'] ?? '') == 'Yes')>Yes</option>
+                                                <option value="Yes" @selected(old('pc_payment_sms', $edited['pc_payment_sms'] ?? '') == 'No')>No</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="doctors_appointment">Doctor's Serial to get appointment </label>
+                                        <select name="doctors_appointment" id="doctors_appointment" class="form-control">
+                                            <option value="">Choose</option>
+                                                <option value="Yes" @selected(old('doctors_appointment', $edited['doctors_appointment'] ?? '') == 'Yes')>Yes</option>
+                                                <option value="Yes" @selected(old('doctors_appointment', $edited['doctors_appointment'] ?? '') == 'No')>No</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
                                         <label for="salary_category">Salary Category</label>
                                         <select name="salary_category" id="salary_category" class="form-control">
                                             <option value="">Choose</option>

@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Cost;
 use App\Models\CostCategory;
 use App\Models\Invoice;
+use App\Models\Reefer;
+use App\Models\Setting;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Database\QueryException;
@@ -122,8 +124,20 @@ class CostController extends Controller
             $row->account_type = $request->account_type ?? null;
             $row->payment_type = $request->payment_type ?? Cost::$paymentArray[0];
             $row->creation_date = $request->date ?? Carbon::now('Asia/Dhaka')->format('Y-m-d');
+//            dd($request->pc_payment);
+            if ($request->pc_payment=='pc_payment'){
+                if(Setting::get('pc_payment_sms')=='Yes'){
 
+                    if ($request->refer_id){
+                        $ref = Reefer::find($request->refer_id);
+                        $message = "{$request->amount} টাকা পরিশোধ হয়েছে। - " . Setting::get('company_name');
+                        smsSent(auth()->user()->branch_id,$ref->phone , $message);
+
+                    }
+                }
+            }
             if ($row->save()) {
+
                 return RedirectHelper::back('<strong>Congratulations!!!</strong> Cost Created Successfully');
 
             } else {

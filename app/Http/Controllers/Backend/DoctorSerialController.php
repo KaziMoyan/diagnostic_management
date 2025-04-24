@@ -6,6 +6,7 @@ use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\DoctorSerial;
 use App\Models\Reefer;
+use App\Models\Setting;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -102,8 +103,13 @@ class DoctorSerialController extends Controller
         $rules = [
             'reefer_id' => 'required',
             'patient_name' => 'required',
+            'patient_phone' => ['required', 'regex:/^01[0-9]{9}$/'],
         ];
         $request->validate($rules);
+        $dr = Reefer::find($request->reefer_id);
+        if($dr->office_time == null){
+            return RedirectHelper::backWithInputFromException('<strong>Sorry!!! </strong> Office Time Required Update from Doctor.');
+        }
         try {
             $row = new DoctorSerial();
             $row->branch_id = auth()->user()->branch_id;
@@ -115,13 +121,21 @@ class DoctorSerialController extends Controller
             $row->patient_gender = $request->patient_gender;
             $row->patient_blood_group = $request->patient_blood_group;
             $row->patient_address = $request->patient_address;
-            $row->serial_number = self::generateSerialNumber($request->reefer_id);
+            $row->serial_number = $request->serial_number;  //self::generateSerialNumber($request->reefer_id);
             $row->amount = $request->amount;
             $row->date = $request->date;
             $row->remarks = $request->remarks;
             $row->status = DoctorSerial::$statusArray[0];
 
             if ($row->save()) {
+                if(Setting::get('doctors_appointment')=='Yes') {
+                    $startTime = Carbon::parse($dr->office_time);
+                    $serial = $row->serial_number;
+                    $minutesToAdd = ($serial - 1) * 3;
+                    $approxTime = $startTime->copy()->addMinutes($minutesToAdd);
+                    $message = "হাই $request->patient_name, $dr->name দেখবেন " . $approxTime->format('h:i A') . ". ১৫মি আগে আসুন। " . Setting::get('phone_two');
+                    smsSent(auth()->user()->branch_id, $request->patient_phone, $message);
+                }
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> DoctorSerial Created Successfully');
 
             } else {

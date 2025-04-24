@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('type');
             $table->string('email')->nullable();
             $table->string('username')->nullable();
+            $table->string('office_time')->nullable();
             $table->string('password')->nullable();
             $table->timestamps();
         });

@@ -19,8 +19,7 @@
                                 @if($singleData->refer_fee_total - ($singleData->costs->sum('amount'))>0)
                                     <div class="col-md-2">
                                         <a class="btn btn-info" data-bs-toggle="modal"
-                                           data-bs-target="#referPaymentModal">Refer
-                                            Payment</a>
+                                           data-bs-target="#referPaymentModal">Refer Payment</a>
                                     </div>
 
                                     <!-- Bootstrap Modal -->
@@ -30,8 +29,7 @@
                                             <div class="modal-content">
                                                 <!-- Modal Header -->
                                                 <div class="modal-header">
-                                                    <h5 class="modal-title" id="referPaymentModalLabel">Refer
-                                                        Payment</h5>
+                                                    <h5 class="modal-title" id="referPaymentModalLabel">Refer Payment</h5>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                             aria-label="Close"></button>
                                                 </div>
@@ -39,7 +37,7 @@
                                                 <form method="post" action="{{ route('admin.costs.store') }}">
                                                     @csrf
                                                     <div class="modal-body">
-
+                                                        <input type="hidden" name="pc_payment" value="pc_payment">
 
                                                         <div class="mb-3">
                                                             <label for="referName" class="form-label">Refer Name</label>
