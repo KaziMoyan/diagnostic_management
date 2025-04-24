@@ -215,13 +215,13 @@ class AdminController extends Controller
                                 ->whereIn('category_id', $categoriesToDelete)
                                 ->delete();
                         }
-                        foreach ($categoriesToAdd as $categoryId) {
-                            $lab = new Lab();
-                            $lab->branch_id = $user->branch_id;
-                            $lab->admin_id = $user->id;
-                            $lab->category_id = $categoryId;
-                            $lab->save();
-                        }
+//                        foreach ($categoriesToAdd as $categoryId) {
+//                            $lab = new Lab();
+//                            $lab->branch_id = $user->branch_id;
+//                            $lab->admin_id = $user->id;
+//                            $lab->category_id = $categoryId;
+//                            $lab->save();
+//                        }
                     }
 
                     if ($user->save()) {
