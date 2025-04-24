@@ -59,9 +59,9 @@ class PrescriptionController extends Controller
             'edit_route' => 'admin.prescriptions.edit', // Ensure this is also defined
             'delete_route' => 'admin.prescriptions.destroy', // Ensure this is also defined
         ];
- $doctorRefferId = (Reefer::where('admin_id',auth()->id())->first())->id;
+        $doctorRefferId = (Reefer::where('admin_id', auth()->id())->first())->id;
         $prescriptions = Prescription::with('doctor')->latest()
-            ->where('reefer_id',$doctorRefferId)
+            ->where('reefer_id', $doctorRefferId)
             ->paginate(10);
 
         return view('backend.pages.prescriptions.index', compact('prescriptions', 'pageHeader'));
@@ -72,11 +72,11 @@ class PrescriptionController extends Controller
         $this->checkOwnPermission('prescriptions.create');
 
         $data['pageHeader'] = $this->pageHeader;
-        $data['doctorId'] = (Reefer::where('admin_id',auth()->id())->first())->id ;
+        $data['doctorId'] = (Reefer::where('admin_id', auth()->id())->first())->id;
         $branchId = auth()->user()->branch_id;
 
         $data['products'] = Product::where('branch_id', $branchId) // Always filter by branch
-        ->get(['name','price', 'id']);
+        ->get(['name', 'price', 'id']);
 
         return view('backend.pages.prescriptions.create', $data);
     }
@@ -90,73 +90,72 @@ class PrescriptionController extends Controller
         ]);
 //
 //        try {
-            $totalAmount= 0;
-            foreach ($request->product_ids as $item){
-                $test = Product::find($item);
-                $totalAmount += $test->price;
-            }
-            $discountOnlyTotal = ($totalAmount*$request->discount)/100;
-            $discountedAmount = ($totalAmount-($totalAmount*$request->discount)/100);
+        $totalAmount = 0;
+        foreach ($request->product_ids as $item) {
+            $test = Product::find($item);
+            $totalAmount += $test->price;
+        }
+        $discountOnlyTotal = ($totalAmount * $request->discount) / 100;
+        $discountedAmount = ($totalAmount - ($totalAmount * $request->discount) / 100);
 //            Invoice by doctor
-            $row = new Invoice();
-            $row->branch_id = auth()->user()->branch_id;
-            $row->dr_refer_id = $request->doctor;
-            $row->refer_id = $request->doctor;
-            $row->admin_id = auth()->id();
-            $row->invoice_number = self::generateInvoiceNumber();
-            $row->discount_by = auth()->user()->name;
-            $row->total_amount = $discountedAmount;
-            $row->discount_amount = $discountOnlyTotal;
-                $row->refer_fee_total = self::refferAmount($request->doctor, ($discountedAmount + $discountOnlyTotal), $discountOnlyTotal);
-                $row->refer_fee_total_agent = 0.00;
-            $row->delivery_at = Carbon::now('Asia/Dhaka');
-            $row->payment_type = 'Cash';
-            $row->patient_name = $request->patient_name;
-            $row->patient_age_year = $request->patient_age_year;
-            $row->patient_gender = $request->patient_gender;
-            $row->patient_blood_group = $request->patient_blood_group;
-            $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
-            $row->save();
+        $row = new Invoice();
+        $row->branch_id = auth()->user()->branch_id;
+        $row->patient_no = self::getNextPatientNo();
+        $row->dr_refer_id = $request->doctor;
+        $row->refer_id = $request->doctor;
+        $row->admin_id = auth()->id();
+        $row->invoice_number = self::generateInvoiceNumber();
+        $row->discount_by = auth()->user()->name;
+        $row->total_amount = $discountedAmount;
+        $row->discount_amount = $discountOnlyTotal;
+        $row->refer_fee_total = self::refferAmount($request->doctor, ($discountedAmount + $discountOnlyTotal), $discountOnlyTotal);
+        $row->refer_fee_total_agent = 0.00;
+        $row->delivery_at = Carbon::now('Asia/Dhaka');
+        $row->payment_type = 'Cash';
+        $row->patient_name = $request->patient_name;
+        $row->patient_age_year = $request->patient_age_year;
+        $row->patient_gender = $request->patient_gender;
+        $row->patient_blood_group = $request->patient_blood_group;
+        $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
+        $row->save();
 
-            foreach ($request->product_ids as $product){
-                $test = Product::find($product);
-                InvoiceList::create([
-                    'branch_id' => auth()->user()->branch_id,
-                    'invoice_id' => $row->id,
-//                        'admin_id' => auth()->id(),
-                    'product_id' => $test->id,
-                    'price' => $test->price,
-                    'refer_fee' => $test->refer_fee,
-                ]);
-            }
-//            Invoice by doctor
-
-
-
-
-            $prescription = Prescription::create([
+        foreach ($request->product_ids as $product) {
+            $test = Product::find($product);
+            InvoiceList::create([
                 'branch_id' => auth()->user()->branch_id,
                 'invoice_id' => $row->id,
-                'reefer_id' => $request->doctor,
-                'investigation' => $request->investigation,
-                'diagnosis' => $request->diagnosis,
+//                        'admin_id' => auth()->id(),
+                'product_id' => $test->id,
+                'price' => $test->price,
+                'refer_fee' => $test->refer_fee,
             ]);
+        }
+//            Invoice by doctor
 
-            if ($request->drug_name) {
-                foreach ($request->drug_name as $index => $name) {
-                    $drug = new Drug();
-                    $drug->prescription_id = $prescription->id;
-                    $drug->name = $request->drug_name[$index];
-                    $drug->rule = $request->drug_rule[$index];
-                    $drug->time = $request->drug_time[$index];
-                    $drug->note = $request->drug_note[$index];
-                    $drug->duration = $request->drug_duration[$index];
 
-                    $drug->save();
-                }
+        $prescription = Prescription::create([
+            'branch_id' => auth()->user()->branch_id,
+            'invoice_id' => $row->id,
+            'reefer_id' => $request->doctor,
+            'investigation' => $request->investigation,
+            'diagnosis' => $request->diagnosis,
+        ]);
+
+        if ($request->drug_name) {
+            foreach ($request->drug_name as $index => $name) {
+                $drug = new Drug();
+                $drug->prescription_id = $prescription->id;
+                $drug->name = $request->drug_name[$index];
+                $drug->rule = $request->drug_rule[$index];
+                $drug->time = $request->drug_time[$index];
+                $drug->note = $request->drug_note[$index];
+                $drug->duration = $request->drug_duration[$index];
+
+                $drug->save();
             }
+        }
 
-            return RedirectHelper::routeSuccess('admin.prescriptions.index', '<strong>Success!</strong> Prescription created successfully!');
+        return RedirectHelper::routeSuccess('admin.prescriptions.index', '<strong>Success!</strong> Prescription created successfully!');
 //        } catch (\Exception $e) {
 //            return RedirectHelper::backWithInputFromException($e);
 //        }
@@ -167,10 +166,10 @@ class PrescriptionController extends Controller
         $this->checkOwnPermission('prescriptions.index');
 
         $data['pageHeader'] = $this->pageHeader;
-        if($data['prescription'] = Prescription::with('drugs', 'doctor')->find($id)){
-            $data['tests'] = InvoiceList::where('invoice_id',$data['prescription']->invoice_id)->get();
-        return view('backend.pages.prescriptions.show', $data);
-        }else{
+        if ($data['prescription'] = Prescription::with('drugs', 'doctor')->find($id)) {
+            $data['tests'] = InvoiceList::where('invoice_id', $data['prescription']->invoice_id)->get();
+            return view('backend.pages.prescriptions.show', $data);
+        } else {
             return RedirectHelper::backWithInputFromException('<strong>Sorry!!! </strong> No Data Found.');
         }
 
@@ -266,5 +265,12 @@ class PrescriptionController extends Controller
 //        dd(round((($ref->percent*$totalAmount)/100)-$discount));
         return round((($ref->percent * $totalAmount) / 100) - $discount) > 0 ? round((($ref->percent * $totalAmount) / 100) - $discount) : 0;
     }
+
+    public function getNextPatientNo()
+    {
+        $latestPatientNo = Invoice::where('branch_id',auth()->user()->branch_id)->max('patient_no');
+        return $latestPatientNo ? $latestPatientNo + 1 : 1;
+    }
+
 
 }

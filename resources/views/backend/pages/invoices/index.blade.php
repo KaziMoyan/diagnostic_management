@@ -35,16 +35,16 @@
                                                value="{{ request('end_date') }}">
                                     </div>
 
-                                    <div class="col-md-2"> 
+                                    <div class="col-md-2">
                                         <label for="due_filter" class="form-label">Due:</label>
                                         <select name="due" id="due_filter" class="form-control form-control-sm" onchange="this.form.submit()">
                                             <option value="">Select</option>
                                             <option value="yes" {{ request('due') == 'yes' ? 'selected' : '' }}>Yes</option>
                                             <option value="no" {{ request('due') == 'no' ? 'selected' : '' }}>No</option>
-                                        </select>                                        
+                                        </select>
                                     </div>
-                                    
-                                    
+
+
                                     <div class="col-md-2">
                                         <label for="end_date">Invoice:</label>
                                         <input type="text" name="invoice_number" id="invoice_number"
@@ -72,7 +72,7 @@
                                     <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>Name</th>
+                                        <th>Name [Id]</th>
                                         <th>DR</th>
                                         <th>Reefer By</th>
                                         <th>Total</th>
@@ -88,7 +88,7 @@
                                     @forelse($datas as $item)
                                         <tr id="table-data{{ $item->id }}">
                                             <td>{{ $loop->index + 1 }}. {{ $item->invoice_number }}</td>
-                                            <td>{{ $item->patient_name ?? 'NA'}}</td>
+                                            <td>{{ $item->patient_name ?? 'NA'}} [{{ $item->patient_no }}]</td>
                                             <td>{{ $item->reeferDr->name ?? 'NA' }}</td>
                                             <td>{{ $item->reeferBy->name ?? 'NA' }}
                                                 ({{ $item->refer_fee_total - ($item->costs->sum('amount')) }})

@@ -32,7 +32,7 @@
                                     <tbody>
                                     <tr>
                                         <th>Invoice:</th>
-                                        <td>{{ $singleData->invoice_number }}</td>
+                                        <td>{{ $singleData->invoice_number }} || (Patient Id -{{ $singleData->patient_no }})</td>
                                     </tr>
                                     <tr>
                                         <th>Patient Name:</th>

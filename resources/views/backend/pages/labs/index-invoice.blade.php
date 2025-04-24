@@ -52,7 +52,7 @@
                                 <table class="table table-striped">
                                     <thead>
                                     <tr>
-                                        <th>#</th>
+                                        <th># [Patient Id]</th>
                                         <th>Name</th>
                                         <th>DR</th>
                                         <th>LAB</th>
@@ -62,7 +62,7 @@
                                     <tbody>
                                     @forelse($datas as $item)
                                         <tr id="table-data{{ $item->id }}">
-                                            <td>{{ $loop->index + 1 }}. {{ $item->invoice_number }}</td>
+                                            <td>{{ $loop->index + 1 }}. {{ $item->invoice_number }} [{{ $item->patient_no }}]</td>
                                             <td>{{ $item->patient_name ?? 'NA'}}</td>
                                             <td>{{ $item->reeferDr->name ?? 'NA' }}</td>
 

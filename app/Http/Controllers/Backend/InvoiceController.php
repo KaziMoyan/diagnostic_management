@@ -118,7 +118,7 @@ class InvoiceController extends Controller
             });
         // Apply date filters
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
-            $query->whereDate('creation_date', $nowDhaka->toDateString());
+            $query->whereDate('creation_date', $nowDhaka);
         } else {
             if ($request->filled('start_date') && $request->filled('end_date')) {
                 $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
@@ -202,6 +202,7 @@ class InvoiceController extends Controller
             $invoiceId = \DB::transaction(function () use ($rules, $request) {
                 $row = new Invoice();
                 $row->branch_id = auth()->user()->branch_id;
+                $row->patient_no = self::getNextPatientNo();
                 $row->dr_refer_id = $request['customerDetails']['dr_refer_id'];
                 $row->refer_id = $request['customerDetails']['refer_id'];
                 $row->admin_id = auth()->id();
@@ -506,6 +507,12 @@ class InvoiceController extends Controller
             RedirectHelper::backWithInputFromException();
         }
     }
+    public function getNextPatientNo()
+    {
+        $latestPatientNo = Invoice::where('branch_id',auth()->user()->branch_id)->max('patient_no');
+        return $latestPatientNo ? $latestPatientNo + 1 : 1;
+    }
+
 
 
 }

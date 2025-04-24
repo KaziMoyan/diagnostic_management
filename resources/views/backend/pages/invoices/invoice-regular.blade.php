@@ -131,7 +131,7 @@
 <table class="details">
     <tr>
         <th>Patient ID</th>
-        <td>{{ $invoice->id }}</td>
+        <td>{{ $invoice->patient_no }}</td>
         <th>Date</th>
         <td>{{ $invoice->created_at }}</td>
     </tr>
@@ -242,5 +242,7 @@
 <img src="{{ asset('note.png') }}" alt="Logo" style="height: 20px;">
 
 {{--{!! \App\Models\Setting::get('footer_invoice') !!}--}}
+<span style="text-align: left; font-size: 6px;"> {{ $invoice->id }}</span>
+
 </body>
 </html>
