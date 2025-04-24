@@ -22,6 +22,7 @@ class DoctorSerial extends Model
         'serial_number',
         'amount',
         'date',
+        'remarks',
         'status',
     ];
     public static $statusArray=['Pending','Checking','Complete','Rejected'];

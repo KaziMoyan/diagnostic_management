@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('patient_blood_group')->nullable();
             $table->string('patient_address')->nullable();
             $table->string('serial_number')->nullable();
+            $table->string('remarks')->nullable();
             $table->decimal('amount', 15, 2)->nullable();
             $table->string('date')->default(DB::raw('CURRENT_DATE'));
             $table->string('status')->default(DoctorSerial::$statusArray[0])->nullable();
