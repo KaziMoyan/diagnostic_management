@@ -11,6 +11,7 @@ class Prescription extends Model
 
     protected $fillable = [
         'branch_id',
+        'invoice_id',
         'reefer_id',
         'investigation',
         'diagnosis',

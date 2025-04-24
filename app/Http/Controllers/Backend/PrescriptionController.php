@@ -10,6 +10,7 @@ use App\Models\Prescription;
 use App\Models\Drug;
 use App\Models\Product;
 use App\Models\Reefer;
+use App\Models\TestReport;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
@@ -135,6 +136,7 @@ class PrescriptionController extends Controller
 
             $prescription = Prescription::create([
                 'branch_id' => auth()->user()->branch_id,
+                'invoice_id' => $row->id,
                 'reefer_id' => $request->doctor,
                 'investigation' => $request->investigation,
                 'diagnosis' => $request->diagnosis,
@@ -166,6 +168,7 @@ class PrescriptionController extends Controller
 
         $data['pageHeader'] = $this->pageHeader;
         if($data['prescription'] = Prescription::with('drugs', 'doctor')->find($id)){
+            $data['tests'] = InvoiceList::where('invoice_id',$data['prescription']->invoice_id)->get();
         return view('backend.pages.prescriptions.show', $data);
         }else{
             return RedirectHelper::backWithInputFromException('<strong>Sorry!!! </strong> No Data Found.');

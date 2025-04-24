@@ -5,95 +5,101 @@
 @endsection
 
 @section('admin-content')
-<div class="container mt-5">
-   
-    <div class="card shadow">
-        <div class="card-header bg-primary text-white text-center">
-            <h3 class="mb-0">Prescription Details</h3>
-        </div>
-        <div class="card-body">
-          
-            <div class="text-center mb-4">
-                <h4 class="font-weight-bold">Doctor's Prescription</h4>
-                <p class="mb-1"><strong>Doctor:</strong> {{ $prescription->doctor->name ?? 'N/A' }}</p>
-                <p><strong>Issued Date:</strong> {{ $prescription->created_at->format('d M Y') }}</p>
+    <div class="container mt-5">
+
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h3 class="mb-0">Prescription Details</h3>
             </div>
+            <div class="card-body">
 
-            <hr>
+                <div class="text-center mb-4">
+                    <h4 class="font-weight-bold">Doctor's Prescription</h4>
+                    <p class="mb-1"><strong>Doctor:</strong> {{ $prescription->doctor->name ?? 'N/A' }}</p>
+                    <p><strong>Issued Date:</strong> {{ $prescription->created_at->format('d M Y') }}</p>
+                </div>
 
-            
-            <div class="row mb-4">
-                <div class="col-md-3">
-                    <strong>Patient Name:</strong>
-                    <p>{{ $prescription->patient_name ?? 'N/A' }}</p>
-                </div>
-                <div class="col-md-3">
-                    <strong>Age:</strong>
-                    <p>{{ $prescription->patient_age_year ?? 'N/A' }}</p>
-                </div>
-                <div class="col-md-3">
-                    <strong>Blood Group:</strong>
-                    <p>{{ $prescription->patient_blood_group ?? 'N/A' }}</p>
-                </div>
-                <div class="col-md-3">
-                    <strong>Gender:</strong>
-                    <p>{{ $prescription->patient_gender ?? 'N/A' }}</p>
-                </div>
-            </div>
+                <hr>
 
-            <hr>
 
-            
-            <div class="row">
-               
-                <div class="col-md-6">
-                    <h4 class="font-weight-bold">CC </h4>
-                    <div class="mb-3">
-                        <strong>Diagnosis:</strong>
-                        <p>{{ $prescription->diagnosis ?? 'N/A' }}</p>
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <strong>Patient Name:</strong>
+                        <p>{{ $prescription->patient_name ?? 'N/A' }}</p>
                     </div>
-                    <div class="mb-3">
-                        <strong>Investigation:</strong>
-                        <p>{{ $prescription->investigation ?? 'N/A' }}</p>
+                    <div class="col-md-3">
+                        <strong>Age:</strong>
+                        <p>{{ $prescription->patient_age_year ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Blood Group:</strong>
+                        <p>{{ $prescription->patient_blood_group ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Gender:</strong>
+                        <p>{{ $prescription->patient_gender ?? 'N/A' }}</p>
                     </div>
                 </div>
 
-             
-<div class="col-md-3">
-    <h4 class="font-weight-bold">Rx </h4>
-    @foreach($prescription->drugs as $index => $drug)
-        <div class="mb-3">
-            <strong>{{ $index + 1 }}.</strong> 
-            <strong></strong> {{ $drug->name }} 
-            <strong></strong> {{ $drug->rule }} 
-            <strong></strong> {{ $drug->time }} 
-            <strong></strong> {{ $drug->duration }} 
-            <strong></strong> {{ $drug->note }} 
-        </div>
-        <hr>
-    @endforeach
-    @if($prescription->drugs->isEmpty())
-        <p>No prescribed drugs found for this prescription.</p>
-    @endif
-</div>
+                <hr>
 
-            </div>
 
-            <hr>
+                <div class="row">
 
-            <!-- Print Button and Back Button Section -->
-            <div class="d-flex justify-content-between mt-4">
-                <a href="{{ route($pageHeader['index_route']) }}" class="btn btn-secondary">← Back to All Prescriptions</a>
-                <button class="btn btn-success" onclick="window.print();">Print Prescription</button>
+                    <div class="col-md-3">
+                        <h4 class="font-weight-bold">CC </h4>
+                        <div class="mb-3">
+                            <p>{{ $prescription->diagnosis ?? 'N/A' }}</p>
+                        </div>
+                        <h4 class="font-weight-bold">OE </h4>
+                        <div class="mb-3">
+                            <p>{{ $prescription->investigation ?? 'N/A' }}</p>
+                        </div>
+                        <h4 class="font-weight-bold">Advice </h4>
+                        <div class="mb-3">
+                            @foreach($tests as $item)
+                            <p>{{ $item->product->name }},</p>
+                            @endforeach
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-9">
+                        <h4 class="font-weight-bold">Rx, </h4>
+                        @foreach($prescription->drugs as $index => $drug)
+                            <div class="mb-3">
+                                <strong>{{ $index + 1 }}.</strong>
+                                <strong></strong> {{ $drug->name }}
+                                <strong></strong> {{ $drug->rule }}
+                                <strong></strong> {{ $drug->time }}
+                                <strong></strong> {{ $drug->duration }}
+                                <strong></strong> {{ $drug->note }}
+                            </div>
+                            <hr>
+                        @endforeach
+                        @if($prescription->drugs->isEmpty())
+                            <p>No prescribed drugs found for this prescription.</p>
+                        @endif
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <!-- Print Button and Back Button Section -->
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{{ route($pageHeader['index_route']) }}" class="btn btn-secondary">← Back to All
+                        Prescriptions</a>
+                    <button class="btn btn-success" onclick="window.print();">Print Prescription</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 @endsection
 
 @push('styles')
     <style>
-        
+
         @media print {
             body {
                 margin: 0;
@@ -118,19 +124,19 @@
                 box-sizing: border-box;
             }
 
-            
+
             .row {
                 display: flex;
                 justify-content: space-between;
-                flex-wrap: wrap; 
+                flex-wrap: wrap;
             }
 
             .col-md-6 {
-                width: 50%; 
+                width: 50%;
                 margin-bottom: 10px;
             }
 
-           
+
             .row.mb-4 {
                 display: flex;
                 justify-content: space-between;
@@ -140,12 +146,12 @@
                 width: 23%;
             }
 
-           
+
             .table, .table th, .table td {
-                display: none; 
+                display: none;
             }
 
-            
+
             h4.font-weight-bold {
                 margin-top: 20px;
                 font-size: 22px;
@@ -159,18 +165,18 @@
                 margin-bottom: 8px;
             }
 
-            
+
             hr {
                 margin: 10px 0;
             }
 
-            
+
             .btn {
                 display: none;
             }
         }
 
-        
+
         .card-body p {
             margin: 0;
         }

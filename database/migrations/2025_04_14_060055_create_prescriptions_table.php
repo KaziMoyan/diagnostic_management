@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('prescriptions', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('branch_id');
+            $table->unsignedBigInteger('invoice_id');
             $table->unsignedBigInteger('reefer_id');
             $table->text('investigation')->nullable();
             $table->text('diagnosis')->nullable();
