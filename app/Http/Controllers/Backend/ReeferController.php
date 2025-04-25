@@ -42,12 +42,17 @@ class ReeferController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
         $this->checkOwnPermission('reefers.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = Reefer::where('branch_id', auth()->user()->branch_id)
-            ->orderBy('id', 'DESC')->paginate(10);
+        $query = Reefer::where('branch_id', auth()->user()->branch_id);
+
+        if ($request->filled('name')) {
+            $query->where('name', 'like', '%' . $request->name . '%');
+        }
+
+        $data['datas'] = $query->orderBy('id', 'DESC')->paginate(10);
         return view('backend.pages.reefers.index', $data);
     }
 
@@ -145,7 +150,6 @@ class ReeferController extends Controller
             $request->validate([
                 'name' => 'required|max:200',
                 'percent' => 'required',
-
             ]);
             try {
                 if($row = Reefer::where('branch_id', auth()->user()->branch_id)

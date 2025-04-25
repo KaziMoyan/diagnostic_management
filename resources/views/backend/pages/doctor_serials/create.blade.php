@@ -49,6 +49,14 @@
                                             <x-default.input name="patient_phone" class="form-control" id="patient_phone" type="text" placeholder="Enter phone number" />
                                             <x-default.input-error name="patient_phone" />
                                         </div>
+                                        <!-- Patient Phone -->
+                                        <div class="form-group col-md-6">
+                                            <x-default.label for="patient_age_year">Patient Age</x-default.label>
+                                            <x-default.input name="patient_age_year" class="form-control"
+                                                             id="patient_age_year" type="text"
+                                                             placeholder="Enter Age"/>
+                                            <x-default.input-error name="patient_age_year"/>
+                                        </div>
 
                                         <!-- Patient Phone -->
                                         <div class="form-group col-md-6">
@@ -77,6 +85,14 @@
                                             <x-default.input name="remarks" class="form-control" id="remarks" type="text" placeholder="Enter Remarks" />
                                             <x-default.input-error name="remarks" />
                                         </div>
+                                    </div>
+
+                                    <!-- Patient Phone -->
+                                    <div class="form-group col-md-6">
+                                        <x-default.label for="send_sms">Send sms</x-default.label>
+                                        <input name="send_sms" checked id="send_sms" type="radio" value="yes"/>Yes
+                                        <input name="send_sms" id="send_sms" type="radio" value="no"/>No
+                                        <x-default.input-error name="send_sms" />
                                     </div>
 
                                     <div class="d-flex justify-content-end mt-3">

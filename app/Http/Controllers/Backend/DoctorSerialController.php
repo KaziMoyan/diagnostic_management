@@ -98,12 +98,12 @@ class DoctorSerialController extends Controller
      */
     public function store(Request $request)
     {
-
+//return $request;
         $this->checkOwnPermission('doctor_serials.create');
         $rules = [
             'reefer_id' => 'required',
             'patient_name' => 'required',
-            'patient_phone' => ['required', 'regex:/^01[0-9]{9}$/'],
+            'patient_phone' => ['nullable', 'regex:/^01[0-9]{9}$/'],
         ];
         $request->validate($rules);
         $dr = Reefer::find($request->reefer_id);
@@ -128,13 +128,26 @@ class DoctorSerialController extends Controller
             $row->status = DoctorSerial::$statusArray[0];
 
             if ($row->save()) {
+                if($request->send_sms=='yes') {
                 if(Setting::get('doctors_appointment')=='Yes') {
                     $startTime = Carbon::parse($dr->office_time);
                     $serial = $row->serial_number;
                     $minutesToAdd = ($serial - 1) * 3;
                     $approxTime = $startTime->copy()->addMinutes($minutesToAdd);
-                    $message = "হাই $request->patient_name, $dr->name দেখবেন " . $approxTime->format('h:i A') . ". ১৫মি আগে আসুন। " . Setting::get('phone_two');
+                    $format = Setting::get('doctors_appointment_sms_format');
+                    $message = str_replace(
+                        ['{patient_name}', '{serial}', '{date}', '{time}','{doctor}'],
+                        [
+                            $request->patient_name,
+                            $serial,
+                            \Carbon\Carbon::parse($request->date)->format('d/m/y'),
+                            $approxTime->format('g:i A'),
+                            $dr->name
+                        ],
+                        $format
+                    );
                     smsSent(auth()->user()->branch_id, $request->patient_phone, $message);
+                }
                 }
                 return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> DoctorSerial Created Successfully');
 
@@ -187,18 +200,11 @@ class DoctorSerialController extends Controller
     public function edit($id)
 {
     $this->checkOwnPermission('doctor_serials.edit');
-
-
     $data['edited'] = DoctorSerial::where('branch_id', auth()->user()->branch_id)
         ->find($id);
-
-
     $data['reefers'] = Reefer::where('branch_id', auth()->user()->branch_id)
         ->get();
-
     $data['pageHeader'] = $this->pageHeader;
-
-
     if ($data['edited']) {
         return view('backend.pages.doctor_serials.edit', $data);
     } else {
@@ -218,19 +224,14 @@ class DoctorSerialController extends Controller
     public function update(Request $request, $id)
     {
         $this->checkOwnPermission('doctor_serials.edit');
-
         $request->validate([
             'reefer_id' => 'required',
             'patient_name' => 'required|max:200',
             'date' => 'required|date',
         ]);
-
         try {
-
             $doctorSerial = DoctorSerial::where('branch_id', auth()->user()->branch_id)
                 ->findOrFail($id);
-
-
             $doctorSerial->reefer_id = $request->reefer_id;
             $doctorSerial->patient_name = $request->patient_name;
             $doctorSerial->patient_age_year = $request->patient_age_year;
@@ -280,33 +281,6 @@ class DoctorSerialController extends Controller
             }
         }
     }
-
-
-    public function print(Request $request)
-    {
-
-        $reefer_id = $request->get('reefer_id');
-        $date = $request->get('date');
-
-
-        $serials = DoctorSerial::where('branch_id', auth()->user()->branch_id)
-            ->when($reefer_id, function ($query) use ($reefer_id) {
-                return $query->where('reefer_id', $reefer_id);
-            })
-            ->when($date, function ($query) use ($date) {
-                return $query->whereDate('date', $date);
-            })
-            ->get();
-
-            return $pdf->stream('doctor_serials.pdf');
-
-    }
-
-
-
-
-
-
 
 
 }

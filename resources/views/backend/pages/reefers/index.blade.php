@@ -10,7 +10,6 @@
     <div class="main-panel">
         <div class="content-wrapper">
             <div class="row">
-
                 <div class="col-lg-12 grid-margin stretch-card">
                     <div class="card">
                         <div class="card-body">
@@ -18,6 +17,14 @@
                             <p class="card-description">
                                 @include('backend.layouts.partials.message')
                             </p>
+                            <form action="" method="get" class="row">
+                                <div class="form-group col-md-3">
+                                    <input type="text" name="name" class="form-control">
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <button class="btn btn-info">Search</button>
+                                </div>
+                            </form>
                             <div class="table-responsive">
                                 <table class="table table-striped">
                                     <thead>

@@ -82,6 +82,7 @@
     <tr>
         <th>Serial No</th>
         <th>Patient Name</th>
+        <th>Age</th>
         <th>Phone</th>
     </tr>
     </thead>
@@ -90,6 +91,7 @@
         <tr>
             <td>{{ $item->serial_number }}</td>
             <td>{{ $item->patient_name }}</td>
+            <td>{{ $item->patient_age_year }}</td>
             <td>{{ $item->patient_phone }}</td>
         </tr>
     @endforeach

@@ -36,7 +36,8 @@
 
             <div class="d-flex align-items-center gap-1">
                 <span class="badge bg-danger">
-                    {{ \App\Models\SmsBalance::where('branch_id',auth()->user()->branch_id)->first()->balance }} Point's
+
+                    {{ \App\Models\SmsBalance::where('branch_id',auth()->user()->branch_id)->first()->balance ?? 0 }} Point's
                 </span>
                 <!-- Category -->
                 <div class="dropdown topbar-item d-none d-lg-flex">

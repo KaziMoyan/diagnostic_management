@@ -74,7 +74,7 @@
                                         <select name="pc_payment_sms" id="pc_payment_sms" class="form-control">
                                             <option value="">Choose</option>
                                                 <option value="Yes" @selected(old('pc_payment_sms', $edited['pc_payment_sms'] ?? '') == 'Yes')>Yes</option>
-                                                <option value="Yes" @selected(old('pc_payment_sms', $edited['pc_payment_sms'] ?? '') == 'No')>No</option>
+                                                <option value="No" @selected(old('pc_payment_sms', $edited['pc_payment_sms'] ?? '') == 'No')>No</option>
                                         </select>
                                     </div>
                                     <div class="form-group">
@@ -82,8 +82,17 @@
                                         <select name="doctors_appointment" id="doctors_appointment" class="form-control">
                                             <option value="">Choose</option>
                                                 <option value="Yes" @selected(old('doctors_appointment', $edited['doctors_appointment'] ?? '') == 'Yes')>Yes</option>
-                                                <option value="Yes" @selected(old('doctors_appointment', $edited['doctors_appointment'] ?? '') == 'No')>No</option>
+                                                <option value="No" @selected(old('doctors_appointment', $edited['doctors_appointment'] ?? '') == 'No')>No</option>
                                         </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="doctors_appointment_sms_format">
+                                            Doctor's Serial to get appointment TEXT
+                                            <br>
+                                            {patient_name}', '{serial}', '{date}', '{time}','{doctor}
+                                        </label>
+                                        <textarea name="doctors_appointment_sms_format" id="doctors_appointment_sms_format" rows="7"
+                                                  class="form-control">{{ $edited['doctors_appointment_sms_format'] ?? '' }}</textarea>
                                     </div>
                                     <div class="form-group">
                                         <label for="salary_category">Salary Category</label>
@@ -95,6 +104,7 @@
                                             @endforeach
                                         </select>
                                     </div>
+
 
                                     <div class="form-group">
                                         <label for="footer_invoice">Footer Invoice</label>
