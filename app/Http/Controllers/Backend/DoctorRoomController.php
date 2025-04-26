@@ -84,7 +84,7 @@ class DoctorRoomController extends Controller
         ];
         $request->validate($rules);
         try {
-            if(!Reefer::find( $request->reefer_id)){
+            if(!DoctorRoom::where('reefer_id',$request->reefer_id)->first()){
             $row = new DoctorRoom();
             $row->branch_id = auth()->user()->branch_id;
             $row->reefer_id = $request->reefer_id;

@@ -131,91 +131,6 @@
             @endif
 
 
-            {{--   Test Report Demo's   --}}
-            @if ( $userGuard->can('test_report_demos.index') || $userGuard->can('test_report_demos.create') || $userGuard->can('test_report_demos.edit') || $userGuard->can('test_report_demos.delete'))
-                <li class="nav-item">
-                    <a class="nav-link menu-arrow {{ Route::is('admin.test_report_demos.create') || Route::is('admin.test_report_demos.index') ? 'active' : 'collapsed' }}"
-                       href="#sidebarTestReportDemo" data-bs-toggle="collapse" role="button"
-                       aria-expanded="false" aria-controls="sidebarTestReportDemo">
-                                   <span class="nav-icon">
-                                        <i class="fas fa-user-secret"></i>
-                                   </span>
-                        <span class="nav-text"> Test Report Demo's </span>
-                    </a>
-                    <div
-                        class="{{ Route::is('admin.test_report_demos.create') || Route::is('admin.test_report_demos.index') ? 'active' : 'collapse' }}"
-                        id="sidebarTestReportDemo">
-                        <ul class="nav sub-navbar-nav">
-                            <li class="sub-nav-item">
-                                <a class="sub-nav-link"
-                                   href="{{ route('admin.test_report_demos.create') }}">{{ __('language.create') }}</a>
-                            </li>
-                            <li class="sub-nav-item">
-                                <a class="sub-nav-link"
-                                   href="{{ route('admin.test_report_demos.index') }}">{{ __('language.list') }}</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-            @endif
-        {{--   Prescriptions   --}}
-@if (
-    $userGuard->can('prescriptions.index') || $userGuard->can('prescriptions.create') ||
-    $userGuard->can('drugs.index') || $userGuard->can('drugs.create')
-)
-    <li class="nav-item">
-        <a class="nav-link menu-arrow {{ Route::is('admin.prescriptions.*') || Route::is('admin.drugs.*') ? 'active' : 'collapsed' }}"
-           href="#sidebarPrescription" data-bs-toggle="collapse" role="button"
-           aria-expanded="false" aria-controls="sidebarPrescription">
-            <span class="nav-icon">
-                <i class="fas fa-prescription-bottle-alt"></i>
-            </span>
-            <span class="nav-text"> Prescriptions </span>
-        </a>
-        <div class="{{ Route::is('admin.prescriptions.*') || Route::is('admin.drugs.*') ? 'active' : 'collapse' }}"
-             id="sidebarPrescription">
-            <ul class="nav sub-navbar-nav">
-
-                {{-- Prescriptions Create --}}
-                @if ($userGuard->can('prescriptions.create'))
-                    <li class="sub-nav-item">
-                        <a class="sub-nav-link" href="{{ route('admin.prescriptions.create') }}">
-                            Create Prescription
-                        </a>
-                    </li>
-                @endif
-
-                {{-- Prescriptions List --}}
-                @if ($userGuard->can('prescriptions.index'))
-                    <li class="sub-nav-item">
-                        <a class="sub-nav-link" href="{{ route('admin.prescriptions.index') }}">
-                            Prescription List
-                        </a>
-                    </li>
-                @endif
-
-                {{-- Drugs Create --}}
-                @if ($userGuard->can('drugs.create'))
-                    <li class="sub-nav-item">
-                        <a class="sub-nav-link" href="{{ route('admin.drugs.create') }}">
-                            Add Drug
-                        </a>
-                    </li>
-                @endif
-
-                {{-- Drugs List --}}
-                @if ($userGuard->can('drugs.index'))
-                    <li class="sub-nav-item">
-                        <a class="sub-nav-link" href="{{ route('admin.drugs.index') }}">
-                            Drug List
-                        </a>
-                    </li>
-                @endif
-
-            </ul>
-        </div>
-    </li>
-@endif
             {{--   Category's   --}}
             @if ( $userGuard->can('categories.index') || $userGuard->can('categories.create') || $userGuard->can('categories.edit') || $userGuard->can('categories.delete'))
                 <li class="nav-item">
@@ -247,10 +162,6 @@
                     </div>
                 </li>
             @endif
-
-
-
-
 
             {{--   Product's   --}}
 
@@ -380,6 +291,38 @@
                     </div>
                 </li>
             @endif
+            {{--   Earn's   --}}
+            @if ( $userGuard->can('earns.index') || $userGuard->can('earns.create') || $userGuard->can('earns.edit') || $userGuard->can('earns.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.earns.create') || Route::is('admin.earns.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarEarn" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarEarn">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text">Earn</span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.earns.create') || Route::is('admin.earns.index') ? 'active' : 'collapse' }}"
+                        id="sidebarEarn">
+                        <ul class="nav sub-navbar-nav">
+                            @if ($userGuard->can('earns.create'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.earns.create') }}">{{ __('language.create') }}</a>
+                                </li>
+                            @endif
+                            @if ($userGuard->can('earns.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.earns.index') }}">{{ __('language.list') }}</a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
 
             {{--   CostCategory's   --}}
             @if ( $userGuard->can('cost_categories.index') || $userGuard->can('cost_categories.create') || $userGuard->can('cost_categories.edit') || $userGuard->can('cost_categories.delete'))
@@ -446,6 +389,34 @@
                 </li>
             @endif
 
+
+            {{--   Test Report Demo's   --}}
+            @if ( $userGuard->can('test_report_demos.index') || $userGuard->can('test_report_demos.create') || $userGuard->can('test_report_demos.edit') || $userGuard->can('test_report_demos.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.test_report_demos.create') || Route::is('admin.test_report_demos.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarTestReportDemo" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarTestReportDemo">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text"> Test Report Demo's </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.test_report_demos.create') || Route::is('admin.test_report_demos.index') ? 'active' : 'collapse' }}"
+                        id="sidebarTestReportDemo">
+                        <ul class="nav sub-navbar-nav">
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link"
+                                   href="{{ route('admin.test_report_demos.create') }}">{{ __('language.create') }}</a>
+                            </li>
+                            <li class="sub-nav-item">
+                                <a class="sub-nav-link"
+                                   href="{{ route('admin.test_report_demos.index') }}">{{ __('language.list') }}</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endif
 
             {{--   Lab's   --}}
             @if ( $userGuard->can('labs.index') || $userGuard->can('labs.create') || $userGuard->can('labs.edit') || $userGuard->can('labs.delete'))
@@ -537,6 +508,43 @@
                 </li>
             @endif
 
+            {{--   Prescriptions   --}}
+            @if ($userGuard->can('prescriptions.index') || $userGuard->can('prescriptions.create'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.prescriptions.create') || Route::is('admin.prescriptions.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarPrescription" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarPrescription">
+            <span class="nav-icon">
+                <i class="fas fa-prescription-bottle-alt"></i>
+            </span>
+                        <span class="nav-text"> Prescriptions </span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.prescriptions.create') || Route::is('admin.prescriptions.index') ? 'active' : 'collapse' }}"
+                        id="sidebarPrescription">
+                        <ul class="nav sub-navbar-nav">
+
+                            {{-- Prescriptions Create --}}
+                            @if ($userGuard->can('prescriptions.create'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link" href="{{ route('admin.prescriptions.create') }}">
+                                        Create Prescription
+                                    </a>
+                                </li>
+                            @endif
+
+                            {{-- Prescriptions List --}}
+                            @if ($userGuard->can('prescriptions.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link" href="{{ route('admin.prescriptions.index') }}">
+                                        Prescription List
+                                    </a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+            @endif
 
             {{--   Report's   --}}
             @if ( $userGuard->can('reports.index'))
@@ -675,42 +683,10 @@
                                        href="{{ route('admin.purchases.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
-                                @if ($userGuard->can('purchases.index'))
+                            @if ($userGuard->can('purchases.index'))
                                 <li class="sub-nav-item">
                                     <a class="sub-nav-link"
                                        href="{{ route('admin.items.purchases') }}">My items</a>
-                                </li>
-                            @endif
-                        </ul>
-                    </div>
-                </li>
-            @endif
-
- {{--   Earn's   --}}
-            @if ( $userGuard->can('earns.index') || $userGuard->can('earns.create') || $userGuard->can('earns.edit') || $userGuard->can('earns.delete'))
-                <li class="nav-item">
-                    <a class="nav-link menu-arrow {{ Route::is('admin.earns.create') || Route::is('admin.earns.index') ? 'active' : 'collapsed' }}"
-                       href="#sidebarEarn" data-bs-toggle="collapse" role="button"
-                       aria-expanded="false" aria-controls="sidebarEarn">
-                                   <span class="nav-icon">
-                                        <i class="fas fa-user-secret"></i>
-                                   </span>
-                        <span class="nav-text">Earn</span>
-                    </a>
-                    <div
-                        class="{{ Route::is('admin.earns.create') || Route::is('admin.earns.index') ? 'active' : 'collapse' }}"
-                        id="sidebarEarn">
-                        <ul class="nav sub-navbar-nav">
-                            @if ($userGuard->can('earns.create'))
-                                <li class="sub-nav-item">
-                                    <a class="sub-nav-link"
-                                       href="{{ route('admin.earns.create') }}">{{ __('language.create') }}</a>
-                                </li>
-                            @endif
-                            @if ($userGuard->can('earns.index'))
-                                <li class="sub-nav-item">
-                                    <a class="sub-nav-link"
-                                       href="{{ route('admin.earns.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
                         </ul>

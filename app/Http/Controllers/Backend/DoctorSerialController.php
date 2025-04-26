@@ -53,22 +53,25 @@ class DoctorSerialController extends Controller
         $reefer_id = \request()->query('reefer_id');
         $data['pageHeader'] = $this->pageHeader;
         $data['reefers'] = Reefer::where('branch_id', auth()->user()->branch_id)
-            ->where('type',Reefer::$typeArray[0])->get(['id','name']);
+            ->where('type', Reefer::$typeArray[0])
+            ->get(['id', 'name']);
+
         $query = DoctorSerial::where('branch_id', auth()->user()->branch_id)
             ->where('reefer_id', $reefer_id);
-        if (request()->input('date') != null){
-        $date = request()->input('date');
-        $query->whereDate('date', $date);
-        }else{
+
+        if (request()->filled('date')) {
+            $date = request()->input('date');
+        } else {
             $date = now()->setTimezone('Asia/Dhaka')->toDateString();
-        $query->whereDate('date', $date);
         }
 
-        $query->orderBy('serial_number', 'ASC');
-        if (request()->input('export')=='pdf'){
+        $query->whereDate('date', $date)
+            ->orderByRaw('CAST(serial_number AS UNSIGNED) ASC');
+
+        if (request()->input('export') == 'pdf') {
             $data['datas'] = $query->get();
             return view('backend.pages.doctor_serials.pdf-serial', $data);
-        }else{
+        } else {
             $data['datas'] = $query->paginate(20);
         }
 
@@ -111,6 +114,7 @@ class DoctorSerialController extends Controller
             return RedirectHelper::backWithInputFromException('<strong>Sorry!!! </strong> Office Time Required Update from Doctor.');
         }
         try {
+            if (!DoctorSerial::where('date',$request->date)->where('serial_number',$request->serial_number)->first()){
             $row = new DoctorSerial();
             $row->branch_id = auth()->user()->branch_id;
             $row->reefer_id = $request->reefer_id;
@@ -153,6 +157,9 @@ class DoctorSerialController extends Controller
 
             } else {
                 return RedirectHelper::backWithInput();
+            }
+            }else{
+                return RedirectHelper::backWithInputFromException("<strong>Sorry!!! </strong> Serial Number Already Exists.");
             }
         } catch (QueryException $e) {
             return $e;
@@ -225,36 +232,32 @@ class DoctorSerialController extends Controller
     {
         $this->checkOwnPermission('doctor_serials.edit');
         $request->validate([
-            'reefer_id' => 'required',
+//            'reefer_id' => 'required',
             'patient_name' => 'required|max:200',
             'date' => 'required|date',
         ]);
         try {
-            $doctorSerial = DoctorSerial::where('branch_id', auth()->user()->branch_id)
+            $row = DoctorSerial::where('branch_id', auth()->user()->branch_id)
                 ->findOrFail($id);
-            $doctorSerial->reefer_id = $request->reefer_id;
-            $doctorSerial->patient_name = $request->patient_name;
-            $doctorSerial->patient_age_year = $request->patient_age_year;
-            $doctorSerial->patient_phone = $request->patient_phone;
-            $doctorSerial->patient_email = $request->patient_email;
-            $doctorSerial->patient_gender = $request->patient_gender;
-            $doctorSerial->patient_blood_group = $request->patient_blood_group;
-            $doctorSerial->patient_address = $request->patient_address;
-            $doctorSerial->amount = $request->amount;
-            $doctorSerial->date = $request->date;
-            $doctorSerial->remarks = $request->remarks;
-            $doctorSerial->status = $request->status;
-
-
-            $doctorSerial->save();
-
-
+                $row->branch_id = auth()->user()->branch_id;
+                $row->patient_name = $request->patient_name;
+                $row->patient_age_year = $request->patient_age_year;
+                $row->patient_phone = $request->patient_phone;
+                $row->patient_email = $request->patient_email;
+                $row->patient_gender = $request->patient_gender;
+                $row->patient_blood_group = $request->patient_blood_group;
+                $row->patient_address = $request->patient_address;
+                $row->serial_number = $request->serial_number;  //self::generateSerialNumber($request->reefer_id);
+                $row->amount = $request->amount;
+                $row->date = $request->date;
+                $row->remarks = $request->remarks;
+                $row->status = DoctorSerial::$statusArray[0];
+                $row->save();
             return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Doctor Serial updated successfully.');
 
         } catch (QueryException $e) {
-
-            \Log::error('Update failed: ' . $e->getMessage());
-            return RedirectHelper::backWithInputFromException();
+            return $e;
+         return RedirectHelper::backWithInputFromException();
         }
     }
 

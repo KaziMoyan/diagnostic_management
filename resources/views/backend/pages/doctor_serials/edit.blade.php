@@ -24,64 +24,73 @@
                                 @method('PUT')
                                 @csrf
                                 <fieldset>
+                                    <div class="row">
+{{--                                        <!-- Doctor Name -->--}}
+{{--                                        <div class="form-group col-md-6">--}}
+{{--                                            <x-default.label required="true" for="reefer_id">Doctor Name</x-default.label>--}}
+{{--                                            <select class="form-control" name="reefer_id" id="reefer_id">--}}
+{{--                                                <option value="">--Choose--</option>--}}
+{{--                                                @foreach($reefers as $item)--}}
+{{--                                                    <option value="{{ $item->id }}">{{ $item->name }}</option>--}}
+{{--                                                @endforeach--}}
+{{--                                            </select>--}}
+{{--                                            <x-default.input-error name="reefer_id" />--}}
+{{--                                        </div>--}}
 
-                                    <div class="form-group">
-                                        <x-default.label required="true" for="reefer_id">Doctor Name</x-default.label>
+                                        <!-- Patient Name -->
+                                        <div class="form-group col-md-6">
+                                            <x-default.label required="true" for="patient_name">Patient Name</x-default.label>
+                                            <x-default.input name="patient_name" class="form-control" value="{{ old('patient_name',$edited->patient_name) }}" id="patient_name" type="text" />
+                                            <x-default.input-error name="patient_name" />
+                                        </div>
 
-                                        <select class="form-control" name="reefer_id" id="reefer_id">
-                                            <option value="">--Choose--</option>
-                                            @foreach($reefers as $item)
-                                                <option value="{{ $item->id }}" @if($edited->reefer_id == $item->id) selected @endif>
-                                                    {{ $item->name }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                        <x-default.input-error name="reefer_id"></x-default.input-error>
+                                        <!-- Patient Phone -->
+                                        <div class="form-group col-md-6">
+                                            <x-default.label for="patient_phone">Patient Phone Number</x-default.label>
+                                            <x-default.input name="patient_phone" value="{{ old('patient_phone',$edited->patient_phone) }}"  class="form-control" id="patient_phone" type="text" placeholder="Enter phone number" />
+                                            <x-default.input-error name="patient_phone" />
+                                        </div>
+                                        <!-- Patient Phone -->
+                                        <div class="form-group col-md-6">
+                                            <x-default.label for="patient_age_year">Patient Age</x-default.label>
+                                            <x-default.input name="patient_age_year" class="form-control" value="{{ old('patient_age_year',$edited->patient_age_year) }}"
+                                                             id="patient_age_year" type="text"
+                                                             placeholder="Enter Age"/>
+                                            <x-default.input-error name="patient_age_year"/>
+                                        </div>
+
+                                        <!-- Patient Phone -->
+                                        <div class="form-group col-md-6">
+                                            <x-default.label for="serial_number">Serial No</x-default.label>
+                                            <x-default.input name="serial_number" class="form-control" value="{{ old('serial_number',$edited->serial_number) }}"  id="serial_number" type="text" placeholder="Enter Serial number" />
+                                            <x-default.input-error name="serial_number" />
+                                        </div>
+
+                                        <!-- Date -->
+                                        <div class="form-group col-md-6">
+                                            <x-default.label for="date">Date <strong class="text-danger">*</strong></x-default.label>
+                                            <input id="date"
+                                                   class="form-control"
+                                                   name="date"
+                                                   type="date"
+                                                   value="{{ \Carbon\Carbon::parse($edited->date)->format('Y-m-d') }}"
+                                                   min="{{ \Carbon\Carbon::now()->format('Y-m-d') }}">
+                                            @error('date')
+                                            <strong class="text-danger">{{ $message }}</strong>
+                                            @enderror
+                                        </div>
+
+                                        <!-- Remarks -->
+                                        <div class="form-group col-md-6">
+                                            <x-default.label for="remarks">Remarks</x-default.label>
+                                            <x-default.input name="remarks" value="{{ old('remarks',$edited->remarks) }}"  class="form-control" id="remarks" type="text" placeholder="Enter Remarks" />
+                                            <x-default.input-error name="remarks" />
+                                        </div>
                                     </div>
 
-
-                                    <div class="form-group">
-                                        <x-default.label required="true" for="patient_name">Patient Name</x-default.label>
-                                        <x-default.input name="patient_name" class="form-control" id="patient_name" type="text" value="{{ old('patient_name', $edited->patient_name) }}"></x-default.input>
-                                        <x-default.input-error name="patient_name"></x-default.input-error>
+                                    <div class="d-flex justify-content-end mt-3">
+                                        <x-default.button class="btn-success">Create</x-default.button>
                                     </div>
-
-                                    <div class="form-group">
-                                        <x-default.label for="patient_phone">Patient Phone Number</x-default.label>
-                                        <x-default.input name="patient_phone" class="form-control" id="patient_phone"
-                                                         type="text" placeholder="Enter phone number" value="{{ old('patient_phone', $edited->patient_phone) }}"></x-default.input>
-                                        <x-default.input-error name="patient_phone"></x-default.input-error>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <x-default.label for="patient_age_year">Patient Age</x-default.label>
-                                        <x-default.input name="patient_age_year" class="form-control" id="patient_age_year"
-                                                         type="text" placeholder="Enter phone number" value="{{ old('patient_age_year', $edited->patient_age_year) }}"></x-default.input>
-                                        <x-default.input-error name="patient_age_year"></x-default.input-error>
-                                    </div>
-
-
-                                    <div class="form-group">
-                                        <x-default.label for="remarks">Remarks </x-default.label>
-                                        <textarea class="form-control" name="remarks" id="remarks" rows="3">{{ old('remarks', $edited->remarks) }}</textarea>
-                                        <x-default.input-error name="remarks"></x-default.input-error>
-                                    </div>
-
-
-                                    <div class="form-group">
-                                        <label for="date">Date<strong class="text-danger">*</strong></label>
-                                        <input id="date"
-                                               class="form-control"
-                                               name="date" type="date"
-                                               value="{{ old('date', $edited->date) }}">
-                                        @error('date')
-                                        <strong class="text-danger">{{ $errors->first('date') }}</strong>
-                                        @enderror
-                                    </div>
-
-
-                                    <x-default.button class="float-end mt-2 btn-success">Update</x-default.button>
-
                                 </fieldset>
                             </form>
                         </div>
