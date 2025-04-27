@@ -147,41 +147,12 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::get('/labs/status/{id}', [LabController::class, 'labTestStatus'])->name('lab.test.status');
     Route::resource('doctor-serials', DoctorSerialController::class, ['names' => 'doctor_serials']);
     Route::resource('doctor-rooms', DoctorRoomController::class, ['names' => 'doctor_rooms']);
-//    Reports
-
-// Route::middleware(['auth:admin'])->prefix('admin')->name('admin.')->group(function () {
-//     Route::resource('prescriptions', PrescriptionController::class);
-// });
-// Route::get('/admin/prescriptions', [PrescriptionController::class, 'index'])
-//     ->name('admin.prescriptions.index')
-//     ->middleware(['auth:admin']);
-
-
     Route::resource('prescriptions', PrescriptionController::class);
     Route::post('/prescriptions/store', [PrescriptionController::class, 'store'])->name('prescriptions.store');
 
 
-// Route::prefix('admin')
-//     ->name('admin.')
-//     ->middleware(['auth', 'admin'])
-//     ->group(function () {
-//         Route::resource('prescriptions', PrescriptionController::class);
-//     });
-// Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
-//     Route::resource('prescriptions', PrescriptionController::class);
-// });
-
-
-// Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
-//     Route::get('prescriptions/create', [PrescriptionController::class, 'create'])->name('admin.prescriptions.create');
-// });
-
-// Route::get('admin/prescriptions/create', [PrescriptionController::class, 'create'])->name('admin.prescriptions.create');
-
-// Route::middleware(['auth:admin'])->prefix('admin')->name('admin.')->group(function () {
-//     Route::resource('prescriptions', PrescriptionController::class);
-// });
     Route::get('/reports/collections', [ReportController::class, 'collections'])->name('reports.collections');
+    Route::get('/reports/balance', [ReportController::class, 'balance'])->name('reports.balance');
     Route::get('/reports/categories', [ReportController::class, 'categories'])->name('reports.categories');
     Route::get('/reports/references', [ReportController::class, 'references'])->name('reports.references');
     Route::get('/reports/costs', [ReportController::class, 'cost'])->name('reports.costs');

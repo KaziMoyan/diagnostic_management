@@ -433,9 +433,6 @@
                         class="{{ Route::is('admin.labs.create') || Route::is('admin.labs.index') ? 'active' : 'collapse' }}"
                         id="sidebarLab">
                         <ul class="nav sub-navbar-nav">
-                            {{--                            <li class="sub-nav-item">--}}
-                            {{--                                <a class="sub-nav-link" href="{{ route('admin.labs.create') }}">{{ __('languagecreatecategory') }}</a>--}}
-                            {{--                            </li>--}}
                             @if ($userGuard->can('labs.index'))
                                 <li class="sub-nav-item">
                                     <a class="sub-nav-link"
@@ -562,6 +559,10 @@
                         id="sidebarReport">
                         <ul class="nav sub-navbar-nav">
                             @if ($userGuard->can('reports.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.reports.balance') }}">Balance</a>
+                                </li>
                                 <li class="sub-nav-item">
                                     <a class="sub-nav-link"
                                        href="{{ route('admin.reports.collections') }}">Collections</a>

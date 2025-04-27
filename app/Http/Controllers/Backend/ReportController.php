@@ -185,6 +185,23 @@ class ReportController extends Controller
         return view('backend.pages.reports.references', $data);
     }
 
+    public function balance(Request $request)
+    {
+        $this->checkOwnPermission('reports.index');
+        $data['pageHeader'] = [
+            'title' => "Balance",
+            'sub_title' => "",
+            'plural_name' => "balances",
+            'singular_name' => "Category",
+            'base_url' => url('admin/balances'),
+
+        ];
+        if ($request->query('pdf') == 'yes') {
+            return view('backend.pages.reports.balance-pdf', $data);
+        }
+        return view('backend.pages.reports.balance', $data);
+    }
+
     public function categories(Request $request)
     {
         $this->checkOwnPermission('reports.index');

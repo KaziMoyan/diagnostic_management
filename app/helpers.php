@@ -92,40 +92,73 @@ use App\Models\Cost;
 
 function currentBalanceMonth()
 {
-    $now = Carbon::now('Asia/Dhaka');
+    $fromDate = request()->input('from_date');
+    $toDate = request()->input('to_date');
+
     $branchId = auth()->user()->branch_id;
+
     $query = InvoicePayment::with(['invoice.invoiceList'])
-        ->whereHas('invoice', function ($q) {
-            $q->where('branch_id', auth()->user()->branch_id);
+        ->whereHas('invoice', function ($q) use ($branchId) {
+            $q->where('branch_id', $branchId);
         });
-    $query->whereMonth('creation_date', $now->month);
-    $query->whereYear('creation_date', $now->year);
+
+    if ($fromDate && $toDate) {
+        $query->whereBetween('creation_date', [
+            Carbon::parse($fromDate)->startOfDay(),
+            Carbon::parse($toDate)->endOfDay()
+        ]);
+    } else {
+        $now = Carbon::now('Asia/Dhaka');
+        $query->whereMonth('creation_date', $now->month)
+            ->whereYear('creation_date', $now->year);
+    }
+
     $totalCollection = $query->sum('paid_amount');
 
-
-    // Earn - Current Month
-    $earn = Earn::where('branch_id', $branchId)
-        ->whereMonth('date', $now->month)
-        ->whereYear('date', $now->year)
-        ->get();
-
+    // Earn
+    $earn = Earn::where('branch_id', $branchId);
+    if ($fromDate && $toDate) {
+        $earn->whereBetween('date', [
+            Carbon::parse($fromDate)->startOfDay(),
+            Carbon::parse($toDate)->endOfDay()
+        ]);
+    } else {
+        $now = Carbon::now('Asia/Dhaka');
+        $earn->whereMonth('date', $now->month)
+            ->whereYear('date', $now->year);
+    }
     $totalEarn = $earn->sum('amount');
 
-    // Cost - Current Month
-    $cost = Cost::where('branch_id', $branchId)
-        ->whereMonth('creation_date', $now->month)
-        ->whereYear('creation_date', $now->year)
-        ->get();
-
+    // Cost
+    $cost = Cost::where('branch_id', $branchId);
+    if ($fromDate && $toDate) {
+        $cost->whereBetween('creation_date', [
+            Carbon::parse($fromDate)->startOfDay(),
+            Carbon::parse($toDate)->endOfDay()
+        ]);
+    } else {
+        $now = Carbon::now('Asia/Dhaka');
+        $cost->whereMonth('creation_date', $now->month)
+            ->whereYear('creation_date', $now->year);
+    }
     $totalCost = $cost->sum('amount');
 
     // Current Balance
     $currentBalance = $totalCollection + $totalEarn - $totalCost;
 
-    // Return styled HTML block
+    // Title
+    $title = '📅 Financial Summary for ';
+    if ($fromDate && $toDate) {
+        $title .= Carbon::parse($fromDate)->format('d M Y') . ' to ' . Carbon::parse($toDate)->format('d M Y');
+    } else {
+        $now = Carbon::now('Asia/Dhaka');
+        $title .= $now->format('F Y');
+    }
+
+    // Return HTML
     return '
-    <div style="font-family: Arial, sans-serif; border: 1px solid #ccc; padding: 20px; border-radius: 10px; max-width: 500px; background: #f9f9f9;">
-        <h5 style="border-bottom: 1px solid #ddd; padding-bottom: 5px;">📅 Financial Summary for ' . $now->format('F Y') . '</h5>
+    <div style="font-family: Arial, sans-serif; border: 1px solid #ccc; padding: 20px; border-radius: 10px; max-width: 600px; background: #f9f9f9;">
+        <h5 style="border-bottom: 1px solid #ddd; padding-bottom: 5px;">' . $title . '</h5>
         <p><strong>Collection:</strong> <span style="float:right;">৳ ' . number_format($totalCollection, 2) . '</span></p>
         <p><strong>Earn:</strong> <span style="float:right;">৳ ' . number_format($totalEarn, 2) . '</span></p>
         <hr>
@@ -136,6 +169,7 @@ function currentBalanceMonth()
         <h5><strong>💰 Current Balance:</strong> <span style="float:right;">৳ ' . number_format($currentBalance, 2) . '</span></h5>
     </div>';
 }
+
 
 
 function smsSent($branchId, $phoneNo, $message)
