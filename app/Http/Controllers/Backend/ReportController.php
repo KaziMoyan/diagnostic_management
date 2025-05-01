@@ -184,6 +184,47 @@ class ReportController extends Controller
 
         return view('backend.pages.reports.references', $data);
     }
+    public function referencesDoctor(Request $request)
+    {
+        $this->checkOwnPermission('prescriptions.index');
+        $data['pageHeader'] = [
+            'title' => "References",
+            'sub_title' => "",
+            'plural_name' => "references",
+            'singular_name' => "Reference",
+            'base_url' => url('admin/references'),
+
+        ];
+        $referdoctor = Reefer::where('admin_id',auth()->id())->first();
+        $nowDhaka = Carbon::now('Asia/Dhaka');
+
+        $query = Invoice::with('reeferDr', 'reeferBy', 'costs')->where('branch_id', auth()->user()->branch_id);
+        if ($request->filled('refer_id')) {
+            $query->where('refer_id', $referdoctor->id);
+
+        }
+
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            $query->whereDate('creation_date', $nowDhaka->toDateString());
+        } else {
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $query->where('creation_date', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $query->where('creation_date', '<=', $request->end_date);
+            }
+        }
+
+        if ($request->query('export') == 'pdf') {
+            $data['datas'] = $query->get();
+            return Pdf::loadView('backend.pages.reports.references-doctor-pdf', $data)->stream('reports.pdf');
+        } else {
+            $data['datas'] = $query->paginate(20);
+        }
+
+        return view('backend.pages.reports.references-doctor', $data);
+    }
 
     public function balance(Request $request)
     {

@@ -538,6 +538,16 @@
                                     </a>
                                 </li>
                             @endif
+                             {{-- Prescriptions List --}}
+                            @if ($userGuard->can('prescriptions.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link" href="{{ route('admin.reports.references.doctor') }}">
+                                       My Earning
+                                    </a>
+                                </li>
+                            @endif
+
+
                         </ul>
                     </div>
                 </li>
