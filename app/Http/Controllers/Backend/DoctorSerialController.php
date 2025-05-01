@@ -114,7 +114,9 @@ class DoctorSerialController extends Controller
             return RedirectHelper::backWithInputFromException('<strong>Sorry!!! </strong> Office Time Required Update from Doctor.');
         }
         try {
-            if (!DoctorSerial::where('date',$request->date)->where('serial_number',$request->serial_number)->first()){
+            if (!DoctorSerial::where('date',$request->date)->where('branch_id',auth()->user()->branch_id)
+                ->where('serial_number',$request->serial_number)
+                ->where('reefer_id',$request->reefer_id)->first()){
             $row = new DoctorSerial();
             $row->branch_id = auth()->user()->branch_id;
             $row->reefer_id = $request->reefer_id;

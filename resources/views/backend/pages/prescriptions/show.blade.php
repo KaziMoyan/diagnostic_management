@@ -25,19 +25,19 @@
                 <div class="row mb-4">
                     <div class="col-md-3">
                         <strong>Patient Name:</strong>
-                        <p>{{ $prescription->patient_name ?? 'N/A' }}</p>
+                        <p>{{ $prescription->invoice->patient_name ?? 'N/A' }}</p>
                     </div>
                     <div class="col-md-3">
                         <strong>Age:</strong>
-                        <p>{{ $prescription->patient_age_year ?? 'N/A' }}</p>
+                        <p>{{ $prescription->invoice->patient_age_year ?? 'N/A' }}</p>
                     </div>
                     <div class="col-md-3">
                         <strong>Blood Group:</strong>
-                        <p>{{ $prescription->patient_blood_group ?? 'N/A' }}</p>
+                        <p>{{ $prescription->invoice->patient_blood_group ?? 'N/A' }}</p>
                     </div>
                     <div class="col-md-3">
                         <strong>Gender:</strong>
-                        <p>{{ $prescription->patient_gender ?? 'N/A' }}</p>
+                        <p>{{ $prescription->invoice->patient_gender ?? 'N/A' }}</p>
                     </div>
                 </div>
 
@@ -75,7 +75,7 @@
                                 <strong></strong> {{ $drug->duration }}
                                 <strong></strong> {{ $drug->note }}
                             </div>
-                        
+
                         @endforeach
                         @if($prescription->drugs->isEmpty())
                             <p>No prescribed drugs found for this prescription.</p>
@@ -84,7 +84,7 @@
 
                 </div>
 
-            
+
 
                 <!-- Print Button and Back Button Section -->
                 <div class="d-flex justify-content-between mt-4">

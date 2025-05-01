@@ -30,6 +30,7 @@ class Invoice extends Model
         'patient_gender',
         'patient_blood_group',
         'patient_address',
+        'note',
         'creation_date',
         'discount_by',
     ];

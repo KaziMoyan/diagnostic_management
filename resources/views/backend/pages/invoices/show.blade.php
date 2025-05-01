@@ -29,7 +29,8 @@
                                             <div class="modal-content">
                                                 <!-- Modal Header -->
                                                 <div class="modal-header">
-                                                    <h5 class="modal-title" id="referPaymentModalLabel">Refer Payment</h5>
+                                                    <h5 class="modal-title" id="referPaymentModalLabel">Refer
+                                                        Payment</h5>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                             aria-label="Close"></button>
                                                 </div>
@@ -107,7 +108,7 @@
 
                                 @endif
                                 <div class="col-md-3">
-                                        <p class="bg-danger text-white text-center">Delivery Complete Status  </p>
+                                    <p class="bg-danger text-white text-center">Delivery Complete Status </p>
                                     <div class="form-check form-switch float-end">
                                         <input onclick="activeData({{ $singleData->id }},'/admin/invoices')"
                                                {{ $singleData->status==\App\Models\Invoice::$deliveryStatusArray[1] ? 'checked' : '' }}
@@ -142,7 +143,8 @@
                                     </tr>
                                     </tbody>
                                 </table>
-
+                                <h4 class="btn btn-danger">Note:</h4>
+                                <p class="bg-info text-white">{{ $singleData->note ?? "N/A" }}</p>
                                 <table class="table table-striped mt-3">
                                     <thead>
                                     <tr>
@@ -191,7 +193,7 @@
                                     </tbody>
                                 </table>
 
-{{--                                Test Report For Download --}}
+                                {{--                                Test Report For Download --}}
                                 <table class="table table-striped mt-3">
                                     <thead>
                                     <tr>
@@ -204,7 +206,9 @@
                                         <tr>
                                             <td>{{ $item->reportDemo->name }}</td>
                                             <td>
-                                                <a class="badge bg-danger" target="_blank" href="{{ route('admin.preview-pdf-report',$item->id) }}"><i class="fas fa-download"></i></a>
+                                                <a class="badge bg-danger" target="_blank"
+                                                   href="{{ route('admin.preview-pdf-report',$item->id) }}"><i
+                                                        class="fas fa-download"></i></a>
                                             </td>
 
                                         </tr>

@@ -34,6 +34,7 @@ return new class extends Migration
             $table->string('patient_gender')->nullable();
             $table->string('patient_blood_group')->nullable();
             $table->string('patient_address')->nullable();
+            $table->string('note')->nullable();
             $table->string('status')->default(Invoice::$deliveryStatusArray[0]);
             $table->string('discount_by')->nullable();
             $table->string('creation_date')->nullable();

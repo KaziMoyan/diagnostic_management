@@ -19,6 +19,10 @@ class Prescription extends Model
 
 
     // A prescription belongs to a doctor
+    public function invoice()
+    {
+        return $this->belongsTo(Invoice::class, 'invoice_id');
+    }
     public function doctor()
     {
         return $this->belongsTo(Reefer::class, 'reefer_id');

@@ -116,6 +116,12 @@
                                         <textarea name="diagnosis" class="form-control" id="diagnosis"
                                                   rows="2"></textarea>
                                     </div>
+                                    <div class="form-group">
+                                        <x-default.label required="true" for="note">Note</x-default.label>
+                                        <x-default.input name="note" class="form-control"
+                                                         id="note" type="text"></x-default.input>
+                                        <x-default.input-error name="note"></x-default.input-error>
+                                    </div>
 
                                     <div class="form-group">
                                         <label>Drugs</label>

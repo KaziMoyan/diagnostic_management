@@ -87,6 +87,7 @@ class PrescriptionController extends Controller
         $request->validate([
             'investigation' => 'nullable|string',
             'diagnosis' => 'nullable|string',
+            'note' => 'nullable|string|max:190',
         ]);
 //
 //        try {
@@ -116,6 +117,7 @@ class PrescriptionController extends Controller
         $row->patient_age_year = $request->patient_age_year;
         $row->patient_gender = $request->patient_gender;
         $row->patient_blood_group = $request->patient_blood_group;
+        $row->note = $request->note;
         $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
         $row->save();
 
@@ -166,7 +168,7 @@ class PrescriptionController extends Controller
         $this->checkOwnPermission('prescriptions.index');
 
         $data['pageHeader'] = $this->pageHeader;
-        if ($data['prescription'] = Prescription::with('drugs', 'doctor')->find($id)) {
+        if ($data['prescription'] = Prescription::with('drugs', 'doctor', 'invoice')->find($id)) {
             $data['tests'] = InvoiceList::where('invoice_id', $data['prescription']->invoice_id)->get();
             return view('backend.pages.prescriptions.show', $data);
         } else {
