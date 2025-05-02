@@ -155,9 +155,9 @@
                                 </table>
 
                                 <!-- Pagination Links -->
-                                <div class="d-flex justify-content-end">
-                                    {!! $datas->links() !!}
-                                </div>
+{{--                                <div class="d-flex justify-content-end">--}}
+{{--                                    {!! $datas->links() !!}--}}
+{{--                                </div>--}}
                             </div>
                         </div>
                     </div>

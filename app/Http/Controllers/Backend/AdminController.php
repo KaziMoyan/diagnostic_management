@@ -200,37 +200,37 @@ class AdminController extends Controller
                         $user->assignRole($request->roles);
                     }
                     if ($request->category_ids) {
-                        $inputCategoryIds = $request->category_ids; // Categories from the request
+                        $inputCategoryIds = $request->category_ids;
 
-                        // Fetch all existing category IDs for this admin and branch
+//                         Fetch all existing category IDs for this admin and branch
                         $existingCategoryIds = Lab::where('branch_id', $user->branch_id)
-                            ->where('admin_id', $user->id)
+                            ->where('admin_id', $id)
                             ->pluck('category_id')
                             ->toArray();
                         $categoriesToDelete = array_diff($existingCategoryIds, $inputCategoryIds);
                         $categoriesToAdd = array_diff($inputCategoryIds, $existingCategoryIds);
                         if (!empty($categoriesToDelete)) {
                             Lab::where('branch_id', $user->branch_id)
-                                ->where('admin_id', $user->id)
+                                ->where('admin_id', $id)
                                 ->whereIn('category_id', $categoriesToDelete)
                                 ->delete();
                         }
-//                        foreach ($categoriesToAdd as $categoryId) {
-//                            $lab = new Lab();
-//                            $lab->branch_id = $user->branch_id;
-//                            $lab->admin_id = $user->id;
-//                            $lab->category_id = $categoryId;
-//                            $lab->save();
-//                        }
+                        foreach ($categoriesToAdd as $categoryId) {
+                            $lab = new Lab();
+                            $lab->branch_id = $user->branch_id;
+                            $lab->admin_id = $id;
+                            $lab->category_id = $categoryId;
+                            $lab->save();
+                        }
                     }
 
                     if ($user->save()) {
                         if($ref = Reefer::find($request->reefer_id)){
-                            $ref->admin_id = $user->id;
+                            $ref->admin_id = $id;
                             $ref->save();
                         }else{
                             $ref = Reefer::find($request->reefer_id);
-                            $ref->admin_id = $user->id;
+                            $ref->admin_id = $id;
                             $ref->save();
                         }
 

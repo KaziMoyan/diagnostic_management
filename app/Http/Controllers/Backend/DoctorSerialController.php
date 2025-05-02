@@ -72,7 +72,7 @@ class DoctorSerialController extends Controller
             $data['datas'] = $query->get();
             return view('backend.pages.doctor_serials.pdf-serial', $data);
         } else {
-            $data['datas'] = $query->paginate(20);
+            $data['datas'] = $query->get();
         }
 
         return view('backend.pages.doctor_serials.index', $data);
