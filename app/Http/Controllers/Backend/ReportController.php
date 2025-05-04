@@ -433,4 +433,47 @@ class ReportController extends Controller
             return view('backend.pages.reports.cost-category-pdf', $data);
     }
 
+    public function costCategoryIdPdf(Request $request)
+    {
+        $this->checkOwnPermission('reports.index');
+
+        $data['pageHeader'] = $this->pageHeader;
+        $nowDhaka = Carbon::now('Asia/Dhaka');
+
+// Base query with eager loading
+        $query = Cost::with('costCategory')
+            ->where('branch_id', auth()->user()->branch_id);
+
+// Apply cost_category_id filter
+        if ($request->filled('cost_category_id')) {
+            $query->where('cost_category_id', $request->cost_category_id);
+        }else{
+            $query->whereNull('cost_category_id');
+        }
+
+// Apply date filters
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            $query->whereDate('creation_date', $nowDhaka->toDateString());
+        } else {
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $query->where('creation_date', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $query->where('creation_date', '<=', $request->end_date);
+            }
+        }
+
+// Fetch data (Paginate only if not exporting)
+        $costs = $query->get();
+
+
+// Summary Data
+        $data['datas'] = $costs;
+        $data['totalAmount'] = $query->sum('amount');
+
+
+        return view('backend.pages.reports.cost-category-pdf', $data);
+    }
+
 }

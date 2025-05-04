@@ -78,6 +78,10 @@ class InvoiceController extends Controller
         if ($request->filled('invoice_number')) {
             $query->where('invoice_number', $request->invoice_number);
         }
+        // Invoice number Admin
+        if ($request->filled('admin_id')) {
+            $query->where('admin_id', $request->admin_id);
+        }
         if ($request->has('due')) {
             if ($request->due === 'yes') {
                 // Only show invoices with due amount
@@ -306,6 +310,10 @@ class InvoiceController extends Controller
     {
         $this->checkOwnPermission('invoices.edit');
         $data['pageHeader'] = $this->pageHeader;
+        if (!Invoice::withSum('paidAmount', 'paid_amount')->where('admin_id', auth()->id())->where('branch_id', auth()->user()->branch_id)
+            ->find($id)) {
+            return RedirectHelper::routeError('admin.invoices.index',"<strong>Sorry!!! </strong> This is not Your Invoice !");
+        }
         if ($data['edited'] = Invoice::withSum('paidAmount', 'paid_amount')->where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
             $data['products'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
@@ -507,12 +515,12 @@ class InvoiceController extends Controller
             RedirectHelper::backWithInputFromException();
         }
     }
+
     public function getNextPatientNo()
     {
-        $latestPatientNo = Invoice::where('branch_id',auth()->user()->branch_id)->max('patient_no');
+        $latestPatientNo = Invoice::where('branch_id', auth()->user()->branch_id)->max('patient_no');
         return $latestPatientNo ? $latestPatientNo + 1 : 1;
     }
-
 
 
 }

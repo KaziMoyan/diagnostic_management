@@ -85,6 +85,7 @@ class TestReportController extends Controller
         $request->validate($rules);
         try {
             $row = new TestReport();
+            $row->admin_id = auth()->id();
             $row->invoice_id = $request->invoiceId;
             $row->test_report_id = $request->testReport;
             $row->report = $request->report;

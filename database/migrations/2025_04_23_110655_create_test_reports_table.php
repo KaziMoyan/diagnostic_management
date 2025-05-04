@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('test_reports', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('admin_id')->nullable();
             $table->unsignedBigInteger('invoice_id');
             $table->unsignedBigInteger('test_report_id');
             $table->longText('report');

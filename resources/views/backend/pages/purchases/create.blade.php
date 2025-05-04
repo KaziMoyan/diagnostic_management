@@ -157,7 +157,7 @@
                     },
                     success: function (response) {
                         alert("Purchase added successfully!");
-                        // location.reload();
+                        location.reload();
                     },
                     error: function (error) {
                         console.log(error);

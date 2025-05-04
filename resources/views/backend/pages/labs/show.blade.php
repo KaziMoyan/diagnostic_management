@@ -3,6 +3,7 @@
     Preview {{ $pageHeader['title'] }}
 @endsection
 @push('styles')
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet"/>
 
 @endpush
 @section('admin-content')
@@ -32,7 +33,9 @@
                                     <tbody>
                                     <tr>
                                         <th>Invoice:</th>
-                                        <td>{{ $singleData->invoice_number }} || (Patient Id -{{ $singleData->patient_no }})</td>
+                                        <td>{{ $singleData->invoice_number }} || (Patient Id
+                                            -{{ $singleData->patient_no }})
+                                        </td>
                                     </tr>
                                     <tr>
                                         <th>Patient Name:</th>
@@ -44,7 +47,8 @@
                                     </tr>
                                     </tbody>
                                 </table>
-                                <a href="{{ route('admin.test_reports.create',['invoiceId='.$singleData->id]) }}" class="btn btn-info">+Add Test Report</a>
+                                <a href="{{ route('admin.test_reports.create',['invoiceId='.$singleData->id]) }}"
+                                   class="btn btn-info">+Add Test Report</a>
                                 <table class="table table-striped mt-3">
                                     <thead>
                                     <tr>
@@ -88,7 +92,7 @@
                                                                 class="fas fa-download"></i></a>
                                                     @endif
                                                 @endif
-                                                @if($item->status==\App\Models\InvoiceList::$statusArray[0] || $item->status==\App\Models\InvoiceList::$statusArray[1])
+                                                @if($item->status==\App\Models\InvoiceList::$statusArray[0] )
                                                     <div class="form-check form-switch">
                                                         <input onclick="statusUpdate({{ $item->id }},'/admin/labs')"
                                                                {{ $item->status==\App\Models\InvoiceList::$statusArray[1] ? 'checked' : '' }}
@@ -96,13 +100,91 @@
                                                                id="status_switch{{ $item->id }}">
                                                     </div>
                                                 @endif
+                                                @if($item->status==\App\Models\InvoiceList::$statusArray[1])
+                                                    <div class="form-check form-switch">
+                                                        <input onclick="statusUpdate({{ $item->id }},'/admin/labs')"
+                                                               {{ $item->status==\App\Models\InvoiceList::$statusArray[2] ? 'checked' : '' }}
+                                                               class="form-check-input" name="" type="checkbox"
+                                                               id="status_switch{{ $item->id }}">
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            <form method="post" class="form-group"
+                                                                  action="{{ route('admin.lab.update-item',$item->id) }}">
+                                                                @csrf
+                                                                <select class="form-control" name="items[]"
+                                                                        id="select2{{$item->id}}" multiple>
+                                                                    @foreach($purchaseItems as $pItem)
+                                                                        <option
+                                                                            value="{{ $pItem->id }}">{{ $pItem->item->name }}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                                <button class="badge bg-info" type="submit">Save
+                                                                </button>
+                                                            </form>
+
+                                                            <script>
+                                                                $(document).ready(function () {
+
+                                                                    $('#select2{{$item->id}}').select2({
+                                                                        placeholder: "Select reagents",
+                                                                        allowClear: true
+                                                                    });
+                                                                });
+                                                            </script>
+
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            {!! reAgents($item->id) !!}
+                                                        </div>
+                                                    </div>
+
+                                                @endif
+
+                                                @if($item->status==\App\Models\InvoiceList::$statusArray[2])
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            <form method="post" class="form-group"
+                                                                  action="{{ route('admin.lab.update-item',$item->id) }}">
+                                                                @csrf
+                                                                <select class="form-control" name="items[]"
+                                                                        id="select2{{$item->id}}" multiple>
+                                                                    @foreach($purchaseItems as $pItem)
+                                                                        <option
+                                                                            value="{{ $pItem->id }}">{{ $pItem->item->name }}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                                <button class="badge bg-info" type="submit">Save
+                                                                </button>
+                                                            </form>
+
+                                                            <script>
+                                                                $(document).ready(function () {
+
+                                                                    $('#select2{{$item->id}}').select2({
+                                                                        placeholder: "Select reagents",
+                                                                        allowClear: true
+                                                                    });
+                                                                });
+                                                            </script>
+
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            {!! reAgents($item->id) !!}
+                                                        </div>
+                                                    </div>
+
+                                                @endif
+                                            </td>
+                                            <td>
+
                                             </td>
                                         </tr>
                                     @endforeach
                                     </tbody>
                                 </table>
 
-{{--                                Test Report For Download --}}
+                                {{--                                Test Report For Download --}}
                                 <table class="table table-striped mt-3">
                                     <thead>
                                     <tr>
@@ -115,7 +197,9 @@
                                         <tr>
                                             <td>{{ $item->reportDemo->name }}</td>
                                             <td>
-                                                <a class="badge bg-danger" target="_blank" href="{{ route('admin.preview-pdf-report',$item->id) }}"><i class="fas fa-download"></i></a>
+                                                <a class="badge bg-danger" target="_blank"
+                                                   href="{{ route('admin.preview-pdf-report',$item->id) }}"><i
+                                                        class="fas fa-download"></i></a>
                                             </td>
 
                                         </tr>
@@ -124,7 +208,7 @@
                                 </table>
 
 
-{{--                                Test Report For Download --}}
+                                {{--                                Test Report For Download --}}
 
 
                             </div>
@@ -139,6 +223,9 @@
 @endsection
 
 @push('scripts')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
     <script !src="">
         function statusUpdate(id, url_base_name) {
             const Toast = Swal.mixin({

@@ -62,8 +62,9 @@ class Invoice extends Model
 
     public function isFullyProcessed()
     {
-        return $this->invoiceList()->where('status', 'pending')->doesntExist();
-    }
+        return !$this->invoiceList()
+            ->whereIn('status', ['Pending', 'Processing', 'Rejected'])
+            ->exists();    }
 
     public function branch()
     {

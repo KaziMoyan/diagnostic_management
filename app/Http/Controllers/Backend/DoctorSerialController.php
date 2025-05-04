@@ -111,7 +111,7 @@ class DoctorSerialController extends Controller
         $request->validate($rules);
         $dr = Reefer::find($request->reefer_id);
         if($dr->office_time == null){
-            return RedirectHelper::backWithInputFromException('<strong>Sorry!!! </strong> Office Time Required Update from Doctor.');
+            return RedirectHelper::backWithInputFromException('<strong>Sorry!!! </strong> রেফার লিস্ট থেকে ডাক্তার এডিট করার সময় রোগী দেখার সময় নির্ধারণ করে তা অবশ্যই সংরক্ষণ করতে হবে। এটি না দিলে ফর্ম সাবমিট করা যাবে না।.');
         }
         try {
             if (!DoctorSerial::where('date',$request->date)->where('branch_id',auth()->user()->branch_id)

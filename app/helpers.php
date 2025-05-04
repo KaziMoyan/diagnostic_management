@@ -217,5 +217,19 @@ function smsSent($branchId, $phoneNo, $message)
     return 'Insufficient balance.';
 }
 
+function reAgents($invoiceListId) {
+    $a = \App\Models\ReagentTrack::where('invoice_list_id', $invoiceListId)->get();
+    $text = "";
+
+    foreach ($a as $data) {
+        $name = $data->purchaseItem->item->name ?? "N/A";
+        $text .= "<span class='badge bg-success p-1 rounded m-1 d-inline-block'>" . $name . "</span>";
+    }
+
+    return $text;
+}
+
+
+
 
 

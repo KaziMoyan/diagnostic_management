@@ -36,11 +36,24 @@
                                     </div>
 
                                     <div class="col-md-2">
-                                        <label for="due_filter" class="form-label">Due:</label>
-                                        <select name="due" id="due_filter" class="form-control form-control-sm" onchange="this.form.submit()">
+                                        <label for="invoice_by" class="form-label">Invoice By:</label>
+                                        <select name="admin_id" id="invoice_by" class="form-control form-control-sm" >
                                             <option value="">Select</option>
-                                            <option value="yes" {{ request('due') == 'yes' ? 'selected' : '' }}>Yes</option>
-                                            <option value="no" {{ request('due') == 'no' ? 'selected' : '' }}>No</option>
+                                            @foreach(\App\Models\Admin::where('branch_id',auth()->user()->branch_id)->get() as $item)
+                                            <option value="{{ $item->id }}" @selected(old('admin_id', request('admin_id')) == $item->id) >{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <label for="due_filter" class="form-label">Due:</label>
+                                        <select name="due" id="due_filter" class="form-control form-control-sm"
+                                                onchange="this.form.submit()">
+                                            <option value="">Select</option>
+                                            <option value="yes" {{ request('due') == 'yes' ? 'selected' : '' }}>Yes
+                                            </option>
+                                            <option value="no" {{ request('due') == 'no' ? 'selected' : '' }}>No
+                                            </option>
                                         </select>
                                     </div>
 
@@ -51,7 +64,7 @@
                                                class="form-control"
                                                value="{{ request('invoice_number') }}">
                                     </div>
-                                    <div class="col-md-3 d-flex align-items-end">
+                                    <div class="col-md-1 d-flex align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
                                         <a href="{{ route('admin.invoices.index') }}" class="btn btn-secondary ms-2">Reset</a>
                                     </div>

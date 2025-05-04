@@ -8,6 +8,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Invoice;
 use App\Models\InvoiceList;
 use App\Models\Lab;
+use App\Models\PurchaseItem;
+use App\Models\ReagentTrack;
 use App\Models\Setting;
 use App\Models\TestReport;
 use Carbon\Carbon;
@@ -186,7 +188,10 @@ class LabController extends Controller
         $data['pageHeader'] = $this->pageHeader;
         if ($data['singleData'] = Invoice::where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
-           $data['reports']  = TestReport::where('invoice_id',$id)->get();
+            $data['reports'] = TestReport::where('invoice_id', $id)->get();
+            $data['purchaseItems'] = PurchaseItem::where('branch_id', auth()->user()->branch_id)
+                ->whereColumn('quantity', '>', 'quantity_spend')
+                ->get();
             return view('backend.pages.labs.show', $data);
         } else {
             return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
@@ -233,26 +238,26 @@ class LabController extends Controller
         ]);
 
 //        try {
-            if ($row = InvoiceList::where('branch_id', auth()->user()->branch_id)
-                ->find($id)) {
-                $row->test_report = $request->description;
-                $row->status = InvoiceList::$statusArray[2];
-                $row->admin_id = auth()->id();
-                if ($request->hasFile('file')) {
-                    CustomHelper::deleteFile('images/'.auth()->user()->branch_id.'/'.$row->document);
-                    $logoPath = CustomHelper::imageUpload($request->file('file'), 'test-reports'.auth()->user()->branch_id);
-                    $row->document = $logoPath;
-                }
-                if ($row->save()) {
-                    return RedirectHelper::routeSuccessWithSubParam($this->index_route, ['status' => \request('status')], '<strong>Congratulations!!!</strong> Lab Created Successfully');
-
-                } else {
-                    return RedirectHelper::backWithInput();
-                }
-            } else {
-                return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
-
+        if ($row = InvoiceList::where('branch_id', auth()->user()->branch_id)
+            ->find($id)) {
+            $row->test_report = $request->description;
+            $row->status = InvoiceList::$statusArray[2];
+            $row->admin_id = auth()->id();
+            if ($request->hasFile('file')) {
+                CustomHelper::deleteFile('images/' . auth()->user()->branch_id . '/' . $row->document);
+                $logoPath = CustomHelper::imageUpload($request->file('file'), 'test-reports' . auth()->user()->branch_id);
+                $row->document = $logoPath;
             }
+            if ($row->save()) {
+                return RedirectHelper::routeSuccessWithSubParam($this->index_route, ['status' => \request('status')], '<strong>Congratulations!!!</strong> Lab Created Successfully');
+
+            } else {
+                return RedirectHelper::backWithInput();
+            }
+        } else {
+            return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
+
+        }
 //        } catch (QueryException $e) {
 //            return $e;
 //            return RedirectHelper::backWithInputFromException();
@@ -286,9 +291,12 @@ class LabController extends Controller
         $row = InvoiceList::where('branch_id', auth()->user()->branch_id)
             ->find($id);
         if (InvoiceList::$statusArray[0] == $row->status) {
-            $row->status = InvoiceList::$statusArray[2];
-            $row->admin_id = auth()->id();
+            $newStatus = InvoiceList::$statusArray[1];
+        } else if (InvoiceList::$statusArray[1] == $row->status) {
+            $newStatus = InvoiceList::$statusArray[2];
         }
+        $row->status = $newStatus;
+        $row->admin_id = auth()->id();
         if (($row->save())) {
             return response()->json(['status' => 200]);
         } else {
@@ -304,4 +312,24 @@ class LabController extends Controller
             ->with('invoice')->find($id);
         return view('backend.pages.labs.report-pdf', $data);
     }
+
+    public function updateItem(Request $request, $invoiceItemId)
+    {
+        foreach ($request->items as $item) {
+            $row = PurchaseItem::find($item);
+//    $row->quantity = $request->quantity;
+            $row->quantity_spend = $row->quantity_spend + 1;
+            $row->save();
+            $data = new ReagentTrack();
+            $data->admin_id = auth()->id();
+            $data->branch_id = auth()->user()->branch_id;
+            $data->purchase_item_id = $item;
+            $data->invoice_list_id = $invoiceItemId;
+            $data->save();
+        }
+        return RedirectHelper::back();
+
+
+    }
+
 }

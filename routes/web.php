@@ -145,6 +145,8 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('suppliers', SupplierController::class, ['names' => 'suppliers']);
     Route::resource('labs', LabController::class, ['names' => 'labs']);
     Route::get('/labs/status/{id}', [LabController::class, 'labTestStatus'])->name('lab.test.status');
+    Route::post('labs/update-item/{invoiceItemId}', [LabController::class, 'updateItem'])->name('lab.update-item');
+
     Route::resource('doctor-serials', DoctorSerialController::class, ['names' => 'doctor_serials']);
     Route::resource('doctor-rooms', DoctorRoomController::class, ['names' => 'doctor_rooms']);
     Route::resource('prescriptions', PrescriptionController::class);
@@ -159,6 +161,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::get('/reports/costs', [ReportController::class, 'cost'])->name('reports.costs');
     Route::get('/reports/costs/pdf', [ReportController::class, 'costPdf'])->name('costs.report-pdf');
     Route::get('/reports/costs/category/pdf', [ReportController::class, 'costCategoryPdf'])->name('costs.report-category-pdf');
+    Route::get('/reports/costs/category/specific/pdf', [ReportController::class, 'costCategoryIdPdf'])->name('costs.report-category-pdf-id');
 
 //
 

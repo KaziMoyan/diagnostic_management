@@ -580,7 +580,7 @@
 
                                 <li class="sub-nav-item">
                                     <a class="sub-nav-link"
-                                       href="{{ route('admin.reports.categories') }}">Categories</a>
+                                       href="{{ route('admin.reports.categories') }}">Test Report Categories</a>
                                 </li>
 
                                 <li class="sub-nav-item">

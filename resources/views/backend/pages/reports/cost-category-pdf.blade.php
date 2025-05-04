@@ -47,13 +47,14 @@
             <table class="table table-striped mt-3">
                 <thead>
                 <tr>
-                    <th>Category Name</th>
-{{--                    <th>Details</th>--}}
+                    <th>Reason</th>
+                    <th>Payment Type</th>
+                    <th>Date</th>
                     <th>Total Amount <strong>(TK.)</strong></th>
                 </tr>
                 </thead>
                 <tbody>
-                @foreach($datas as $categoryId => $categoryData)
+                @foreach($datas as  $item)
                     <!-- Category Row -->
 {{--                    <tr class="table-primary">--}}
 {{--                        <td colspan="3"><strong> {{ $categoryData['category_name'] }}</strong></td>--}}
@@ -70,14 +71,16 @@
 
                     <!-- Category Total -->
                     <tr class="table-success">
-                        <td> {{ $categoryData['category_name'] }}</td>
+                        <td> {{ $item->reason  }}</td>
+                        <td> {{ $item->payment_type  }}</td>
+                        <td> {{ $item->creation_date  }}</td>
 {{--                        <td style="text-align:right;"><strong></strong></td>--}}
-                        <td>{{ number_format($categoryData['total_amount'], 2) }}</td>
+                        <td>{{ number_format($item->amount, 2) }}</td>
                     </tr>
                 @endforeach
                 <tr>
-                    <td><strong>Total Amount : </strong></td>
-                    <td><p style="text-align: left;"><strong>{{ $totalAmount }} TK.</strong></p>
+                    <td colspan="3"><strong>Total Amount : </strong></td>
+                    <td ><p style="text-align: left;"><strong>{{ $totalAmount }} TK.</strong></p>
                     </td>
                 </tr>
                 </tbody>
