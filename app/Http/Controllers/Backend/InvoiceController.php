@@ -203,6 +203,10 @@ class InvoiceController extends Controller
 //            'paymentDetails.final_amount' => 'required|numeric',
             ];
             $request->validate($rules);
+            if (Invoice::where('branch_id', auth()->user()->branch_id)->where('patient_no',self::getNextPatientNo())->exists()) {
+                return response()->json(['error' => 400]);
+            }
+            if (!Invoice::where('branch_id', auth()->user()->branch_id)->where('invoice_number', $request->invoice_number)->where('patient_no',self::getNextPatientNo())->exists()) {
             $invoiceId = \DB::transaction(function () use ($rules, $request) {
                 $row = new Invoice();
                 $row->branch_id = auth()->user()->branch_id;
@@ -261,6 +265,10 @@ class InvoiceController extends Controller
                     'customer_name' => $invoiceId->patient_name,
                 ]
             );
+
+            }else{
+                return response()->json(['error' => 400]);
+            }
         } catch (QueryException $e) {
             return $e;
 //            return RedirectHelper::backWithInputFromException();
