@@ -164,7 +164,7 @@ class PurchaseController extends Controller
         $data['pageHeader'] = $this->pageHeader;
 
         // Retrieve the purchase and associated items
-        $data['purchase'] = Purchase::with('purchaseItems.item', 'supplier')
+       $data['purchase'] = Purchase::with('purchaseItems', 'supplier')
             ->where('branch_id', auth()->user()->branch_id)
             ->findOrFail($id);
 
