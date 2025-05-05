@@ -55,8 +55,9 @@
                             id="page-header-notifications-dropdown" data-bs-toggle="dropdown" aria-haspopup="true"
                             aria-expanded="false">
                         <iconify-icon icon="solar:bell-bing-broken" class="fs-24 align-middle"></iconify-icon>
-                        <span class="position-absolute topbar-badge fs-10 translate-middle badge bg-danger rounded-pill">3<span
-                                    class="visually-hidden">unread messages</span></span>
+                        <span
+                            class="position-absolute topbar-badge fs-10 translate-middle badge bg-danger rounded-pill">{{ expairyAlertNotificationCount() }}<span
+                                class="visually-hidden">unread messages</span></span>
                     </button>
                     <div class="dropdown-menu py-0 dropdown-lg dropdown-menu-end"
                          aria-labelledby="page-header-notifications-dropdown">
@@ -85,16 +86,17 @@
                         </div>
                         <div class="text-center py-3">
                             <a href="javascript:void(0);" class="btn btn-primary btn-sm">View All Notification <i
-                                        class="bx bx-right-arrow-alt ms-1"></i></a>
+                                    class="bx bx-right-arrow-alt ms-1"></i></a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Trigger Button -->
-                <button id="openBalanceModal" class="btn btn-info">
-                    <i class="fas fa-eye"></i>
-                </button>
-
+                @if ( Auth::guard('admin')->user()->can('reports.index'))
+                    <!-- Trigger Button -->
+                    <button id="openBalanceModal" class="btn btn-info">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                @endif
                 <!-- Modal Structure -->
                 <div id="balanceModal" class="modal fade" tabindex="-1" role="dialog" style="display: none;">
                     <div class="modal-dialog" role="document">
@@ -141,7 +143,7 @@
 
                         <a class="dropdown-item text-danger" href="{{ route('admin.logout.submit') }}">
                             <i class="bx bx-log-out fs-18 align-middle me-1"></i><span
-                                    class="align-middle">Logout</span>
+                                class="align-middle">Logout</span>
                         </a>
                     </div>
                 </div>

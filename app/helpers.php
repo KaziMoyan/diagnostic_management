@@ -60,32 +60,43 @@ function removeOldImage($file)
 function expairyAlertNotification()
 {
     $text = "";
-
-
     $today = \Carbon\Carbon::today();
     $in7days = $today->copy()->addDays(7);
 
-
-    $rows = \App\Models\PurchaseItem::whereDate('expiry_date', '<=', $in7days)
-        ->whereDate('expiry_date', '>=', $today)
+    $rows = \App\Models\PurchaseItem::where(function ($query) use ($today, $in7days) {
+        // Expiring within next 7 days
+        $query->whereBetween('expiry_date', [$today, $in7days])
+            // OR quantity usage exceeds 90%
+            ->orWhereRaw('quantity_spend / quantity >= 0.9');
+    })
         ->get();
-
 
     foreach ($rows as $row) {
         $remainingQuantity = $row->quantity - $row->quantity_spend;
         $expiryDate = \Carbon\Carbon::parse($row->expiry_date)->format('d-m-Y');
-
+        $usedPercentage = round(($row->quantity_spend / $row->quantity) * 100, 2);
 
         $text .= "<div style='background-color: #ffffff; border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); transition: background-color 0.3s ease;'>
-                    <p style='font-size: 1rem; color: #333; margin: 5px 0;'><strong>Item:</strong> " . $row->item->name . "</p>
-                    <p style='font-size: 1rem; color: #333; margin: 5px 0;'><strong>Remaining Quantity:</strong> " . $remainingQuantity . "</p>
+                    <p style='font-size: 1rem; color: #333; margin: 5px 0;'><strong>Item:</strong> " . ($row->item->name ?? 'N/A') . "</p>
+                    <p style='font-size: 1rem; color: #333; margin: 5px 0;'><strong>Remaining Quantity:</strong> " . $remainingQuantity . " (Used: {$usedPercentage}%)</p>
                     <p style='font-size: 1rem; color: #333; margin: 5px 0;'><strong>Expiry Date:</strong> <span style='color: #d9534f; font-weight: bold;'>" . $expiryDate . "</span></p>
                   </div>";
     }
 
     return $text;
 }
+function expairyAlertNotificationCount()
+{
+    $today = \Carbon\Carbon::today();
+    $in7days = $today->copy()->addDays(7);
 
+    $count = \App\Models\PurchaseItem::where(function ($query) use ($today, $in7days) {
+        $query->whereBetween('expiry_date', [$today, $in7days])
+            ->orWhereRaw('quantity_spend / quantity >= 0.9');
+    })->count();
+
+    return $count;
+}
 
 use App\Models\Earn;
 use App\Models\Cost;
