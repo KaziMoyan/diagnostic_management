@@ -473,7 +473,7 @@ class ReportController extends Controller
         $data['totalAmount'] = $query->sum('amount');
 
 
-        return view('backend.pages.reports.cost-category-pdf', $data);
+        return view('backend.pages.reports.cost-category-pdf-id', $data);
     }
 
 }
