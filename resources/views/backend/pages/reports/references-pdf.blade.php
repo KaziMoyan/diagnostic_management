@@ -29,7 +29,11 @@
         <h4 class="card-title"
             style="font-size: 20px; font-weight: bold; text-align: center; margin-top:10px;">{{ $pageHeader['title'] }}
             's Report</h4>
-
+        <p>
+            <strong>Total:{{ $totalAmount }}</strong> ||
+            <strong>Paid:{{ $totalPaidAmount }}</strong> ||
+            <strong>Due:{{ $totalDueAmount }}</strong>
+        </p>
         <div class="table-responsive">
             <table class="table table-striped mt-3">
                 <thead>
@@ -37,7 +41,7 @@
                     <th>Invoice</th>
                     <th>Refer By</th>
                     <th>Dr</th>
-                    <th>Patient Name</th>
+                    <th>Patient</th>
                     <th>Amount</th>
                     <th>Paid</th>
                     <th>Unpaid</th>
@@ -50,7 +54,12 @@
                         <td>{{ $item->id }} | {{ $item->invoice_number }}</td>
                         <td>{{ $item->reeferBy->name ?? 'n/a' }}</td>
                         <td>{{ $item->reeferDr->name ?? 'n/a' }}</td>
-                        <td>{{ $item->patient_name }}</td>
+                        <td>
+                            {{ $item->patient_name }}
+                            <br>
+                            <strong>Total:</strong>{{ $item->total_amount }}</br>
+                            <strong>Less:</strong>{{ $item->discount_amount }}
+                        </td>
                         <td>{{ $item->refer_fee_total  }}</td>
                         <td>{{ $item->costs->sum('amount') }}</td>
                         <td>{{ $item->refer_fee_total - ($item->costs->sum('amount')) }} @if($item->refer_fee_total - ($item->costs->sum('amount'))<0) Extra @endif</td>

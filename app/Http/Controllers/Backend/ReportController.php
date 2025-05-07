@@ -175,15 +175,24 @@ class ReportController extends Controller
             }
         }
 
+        $allInvoices = (clone $query)->get();
+        $data['totalPaidAmount'] = $allInvoices->sum(function ($invoice) {
+            return $invoice->costs->sum('amount');
+        });
+        $data['totalAmount'] = (clone $query)->sum('refer_fee_total');
+        $data['totalDueAmount'] = $data['totalAmount']-$data['totalPaidAmount'];
+
+
         if ($request->query('export') == 'pdf') {
             $data['datas'] = $query->get();
             return Pdf::loadView('backend.pages.reports.references-pdf', $data)->stream('reports.pdf');
         } else {
-            $data['datas'] = $query->paginate(20);
+            $data['datas'] = $query->paginate(30);
         }
 
         return view('backend.pages.reports.references', $data);
     }
+
     public function referencesDoctor(Request $request)
     {
         $this->checkOwnPermission('prescriptions.index');
@@ -195,7 +204,7 @@ class ReportController extends Controller
             'base_url' => url('admin/references'),
 
         ];
-        $referdoctor = Reefer::where('admin_id',auth()->id())->first();
+        $referdoctor = Reefer::where('admin_id', auth()->id())->first();
         $nowDhaka = Carbon::now('Asia/Dhaka');
 
         $query = Invoice::with('reeferDr', 'reeferBy', 'costs')->where('branch_id', auth()->user()->branch_id);
@@ -324,12 +333,13 @@ class ReportController extends Controller
         $costQuery = $query->where('branch_id', auth()->user()->branch_id)
             ->orderBy('id', 'desc');
 
-            $data['datas'] = $costQuery->paginate(10);
+        $data['datas'] = $costQuery->paginate(10);
 
         $data['totalAmount'] = $query->where('branch_id', auth()->user()->branch_id)
             ->sum('amount');
         return view('backend.pages.reports.costs', $data);
     }
+
     public function costPdf(Request $request)
     {
         $this->checkOwnPermission('reports.index');
@@ -355,7 +365,7 @@ class ReportController extends Controller
         }
 
         // Fetch data (Paginate only if not exporting)
-        $costs =$query->get();
+        $costs = $query->get();
 
         // Group by Date → Then by Cost Category
         $groupedCosts = collect($costs instanceof \Illuminate\Pagination\LengthAwarePaginator
@@ -386,6 +396,7 @@ class ReportController extends Controller
         return view('backend.pages.reports.cost-pdf', $data);
 
     }
+
     public function costCategoryPdf(Request $request)
     {
         $this->checkOwnPermission('reports.index');
@@ -430,7 +441,7 @@ class ReportController extends Controller
         $data['totalAmount'] = $query->sum('amount');
 
 
-            return view('backend.pages.reports.cost-category-pdf', $data);
+        return view('backend.pages.reports.cost-category-pdf', $data);
     }
 
     public function costCategoryIdPdf(Request $request)
@@ -447,7 +458,7 @@ class ReportController extends Controller
 // Apply cost_category_id filter
         if ($request->filled('cost_category_id')) {
             $query->where('cost_category_id', $request->cost_category_id);
-        }else{
+        } else {
             $query->whereNull('cost_category_id');
         }
 

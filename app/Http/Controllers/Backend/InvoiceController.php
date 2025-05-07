@@ -252,7 +252,7 @@ class InvoiceController extends Controller
 //                        'admin_id' => auth()->id(),
                         'product_id' => $product['product_id'],
                         'price' => $product['price'],
-                        'refer_fee' => $product['ref_amount'],
+//                        'refer_fee' => $product['ref_amount'],
                     ]);
                 }
 //                return response()->json(['invoice_id' => $row->id]);

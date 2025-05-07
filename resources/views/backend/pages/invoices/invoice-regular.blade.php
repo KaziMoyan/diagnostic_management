@@ -133,7 +133,7 @@
         <th>Patient ID</th>
         <td>{{ $invoice->patient_no }}</td>
         <th>Date</th>
-        <td>{{ $invoice->created_at }}</td>
+        <td>{{ \Carbon\Carbon::parse($invoice->created_at)->setTimezone('Asia/Dhaka')->format('d-m-Y h:i A') }}</td>
     </tr>
     <tr>
         <th>Bill No</th>

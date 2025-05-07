@@ -126,7 +126,7 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <x-default.label required="true" for="dr_refer_name">Dr Name</x-default.label>
-                                                <x-default.input name="dr_refer_name" class="form-control" id="dr_refer_name" type="text" ></x-default.input>
+                                                <x-default.input name="dr_refer_name" class="form-control" required id="dr_refer_name" type="text" ></x-default.input>
                                                 <x-default.input-error name="dr_refer_name"></x-default.input-error>
                                                 <input type="hidden" name="dr_refer_id" id="dr_refer_id">
 
@@ -135,7 +135,7 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <x-default.label required="true" for="refer_name">Referred By</x-default.label>
-                                                <x-default.input name="refer_name" class="form-control" id="refer_name" type="text" ></x-default.input>
+                                                <x-default.input name="refer_name" required class="form-control" id="refer_name" type="text" ></x-default.input>
                                                 <x-default.input-error name="refer_name"></x-default.input-error>
                                                 <input type="hidden" name="refer_id" id="refer_id">
                                             </div>
@@ -167,13 +167,13 @@
                                                 <x-default.input-error name="price"></x-default.input-error>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <x-default.label required="true" for="reefer_fee">Refer Fee  <span class="text-danger">*</span></x-default.label>
-                                                <x-default.input name="reefer_fee" class="form-control" id="reefer_fee" type="number" ></x-default.input>
-                                                <x-default.input-error name="reefer_fee"></x-default.input-error>
-                                            </div>
-                                        </div>
+{{--                                        <div class="col-md-4">--}}
+{{--                                            <div class="form-group">--}}
+{{--                                                <x-default.label required="true" for="reefer_fee">Refer Fee  <span class="text-danger">*</span></x-default.label>--}}
+{{--                                                <x-default.input name="reefer_fee" class="form-control" id="reefer_fee" type="number" ></x-default.input>--}}
+{{--                                                <x-default.input-error name="reefer_fee"></x-default.input-error>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
                                         <div class="col-md-12">
                                             <x-default.button class="float-end mt-2 btn-success" id="add-product">Add</x-default.button>
                                         </div>
@@ -185,7 +185,7 @@
                                             <th>#</th>
                                             <th>Test Name</th>
                                             <th>Price</th>
-                                            <th>Refer Fee</th>
+{{--                                            <th>Refer Fee</th>--}}
                                             <th>Action</th>
                                         </tr>
                                         </thead>
@@ -197,7 +197,7 @@
                                             <td><strong></strong></td>
                                             <td><strong>Subtotal</strong></td>
                                             <td id="subtotal" >0</td>
-                                            <td id="refer-fee-total" >0</td>
+{{--                                            <td id="refer-fee-total" >0</td>--}}
                                             <td></td>
 
                                         </tr>
@@ -313,7 +313,7 @@
             // Configure product autocomplete
             configureAutocomplete("name", "/admin/get-products", function (item) {
                 $("#price").val(item.price);
-                $("#reefer_fee").val(item.reefer_fee);
+                // $("#reefer_fee").val(item.reefer_fee);
                 $("#product_id").val(item.productID);
             });
 
@@ -350,9 +350,9 @@
                 const product_id = $("#product_id").val().trim();
                 const name = $("#name").val().trim();
                 const price = parseFloat($("#price").val().trim());
-                const reeferFee = parseFloat($("#reefer_fee").val().trim());
+                // const reeferFee = parseFloat($("#reefer_fee").val().trim());
 
-                if (!name || isNaN(price) || isNaN(reeferFee) || isNaN(product_id)) {
+                if (!name || isNaN(price) || isNaN(product_id)) {
                     alert("All fields are required.");
                     return;
                 }
@@ -369,7 +369,7 @@
                     product_id: product_id,
                     name: name,
                     price: price,
-                    reefer_fee: reeferFee,
+                    // reefer_fee: reeferFee,
                 });
 
                 // Update the table and reset the form
@@ -377,10 +377,10 @@
                 $("#product_id").val("");
                 $("#name").val("");
                 $("#price").val("");
-                $("#reefer_fee").val("");
+                // $("#reefer_fee").val("");
             };
 
-            $("#product_id, #name, #price, #reefer_fee").on("keydown", function (e) {
+            $("#product_id, #name, #price").on("keydown", function (e) {
                 if (e.keyCode === 13) {
                     e.preventDefault();
                     addProduct();
@@ -402,7 +402,6 @@
                     <td>${index + 1}</td>
                     <td>${product.name}</td>
                     <td>${product.price}</td>
-                    <td>${product.reefer_fee}</td>
                     <td>
                         <button type="button" class="btn btn-danger btn-sm remove-product" data-index="${index}">
                             Close
@@ -423,12 +422,12 @@
 
                 selectedProducts.forEach(product => {
                     subtotal += product.price;
-                    referFeeTotal += product.reefer_fee;
+                    // referFeeTotal += product.reefer_fee;
                 });
 
                 // Update Subtotal and Refer Fee Total
                 $("#subtotal").text(subtotal.toFixed(2));
-                $("#refer-fee-total").text(referFeeTotal.toFixed(2));
+                // $("#refer-fee-total").text(referFeeTotal.toFixed(2));
 
                 // Get discount values (percent or taka)
                 const discountPercent = parseFloat($("#discount-percent").val()) || 0;
@@ -479,7 +478,7 @@
                 const products = selectedProducts.map(product => ({
                     product_id: product.product_id, // Assuming `value` holds the product ID
                     price: product.price,
-                    ref_amount: product.reefer_fee
+                    // ref_amount: product.reefer_fee
                 }));
 
                 const customerDetails = {
@@ -511,6 +510,9 @@
                 // Validate before submission
                 if (!products.length || !customerDetails.patient_name|| !customerDetails.patient_phone || !customerDetails.patient_age_year) {
                     alert("Please ensure all required fields are filled out.");
+                    return;
+                } if (!customerDetails.dr_refer_id || !customerDetails.refer_id) {
+                    alert("Doctor and Refer Field Required !");
                     return;
                 }
 
