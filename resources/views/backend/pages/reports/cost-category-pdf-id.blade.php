@@ -56,31 +56,31 @@
                 <tbody>
                 @foreach($datas as  $item)
                     <!-- Category Row -->
-{{--                    <tr class="table-primary">--}}
-{{--                        <td colspan="3"><strong> {{ $categoryData['category_name'] }}</strong></td>--}}
-{{--                    </tr>--}}
+                    {{--                    <tr class="table-primary">--}}
+                    {{--                        <td colspan="3"><strong> {{ $categoryData['category_name'] }}</strong></td>--}}
+                    {{--                    </tr>--}}
 
                     <!-- Costs under this Category -->
-{{--                    @foreach($categoryData['data'] as $cost)--}}
-{{--                        <tr>--}}
-{{--                            <td></td>--}}
-{{--                            <td>{{ $cost->reason ?? 'N/A' }}</td>--}}
-{{--                            <td>{{ number_format($cost->amount, 2) }}</td>--}}
-{{--                        </tr>--}}
-{{--                    @endforeach--}}
+                    {{--                    @foreach($categoryData['data'] as $cost)--}}
+                    {{--                        <tr>--}}
+                    {{--                            <td></td>--}}
+                    {{--                            <td>{{ $cost->reason ?? 'N/A' }}</td>--}}
+                    {{--                            <td>{{ number_format($cost->amount, 2) }}</td>--}}
+                    {{--                        </tr>--}}
+                    {{--                    @endforeach--}}
 
                     <!-- Category Total -->
                     <tr class="table-success">
                         <td> {{ $item->reason ?? 'N/A'  }}</td>
                         <td> {{ $item->payment_type  }}</td>
                         <td> {{ $item->creation_date  }}</td>
-{{--                        <td style="text-align:right;"><strong></strong></td>--}}
+                        {{--                        <td style="text-align:right;"><strong></strong></td>--}}
                         <td>{{ number_format($item->amount, 2) }}</td>
                     </tr>
                 @endforeach
                 <tr>
                     <td colspan="3"><strong>Total Amount : </strong></td>
-                    <td ><p style="text-align: left;"><strong>{{ $totalAmount }} TK.</strong></p>
+                    <td><p style="text-align: left;"><strong>{{ $totalAmount }} TK.</strong></p>
                     </td>
                 </tr>
                 </tbody>
