@@ -111,14 +111,30 @@ class InvoiceController extends Controller
         $totalCollection = $queryTotal->sum('total_amount');
         $discountAmount = $queryTotal->sum('discount_amount');
 
-        // Get total paid amount efficiently
-//        $invoiceIds = $queryTotal->pluck('id')->toArray(); // Avoid direct DB query inside another query
 
-//        $totalPaidAmount = InvoicePayment::whereIn('invoice_id', $invoiceIds)->sum('paid_amount');
-//Payment new query
         $query = InvoicePayment::with(['invoice.invoiceList'])
-            ->whereHas('invoice', function ($q) {
+            ->whereHas('invoice', function ($q) use($request){
                 $q->where('branch_id', auth()->user()->branch_id);
+                if ($request->filled('admin_id')) {
+                    $q->where('admin_id', $request->admin_id);
+                }
+                if ($request->has('due')) {
+                    if ($request->due === 'yes') {
+                        // Only show invoices with due amount
+                        $q->whereRaw('total_amount > (
+                    SELECT COALESCE(SUM(paid_amount), 0)
+                    FROM invoice_payments
+                    WHERE invoice_payments.invoice_id = invoices.id
+                )');
+                    } elseif ($request->due === 'no') {
+                        // Only show fully paid invoices
+                        $q->whereRaw('total_amount <= (
+                    SELECT COALESCE(SUM(paid_amount), 0)
+                    FROM invoice_payments
+                    WHERE invoice_payments.invoice_id = invoices.id
+                )');
+                    }
+                }
             });
         // Apply date filters
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
@@ -132,6 +148,7 @@ class InvoiceController extends Controller
                 $query->where('creation_date', '<=', $request->end_date);
             }
         }
+
         $totalPaidAmount = $query->sum('paid_amount');
 //Payment new query
         // Store summary data
