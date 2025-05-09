@@ -212,6 +212,7 @@ class InvoiceController extends Controller
                 $row->branch_id = auth()->user()->branch_id;
                 $row->patient_no = self::getNextPatientNo();
                 $row->dr_refer_id = $request['customerDetails']['dr_refer_id'];
+                $row->dr_name = $request['customerDetails']['dr_refer_name'];
                 $row->refer_id = $request['customerDetails']['refer_id'];
                 $row->admin_id = auth()->id();
                 $row->invoice_number = self::generateInvoiceNumber();
@@ -366,6 +367,7 @@ class InvoiceController extends Controller
                 $row = Invoice::where('branch_id', auth()->user()->branch_id)
                     ->findOrFail($id);
                 $row->dr_refer_id = $request['customerDetails']['dr_refer_id'];
+                $row->dr_name = $request['customerDetails']['dr_refer_name'];
                 $row->refer_id = $request['customerDetails']['refer_id'];
                 $row->admin_id = auth()->id();
                 $row->invoice_number = $request['customerDetails']['invoice_number'];

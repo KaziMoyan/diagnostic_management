@@ -161,7 +161,7 @@
     </tr>
     <tr>
         <th>Doctor name</th>
-        <td colspan="3">{{ $invoice->reeferDr->name ?? 'NA' }}</td>
+        <td colspan="3">{{ $invoice->reeferDr->name ?? $invoice->dr_name }}</td>
     </tr>
 </table>
 <table class="tests">

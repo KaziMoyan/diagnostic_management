@@ -124,7 +124,7 @@
                                     <div class="col-md-4">
                                         <div class="form-group">
                                             <x-default.label required="true" for="dr_refer_name">Dr Name</x-default.label>
-                                            <x-default.input name="dr_refer_name"  value="{{ $edited->reeferDr->name ?? null }}" class="form-control" id="dr_refer_name" type="text" ></x-default.input>
+                                            <x-default.input name="dr_refer_name"  value="{{ $edited->reeferDr->name ?? $edited->dr_name }}" class="form-control" id="dr_refer_name" type="text" ></x-default.input>
                                             <x-default.input-error name="dr_refer_name"></x-default.input-error>
                                             <input type="hidden" value="{{ $edited->dr_refer_id ?? null }}" name="dr_refer_id" id="dr_refer_id">
 
@@ -489,6 +489,7 @@
                     patient_address: $("#patient_address").val(),
                     patient_gender: $("#patient_gender").val(),
                     dr_refer_id: $("#dr_refer_id").val(),
+                    dr_refer_name: $("#dr_refer_name").val(),
                     refer_id: $("#refer_id").val(),
                     delivery_at: $("#delivery-at").val(),
                 };

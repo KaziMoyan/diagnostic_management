@@ -38,6 +38,7 @@ return new class extends Migration
             $table->string('status')->default(Invoice::$deliveryStatusArray[0]);
             $table->string('discount_by')->nullable();
             $table->string('creation_date')->nullable();
+            $table->string('dr_name')->nullable();
             $table->timestamps();
         });
     }

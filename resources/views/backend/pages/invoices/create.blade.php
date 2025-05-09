@@ -490,6 +490,7 @@
                     patient_address: $("#patient_address").val(),
                     patient_gender: $("#patient_gender").val(),
                     dr_refer_id: $("#dr_refer_id").val(),
+                    dr_refer_name: $("#dr_refer_name").val(),
                     refer_id: $("#refer_id").val(),
                     delivery_at: $("#delivery_at").val(),
                     discount_by: $("#discount-by").val(),
@@ -511,7 +512,7 @@
                 if (!products.length || !customerDetails.patient_name|| !customerDetails.patient_phone || !customerDetails.patient_age_year) {
                     alert("Please ensure all required fields are filled out.");
                     return;
-                } if (!customerDetails.dr_refer_id || !customerDetails.refer_id) {
+                } if (!customerDetails.dr_refer_name || !customerDetails.refer_id) {
                     alert("Doctor and Refer Field Required !");
                     return;
                 }

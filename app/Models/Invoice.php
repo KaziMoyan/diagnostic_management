@@ -33,6 +33,7 @@ class Invoice extends Model
         'note',
         'creation_date',
         'discount_by',
+        'dr_name',
     ];
 
     public static $paymentArray = ['Cash','Bkash','Nagad','Bank'];
