@@ -153,6 +153,8 @@ class ReportController extends Controller
             'base_url' => url('admin/references'),
 
         ];
+        $data['startDate'] = $request->start_date ?? date('Y-m-d');
+        $data['endDate'] = $request->end_date ?? date('Y-m-d');
         $nowDhaka = Carbon::now('Asia/Dhaka');
         $data['reffers'] = Reefer::where('branch_id', auth()->user()->branch_id)
             ->get();

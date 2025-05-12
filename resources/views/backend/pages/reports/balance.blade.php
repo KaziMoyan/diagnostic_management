@@ -26,7 +26,7 @@
                                         <input type="date" class="form-control" name="to_date" value="{{ request('to_date') }}">
                                     </div>
                                     <div>
-                                        <label>To Date:</label>
+                                        <label>PDF:</label>
                                     <select name="pdf" class="form-control" id="">
                                         <option value="no">No</option>
                                         <option value="yes">Yes</option>

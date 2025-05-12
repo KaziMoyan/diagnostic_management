@@ -150,12 +150,35 @@ class InvoiceController extends Controller
         }
 
         $totalPaidAmount = $query->sum('paid_amount');
-//Payment new query
+if ($request->filled('admin_id')) {
+    $adminId = $request->admin_id;
+}else{
+    $adminId = auth()->id();
+}
+        $otherPaymentsQuery = InvoicePayment::where('branch_id',auth()->user()->branch_id);
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            $otherPaymentsQuery->whereDate('creation_date', $nowDhaka);
+        } else {
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $otherPaymentsQuery->whereBetween('creation_date', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $otherPaymentsQuery->where('creation_date', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $otherPaymentsQuery->where('creation_date', '<=', $request->end_date);
+            }
+        }
+        $ownPaymentsQuery = clone $otherPaymentsQuery;
+        $receivedByCurrentAdmin = $ownPaymentsQuery->where('admin_id', $adminId)
+            ->sum('paid_amount');
+        $receivedByOthers = $otherPaymentsQuery->where('admin_id', '!=', $adminId)->sum('paid_amount');
+
         // Store summary data
         $data['totalAmount'] = $totalCollection;
         $data['discount_amount'] = $discountAmount;
         $data['total_paid_amount'] = $totalPaidAmount;
         $data['total_due_amount'] = $totalCollection - $totalPaidAmount;
+        $data['my_collection'] = $receivedByCurrentAdmin;
+        $data['other_collection'] = $receivedByOthers;
 
         return view('backend.pages.invoices.index', $data);
     }
@@ -259,6 +282,7 @@ class InvoiceController extends Controller
                 $duePaid->paid_amount = $request['paymentDetails']['paid_amount'];
                 $duePaid->invoice_id = $row->id;
                 $duePaid->branch_id = auth()->user()->branch_id;
+                $duePaid->admin_id = auth()->id();
                 $duePaid->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
                 $duePaid->save();
 //                return $row;
@@ -529,6 +553,7 @@ class InvoiceController extends Controller
         if ($request->due_pay != 0) {
             $duePaid = new InvoicePayment();
             $duePaid->branch_id = auth()->user()->branch_id;
+            $duePaid->admin_id = auth()->id();
             $duePaid->paid_amount = $request->due_pay;
             $duePaid->invoice_id = $id;
             $duePaid->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');

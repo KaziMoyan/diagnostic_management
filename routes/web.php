@@ -122,6 +122,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::post('admin/employees/salary/{id}', [EmployeeController::class, 'salary'])->name('employees.salary');
     Route::resource('cost-categories', CostCategoryController::class, ['names' => 'cost_categories']);
     Route::resource('costs', CostController::class, ['names' => 'costs']);
+    Route::post('/costs/multiple/store', [CostController::class, 'storeMultiple'])->name('cost.store-multiple');
     Route::resource('earns', EarnController::class, ['names' => 'earns']);
     Route::resource('items', ItemController::class, ['names' => 'items']);
     Route::resource('purchases', PurchaseController::class, ['names' => 'purchases']);

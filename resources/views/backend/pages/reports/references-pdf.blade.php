@@ -29,6 +29,7 @@
         <h4 class="card-title"
             style="font-size: 20px; font-weight: bold; text-align: center; margin-top:10px;">{{ $pageHeader['title'] }}
             's Report</h4>
+        <h5 style="float: right;">{{ $startDate }} to {{ $endDate }}</h5>
         <p>
             <strong>Total:{{ $totalAmount }}</strong> ||
             <strong>Paid:{{ $totalPaidAmount }}</strong> ||
@@ -51,7 +52,9 @@
                 <tbody>
                 @foreach($datas as $item)
                     <tr>
-                        <td>{{ $item->id }} | {{ $item->invoice_number }}</td>
+                        <td>{{ $item->id }} | {{ $item->invoice_number }} <br>
+                        {{ $item->cration_date }}
+                        </td>
                         <td>{{ $item->reeferBy->name ?? 'n/a' }}</td>
                         <td>{{ $item->reeferDr->name ?? 'n/a' }}</td>
                         <td>

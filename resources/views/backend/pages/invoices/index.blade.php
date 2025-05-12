@@ -71,7 +71,15 @@
                                 </div>
                             </form>
                             <div class="table-responsive">
-                                <p class="text-end">
+                                <div class="row">
+                                <div class="text-start col-md-6">
+                                    <span
+                                        class="bg-danger text-white p-1 ">Own : <span>{{ $my_collection }} </span></span>
+                                    |<span
+                                        class="bg-warning text-white p-1 ">Others : <span>{{ $other_collection }} </span></span>
+
+                                </div>
+                                <div class="text-end  col-md-6">
                                     <span
                                         class="bg-info text-white p-1 ">Collection : <span>{{ $total_paid_amount }} </span></span>
                                     |
@@ -80,6 +88,7 @@
                                     |
                                     <span
                                         class="bg-danger text-white p-1 "> Due : <span>{{ $total_due_amount }}</span></span>
+                                </div>
                                 </p>
                                 <table class="table table-striped">
                                     <thead>

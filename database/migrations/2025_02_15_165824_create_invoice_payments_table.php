@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('invoice_id');
             $table->unsignedBigInteger('branch_id');
+            $table->unsignedBigInteger('admin_id');
             $table->foreign('invoice_id')->references('id')->on('invoices');
             $table->decimal('paid_amount', 15, 2);
             $table->string('creation_date')->nullable();

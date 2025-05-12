@@ -94,6 +94,14 @@ class CostController extends Controller
         return view('backend.pages.costs.create', $data);
     }
 
+    public function createMultiple(Request $request)
+    {
+        $this->checkOwnPermission('costs.create');
+        $data['pageHeader'] = $this->pageHeader;
+        return view('backend.pages.costs.create', $data);
+    }
+
+
     /**
      * Store a newly created resource in storage.
      *
@@ -125,12 +133,12 @@ class CostController extends Controller
             $row->payment_type = $request->payment_type ?? Cost::$paymentArray[0];
             $row->creation_date = $request->date ?? Carbon::now('Asia/Dhaka')->format('Y-m-d');
 //            dd($request->pc_payment);
-            if ($request->pc_payment=='pc_payment'){
-                if(Setting::get('pc_payment_sms')=='Yes'){
-                    if ($request->refer_id){
+            if ($request->pc_payment == 'pc_payment') {
+                if (Setting::get('pc_payment_sms') == 'Yes') {
+                    if ($request->refer_id) {
                         $ref = Reefer::find($request->refer_id);
                         $message = "{$request->amount} টাকা পরিশোধ হয়েছে। - " . Setting::get('company_name');
-                        smsSent(auth()->user()->branch_id,$ref->phone , $message);
+                        smsSent(auth()->user()->branch_id, $ref->phone, $message);
 
                     }
                 }
@@ -142,6 +150,51 @@ class CostController extends Controller
             } else {
                 return RedirectHelper::backWithInput();
             }
+        } catch (QueryException $e) {
+            return $e;
+            return RedirectHelper::backWithInputFromException();
+        }
+
+    }
+
+
+    public function storeMultiple(Request $request)
+    {
+//        return $request;
+        $this->checkOwnPermission('costs.create');
+//        $rules = [
+//            'amount' => 'required|numeric|min:1',
+//        ];
+//        $request->validate($rules);
+        try {
+            foreach ($request->invoices as $item) {
+                $row = new Cost();
+                $row->branch_id = auth()->user()->branch_id;
+//            $row->cost_category_id = $item->cost_category_id;
+//            if ($item->account_no) {
+//                $row->reason = "(Refer Paymen account-" . $item->account_no . ")";
+//            } else {
+                $row->reason = "Refer Paymen";
+//            }
+            $row->invoice_id = $item['invoice_id'];
+            $row->amount = $item['amount'];
+            $row->refer_id = $item['refer_id'] ?? null;
+            $row->payment_type = $request->payment_type ?? Cost::$paymentArray[0];
+            $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
+            $row->save();
+            }
+
+            if (Setting::get('pc_payment_sms') == 'Yes') {
+                if ($request->refer_id) {
+                    $ref = Reefer::find($request->refer_id);
+                    $message = "{$request->amount} টাকা পরিশোধ হয়েছে। - " . Setting::get('company_name');
+                    smsSent(auth()->user()->branch_id, $ref->phone, $message);
+
+                }
+            }
+            return response()->json(['message' => 'Invoices paid successfully.']);
+
+
         } catch (QueryException $e) {
             return $e;
             return RedirectHelper::backWithInputFromException();
