@@ -360,10 +360,10 @@ if ($request->filled('admin_id')) {
     {
         $this->checkOwnPermission('invoices.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if (!Invoice::withSum('paidAmount', 'paid_amount')->where('admin_id', auth()->id())->where('branch_id', auth()->user()->branch_id)
-            ->find($id)) {
-            return RedirectHelper::routeError('admin.invoices.index',"<strong>Sorry!!! </strong> This is not Your Invoice !");
-        }
+//        if (!Invoice::withSum('paidAmount', 'paid_amount')->where('admin_id', auth()->id())->where('branch_id', auth()->user()->branch_id)
+//            ->find($id)) {
+//            return RedirectHelper::routeError('admin.invoices.index',"<strong>Sorry!!! </strong> This is not Your Invoice !");
+//        }
         if ($data['edited'] = Invoice::withSum('paidAmount', 'paid_amount')->where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
             $data['products'] = InvoiceList::where('branch_id', auth()->user()->branch_id)

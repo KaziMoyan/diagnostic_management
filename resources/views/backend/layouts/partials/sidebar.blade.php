@@ -309,7 +309,7 @@
                             @if ($userGuard->can('earns.create'))
                                 <li class="sub-nav-item">
                                     <a class="sub-nav-link"
-                                       href="{{ route('admin.earns.create') }}">{{ __('language.create') }}</a>
+                                       href="{{ route('admin.earns.create') }}">Transaction</a>
                                 </li>
                             @endif
                             @if ($userGuard->can('earns.index'))
@@ -583,6 +583,10 @@
                                        href="{{ route('admin.reports.categories') }}">Test Report Categories</a>
                                 </li>
 
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.reports.references.payment') }}">Reference Payment</a>
+                                </li>
                                 <li class="sub-nav-item">
                                     <a class="sub-nav-link"
                                        href="{{ route('admin.reports.references') }}">Reference</a>

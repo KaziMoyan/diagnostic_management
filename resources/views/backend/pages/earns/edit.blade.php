@@ -36,6 +36,7 @@
                                             <option value="Loan" {{ old('type', $data->type) == 'Loan' ? 'selected' : '' }}>Loan</option>
                                             <option value="Deposit" {{ old('type', $data->type) == 'Deposit' ? 'selected' : '' }}>Deposit</option>
                                             <option value="Advance From Shareholder" {{ old('type', $data->type) == 'Advance From Shareholder' ? 'selected' : '' }}>Advance From Shareholder</option>
+                                            <option value="Withdrew" {{ old('type', $data->type) == 'Withdrew' ? 'selected' : '' }}>Withdrew</option>
                                             <option value="Other" {{ old('type', $data->type) == 'Other' ? 'selected' : '' }}>Other</option>
                                         </select>
                                         <x-default.input-error name="type"></x-default.input-error>
@@ -43,7 +44,7 @@
 
                                     <div class="form-group">
                                         <x-default.label required="true" for="amount">Amount</x-default.label>
-                                        <x-default.input name="amount" class="form-control" id="amount" type="number" min="1"
+                                        <x-default.input name="amount" class="form-control" id="amount" type="number"
                                                          value="{{ old('amount', $data->amount) }}"></x-default.input>
                                         <x-default.input-error name="amount"></x-default.input-error>
                                     </div>

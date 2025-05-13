@@ -46,6 +46,7 @@
                                         <option value="Loan" @if(request('type') == 'Loan') selected @endif>Loan</option>
                                         <option value="Deposit" @if(request('type') == 'Deposit') selected @endif>Deposit</option>
                                         <option value="Advance From Shareholder" @if(request('type') == 'Advance From Shareholder') selected @endif>Advance From Shareholder</option>
+                                        <option value="Withdrew" @if(request('type') == 'Withdrew') selected @endif>Withdrew</option>
                                         <option value="Other" @if(request('type') == 'Other') selected @endif>Other</option>
                                     </select>
                                 </div>
@@ -72,7 +73,7 @@
                                             <td>{{ $loop->index + 1 }}</td>
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->type }}</td>
-                                            <td> Taka {{ $item->amount }}</td>
+                                            <td> {{ $item->amount }}  Taka </td>
                                             <td>{{ \Carbon\Carbon::parse($item->date)->format('Y-m-d') }}</td> <!-- Display formatted date -->
                                             <td>{{ $item->note }}</td>
                                             <td>

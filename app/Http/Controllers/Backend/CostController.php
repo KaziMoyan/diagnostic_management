@@ -167,6 +167,7 @@ class CostController extends Controller
 //        ];
 //        $request->validate($rules);
         try {
+            $totalAmount = 0;
             foreach ($request->invoices as $item) {
                 $row = new Cost();
                 $row->branch_id = auth()->user()->branch_id;
@@ -182,12 +183,20 @@ class CostController extends Controller
             $row->payment_type = $request->payment_type ?? Cost::$paymentArray[0];
             $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
             $row->save();
+                $totalAmount += $item['amount'];
             }
 
             if (Setting::get('pc_payment_sms') == 'Yes') {
                 if ($request->refer_id) {
                     $ref = Reefer::find($request->refer_id);
-                    $message = "{$request->amount} টাকা পরিশোধ হয়েছে। - " . Setting::get('company_name');
+                    $format = Setting::get('refer_payment_sms_format');
+                    $message = str_replace(
+                        ['{amount}'],
+                        [
+                            $totalAmount,
+                        ],
+                        $format
+                    );
                     smsSent(auth()->user()->branch_id, $ref->phone, $message);
 
                 }

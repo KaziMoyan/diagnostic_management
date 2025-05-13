@@ -29,6 +29,7 @@
                                             <option value="Loan">Loan</option>
                                             <option value="Deposit">Deposit</option>
                                             <option value="Advance From Shareholder">Advance From Shareholder</option>
+                                            <option value="Withdrew">Withdrew</option>
                                             <option value="Other">Other</option>
                                         </select>
                                         <x-default.input-error name="type"></x-default.input-error>
@@ -36,7 +37,7 @@
                                     <div class="form-group">
                                         <x-default.label required="true" for="amount">Amount</x-default.label>
                                         <x-default.input name="amount" class="form-control" id="amount"
-                                                         type="number" min="1"></x-default.input>
+                                                         type="number"></x-default.input>
                                         <x-default.input-error name="amount"></x-default.input-error>
                                     </div>
                                     <div class="form-group">

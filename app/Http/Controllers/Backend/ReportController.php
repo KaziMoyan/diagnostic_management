@@ -195,6 +195,59 @@ class ReportController extends Controller
         return view('backend.pages.reports.references', $data);
     }
 
+    public function referencesPayment(Request $request)
+    {
+        $this->checkOwnPermission('reports.index');
+        $data['pageHeader'] = [
+            'title' => "References",
+            'sub_title' => "",
+            'plural_name' => "references",
+            'singular_name' => "Reference",
+            'base_url' => url('admin/references'),
+
+        ];
+        $data['startDate'] = $request->start_date ?? date('Y-m-d');
+        $data['endDate'] = $request->end_date ?? date('Y-m-d');
+        $nowDhaka = Carbon::now('Asia/Dhaka');
+        $data['reffers'] = Reefer::where('branch_id', auth()->user()->branch_id)
+            ->get();
+
+        $query = Invoice::withSum('paidAmount', 'paid_amount')->with('reeferDr', 'reeferBy', 'costs')->where('branch_id', auth()->user()->branch_id);
+        if ($request->filled('refer_id')) {
+            $query->where('refer_id', $request->refer_id);
+
+        }
+
+        if (!$request->filled('start_date') && !$request->filled('end_date')) {
+            $query->whereDate('creation_date', $nowDhaka->toDateString());
+        } else {
+            if ($request->filled('start_date') && $request->filled('end_date')) {
+                $query->whereBetween('creation_date', [$request->start_date, $request->end_date]);
+            } elseif ($request->filled('start_date')) {
+                $query->where('creation_date', '>=', $request->start_date);
+            } elseif ($request->filled('end_date')) {
+                $query->where('creation_date', '<=', $request->end_date);
+            }
+        }
+
+        $allInvoices = (clone $query)->get();
+        $data['totalPaidAmount'] = $allInvoices->sum(function ($invoice) {
+            return $invoice->costs->sum('amount');
+        });
+        $data['totalAmount'] = (clone $query)->sum('refer_fee_total');
+        $data['totalDueAmount'] = $data['totalAmount']-$data['totalPaidAmount'];
+
+
+        if ($request->query('export') == 'pdf') {
+            $data['datas'] = $query->get();
+            return Pdf::loadView('backend.pages.reports.references-pdf', $data)->stream('reports.pdf');
+        } else {
+            $data['datas'] = $query->get();
+        }
+
+        return view('backend.pages.reports.references-payment', $data);
+    }
+
     public function referencesDoctor(Request $request)
     {
         $this->checkOwnPermission('prescriptions.index');
