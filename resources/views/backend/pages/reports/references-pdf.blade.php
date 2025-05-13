@@ -60,7 +60,7 @@
                         <td>
                             {{ $item->patient_name }}
                             <br>
-                            <strong>Total:</strong>{{ $item->total_amount }}</br>
+                            <strong>Total:</strong>{{ $item->total_amount+$item->discount_amount }}</br>
                             <strong>Less:</strong>{{ $item->discount_amount }}
                         </td>
                         <td>{{ $item->refer_fee_total  }}</td>

@@ -159,7 +159,7 @@ class ReportController extends Controller
         $data['reffers'] = Reefer::where('branch_id', auth()->user()->branch_id)
             ->get();
 
-        $query = Invoice::with('reeferDr', 'reeferBy', 'costs')->where('branch_id', auth()->user()->branch_id);
+        $query = Invoice::withSum('paidAmount', 'paid_amount')->with('reeferDr', 'reeferBy', 'costs')->where('branch_id', auth()->user()->branch_id);
         if ($request->filled('refer_id')) {
             $query->where('refer_id', $request->refer_id);
 

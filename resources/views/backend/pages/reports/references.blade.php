@@ -120,17 +120,16 @@
                                                            value="{{ $item->refer_fee_total }}">
                                                 @endif
                                             </td>
-
-                                            <td>{{ $item->id }} | {{ $item->invoice_number }}
+                                            <td @if(($item->total_amount - $item->paid_amount_sum_paid_amount)>0) class="text-danger" @endif>{{ $item->id }} | {{ $item->invoice_number }} (Due: {{ ($item->total_amount - $item->paid_amount_sum_paid_amount) }})
                                                 <br>
-                                                {{ $item->cration_date }}
+                                                {{ $item->creation_date }}
                                             </td>
                                             <td>{{ $item->reeferBy->name ?? 'n/a' }}</td>
                                             <td>{{ $item->reeferDr->name ?? 'n/a' }}</td>
                                             <td>
                                                 {{ $item->patient_name }}
                                                 <br>
-                                                <strong>Total:</strong>{{ $item->total_amount }}</br>
+                                                <strong>Total:</strong>{{ $item->total_amount+$item->discount_amount }}</br>
                                                 <strong>Less:</strong>{{ $item->discount_amount }}
                                             </td>
                                             <td>{{ $item->refer_fee_total  }}</td>
