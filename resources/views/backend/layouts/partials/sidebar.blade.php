@@ -255,6 +255,12 @@
                                        href="{{ route('admin.reefers.index') }}">{{ __('language.list') }}</a>
                                 </li>
                             @endif
+                                @if ($userGuard->can('reefers.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.reefers.custom-sms') }}">Sms alert</a>
+                                </li>
+                            @endif
                         </ul>
                     </div>
                 </li>

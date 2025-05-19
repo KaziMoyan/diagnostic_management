@@ -118,6 +118,8 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
 
     Route::resource('invoice_lists', InvoiceListController::class, ['names' => 'invoice_lists']);
     Route::resource('reefers', ReeferController::class, ['names' => 'reefers']);
+    Route::get('reefers/custom/sms',[ReeferController::class,'customSms'])->name('reefers.custom-sms');
+    Route::get('reefers/custom/sms/send',[ReeferController::class,'customSmsSend'])->name('reefers.custom-sms-send');
     Route::resource('employees', EmployeeController::class, ['names' => 'employees']);
     Route::post('admin/employees/salary/{id}', [EmployeeController::class, 'salary'])->name('employees.salary');
     Route::resource('cost-categories', CostCategoryController::class, ['names' => 'cost_categories']);

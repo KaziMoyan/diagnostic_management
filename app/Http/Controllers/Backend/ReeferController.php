@@ -198,4 +198,32 @@ class ReeferController extends Controller
             }
         }
     }
+
+
+    public function customSms()
+    {
+        $this->checkOwnPermission('reefers.index');
+        $data['pageHeader'] = $this->pageHeader;
+        $data['datas'] = Reefer::where('branch_id', auth()->user()->branch_id)
+            ->where('type',Reefer::$typeArray[1])->orderBy('id', 'DESC')->get();
+        return view('backend.pages.reefers.custom-sms',$data);
+    }
+
+    public function customSmsSend(Request $request)
+    {
+        $message = $request->message;
+        $ids = explode(',', $request->selected_ids);
+        $reefers = Reefer::whereIn('id', $ids)
+            ->whereNotNull('phone')
+            ->select('id', 'phone')
+            ->get();
+
+        foreach ($reefers as $reefer) {
+            smsSent(auth()->user()->branch_id, $reefer->phone, $message);
+        }
+
+        return RedirectHelper::back('<strong>Congratulations!!!</strong> Sms send Successfully');
+
+    }
+
 }
