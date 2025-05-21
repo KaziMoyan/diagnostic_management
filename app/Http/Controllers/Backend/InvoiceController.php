@@ -362,7 +362,10 @@ if ($request->filled('admin_id')) {
         $data['pageHeader'] = $this->pageHeader;
         if (!Invoice::withSum('paidAmount', 'paid_amount')->where('admin_id', auth()->id())->where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
+            if (!auth()->user()->hasRole('Owner')) {
             return RedirectHelper::routeError('admin.invoices.index',"<strong>Sorry!!! </strong> This is not Your Invoice !");
+            }
+
         }
         if ($data['edited'] = Invoice::withSum('paidAmount', 'paid_amount')->where('branch_id', auth()->user()->branch_id)
             ->find($id)) {

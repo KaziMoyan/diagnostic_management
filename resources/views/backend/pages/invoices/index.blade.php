@@ -138,7 +138,13 @@
                                                     @if (\Carbon\Carbon::parse($item->creation_date)->setTimezone('Asia/Dhaka')->isToday())
                                                     <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
                                                        class="badge bg-info"><i class="fas fa-pen"></i></a>
+                                                    @else
+                                                        @if(auth()->user()->hasRole('Owner'))
+                                                        <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
+                                                           class="badge bg-info"><i class="fas fa-pen"></i></a>
                                                     @endif
+                                                    @endif
+
                                                 @endif
                                                     <a type="button" class="badge bg-primary" data-bs-toggle="modal"
                                                        data-bs-target="#addEmployeeSalaryModal{{$item->id}}"><i

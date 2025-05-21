@@ -213,10 +213,25 @@ function smsSent($branchId, $phoneNo, $message)
         curl_close($ch);
 
         $result = json_decode($response, true);
+        $length = mb_strlen($message);
+
+        if ($length <= 70) {
+            $number = 1;
+        } elseif ($length <= 140) {
+            $number = 2;
+        } elseif ($length <= 210) {
+            $number = 3;
+        } elseif ($length <= 280) {
+            $number = 4;
+        } else {
+            // Optional: if more than 4 parts, you can round up or handle it
+            $number = ceil($length / 70); // or limit to 4
+            // $number = 4; // fixed at 4 max if needed
+        }
 
         if (isset($result[0]['status']) && $result[0]['status'] === 'SENT') {
             // Decrement balance only if SMS is actually sent
-            $smsBalance->balance = $smsBalance->balance - 1;
+            $smsBalance->balance = $smsBalance->balance - $number;
             $smsBalance->save();
 
             return 'SMS sent successfully.';

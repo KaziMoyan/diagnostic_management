@@ -71,16 +71,17 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title" id="messageModalLabel">Send Message</h5>
+                        <small id="charCount" class="text-muted d-block mt-1">0 characters</small>
                         <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
                     <div class="modal-body">
-                        <textarea name="message" class="form-control" placeholder="Write your message..." rows="4" required></textarea>
+                        <textarea name="message" id="message"  oninput="updateCharCount()" class="form-control" placeholder="Write your message..." rows="4" required></textarea>
                         <input type="hidden" name="selected_ids" id="selected_ids">
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" class="btn btn-success">Send</button>
+                        <button type="submit" class="btn btn-success" id="sendButton">Send</button>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     </div>
                 </div>
@@ -125,6 +126,7 @@
 
             // Handle form submission
             $('#messageForm').on('submit', function (e) {
+                $('#sendButton').prop('disabled', true).text('Send');
                 e.preventDefault();
 
                 const formData = $(this).serialize();
@@ -137,13 +139,30 @@
                         alert('Message sent successfully.');
                         $('#messageModal').modal('hide');
                         $('#messageForm')[0].reset();
+                        location.reload();
+
                     },
                     error: function (xhr) {
+                        $('#sendButton').prop('disabled', false).text('Send');
                         alert('Something went wrong.');
                     }
                 });
             });
         });
     </script>
+    <script>
+        function updateCharCount() {
+            const message = document.getElementById('message');
+            const charCount = document.getElementById('charCount');
+            charCount.textContent = `${message.value.length} characters`;
+        }
+
+        // Optional: reset count when modal opens
+        const messageModal = document.getElementById('messageModal');
+        messageModal.addEventListener('shown.bs.modal', function () {
+            updateCharCount();
+        });
+    </script>
+
 
 @endpush
