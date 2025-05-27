@@ -101,7 +101,7 @@ class ReportController extends Controller
         if ($request->query('export') == 'pdf') {
             $dataPaginator = $dataPaginator->get();
         } else {
-            $dataPaginator = $dataPaginator->paginate(30);
+            $dataPaginator = $dataPaginator->paginate(2000);
         }
 
         // Group payments by DATE and INVOICE to avoid duplicate invoice totals

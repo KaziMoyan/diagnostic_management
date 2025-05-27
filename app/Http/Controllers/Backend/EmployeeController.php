@@ -256,7 +256,7 @@ class EmployeeController extends Controller
                 $cost = new Cost();
                 $cost->branch_id = auth()->user()->branch_id;
                 $cost->cost_category_id = Setting::get('salary_category');
-                $cost->reason = 'Salary - '.$request->month.'-'.$request->year;
+                $cost->reason = 'Salary - '.$request->month.'-'.$request->year.' ('. (Employee::find($id))->name .')';
                 $cost->amount = $request->salary;
                 $cost->invoice_id =  null;
                 $cost->refer_id =  null;
