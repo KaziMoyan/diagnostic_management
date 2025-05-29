@@ -81,6 +81,9 @@ class InvoiceController extends Controller
         // Invoice number Admin
         if ($request->filled('admin_id')) {
             $query->where('admin_id', $request->admin_id);
+        } // Invoice number Admin
+        if ($request->filled('dr_refer_id')) {
+            $query->where('dr_refer_id', $request->dr_refer_id);
         }
         if ($request->has('due')) {
             if ($request->due === 'yes') {
@@ -179,7 +182,8 @@ if ($request->filled('admin_id')) {
         $data['total_due_amount'] = $totalCollection - $totalPaidAmount;
         $data['my_collection'] = $receivedByCurrentAdmin;
         $data['other_collection'] = $receivedByOthers;
-
+        $data['reffers'] = Reefer::where('branch_id', auth()->user()->branch_id)
+            ->where('type',Reefer::$typeArray[0])->get();
         return view('backend.pages.invoices.index', $data);
     }
 

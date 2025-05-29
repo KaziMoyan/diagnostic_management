@@ -53,7 +53,7 @@
                 @foreach($datas as $item)
                     <tr>
                         <td>{{ $item->id }} | {{ $item->invoice_number }} <br>
-                        {{ $item->cration_date }}
+                        {{ $item->creation_date }}
                         </td>
                         <td>{{ $item->reeferBy->name ?? 'n/a' }}</td>
                         <td>{{ $item->reeferDr->name ?? 'n/a' }}</td>

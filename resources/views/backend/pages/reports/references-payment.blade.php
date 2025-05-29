@@ -214,6 +214,11 @@
                 const paymentType = paymentTypeSelect.value;
                 const referIdGet = referId.value;
 
+                if (!referIdGet) {
+                    alert("Please select a Refer by.");
+                    return;
+                }
+
                 if (!paymentType) {
                     alert("Please select a payment method.");
                     return;

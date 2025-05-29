@@ -34,7 +34,16 @@
                                         <input type="date" name="end_date" id="end_date" class="form-control"
                                                value="{{ request('end_date') }}">
                                     </div>
-
+                                    <div class="col-md-3">
+                                        <label for="start_date">Doctor:</label>
+                                        <select class="form-control" name="dr_refer_id" id="select2">
+                                            <option value="">Choose</option>
+                                            @foreach($reffers as $item)
+                                                <option
+                                                    @selected(old('dr_refer_id', request('dr_refer_id')) == $item->id) value="{{ $item->id }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                     <div class="col-md-2">
                                         <label for="invoice_by" class="form-label">Invoice By:</label>
                                         <select name="admin_id" id="invoice_by" class="form-control form-control-sm" >
@@ -45,7 +54,7 @@
                                         </select>
                                     </div>
 
-                                    <div class="col-md-2">
+                                    <div class="col-md-1">
                                         <label for="due_filter" class="form-label">Due:</label>
                                         <select name="due" id="due_filter" class="form-control form-control-sm"
                                                 onchange="this.form.submit()">
@@ -64,10 +73,11 @@
                                                class="form-control"
                                                value="{{ request('invoice_number') }}">
                                     </div>
-                                    <div class="col-md-1 d-flex align-items-end">
+                                    <div class="col-md-12 mt-2 d-flex justify-content-end align-items-end">
                                         <button type="submit" class="btn btn-primary">Filter</button>
                                         <a href="{{ route('admin.invoices.index') }}" class="btn btn-secondary ms-2">Reset</a>
                                     </div>
+
                                 </div>
                             </form>
                             <div class="table-responsive">
@@ -221,8 +231,20 @@
     </div>
     <!-- main-panel ends -->
 @endsection
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
 
-@push('scripts')
+        @push('scripts')
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+            <script>
+                $(document).ready(function () {
+
+                    $('#select2').select2({
+                        placeholder: "Select reagents",
+                        allowClear: true
+                    });
+                });
+            </script>
 <script>
     document.getElementById('due_filter').addEventListener('change', function() {
         const dueValue = this.value;

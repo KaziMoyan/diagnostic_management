@@ -169,22 +169,17 @@ class CostController extends Controller
         try {
             $totalAmount = 0;
             foreach ($request->invoices as $item) {
-                $row = new Cost();
-                $row->branch_id = auth()->user()->branch_id;
-//            $row->cost_category_id = $item->cost_category_id;
-//            if ($item->account_no) {
-//                $row->reason = "(Refer Paymen account-" . $item->account_no . ")";
-//            } else {
-                $row->reason = "Refer Paymen";
-//            }
-            $row->invoice_id = $item['invoice_id'];
-            $row->amount = $item['amount'];
-            $row->refer_id = $item['refer_id'] ?? null;
+                $totalAmount += $item['amount'];
+            }
+            $row = new Cost();
+            $row->branch_id = auth()->user()->branch_id;
+            $row->reason = "Refer Paymen";
+//            $row->invoice_id = $item['invoice_id'];
+            $row->amount = $totalAmount;
+            $row->refer_id = $request->refer_id ;
             $row->payment_type = $request->payment_type ?? Cost::$paymentArray[0];
             $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
             $row->save();
-                $totalAmount += $item['amount'];
-            }
 
             if (Setting::get('pc_payment_sms') == 'Yes') {
                 if ($request->refer_id) {
