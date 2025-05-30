@@ -169,7 +169,6 @@
 @endsection
 
 @push('scripts')
-    @push('scripts')
         <script>
             $('#footer_invoice').summernote({
                 tabsize: 2,
