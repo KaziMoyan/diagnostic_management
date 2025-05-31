@@ -13,14 +13,14 @@
         }
 
         .header {
-            position: fixed;
+            /*position: fixed;*/
             top: 0;
             left: 0;
             right: 0;
             height: 200px;
             text-align: center;
-            padding: 10px;
-            z-index: 1000;
+            /*padding: 10px;*/
+            /*z-index: 1000;*/
         }
 
         .print-button {
@@ -31,7 +31,8 @@
         }
 
         .content {
-            margin: 220px 20px 220px;
+            margin: 20px 20px 220px;
+            /*margin: 220px 20px 220px;*/
         }
 
         table {
@@ -54,11 +55,12 @@
             }
 
             .header, .footer {
-                position: fixed;
+                /*position: fixed;*/
             }
 
             .content {
-                margin: 220px 20px 200px;
+                margin: 20px 20px 200px;
+                /*margin: 220px 20px 200px;*/
             }
         }
     </style>
@@ -73,8 +75,30 @@
 </div>
 
 <!-- Header -->
-<div class="header">
-    <!-- Optionally add logo or header content -->
+<div class="header"
+     style="display: table; width: 99%; margin: 0 auto; border: 1px solid black; margin-top:5px; border-radius: 10px;;">
+    <style>
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
+
+    </style>
+    <div style="display: table-cell; width: 40%; vertical-align: middle;">
+        <img src="{{ asset('images/'.\App\Models\Setting::get('logo')) }}" alt="Logo" style="height: 80px;">
+    </div>
+    <div style=" display: table-cell; width: 60%; text-align: left; vertical-align: middle; color:#000;">
+        <h1 style="margin: 0; font-size: 20px;">{{ \App\Models\Setting::get('company_name') }}</h1>
+        <p style="margin: 0; font-size: 10px;">{{ \App\Models\Setting::get('address') }}</p>
+        <p style="margin: 0; font-size: 10px;">Mobile: {{ \App\Models\Setting::get('phone_one') }}
+            , {{ \App\Models\Setting::get('phone_two') }}</p>
+        <p style="margin: 0; font-size: 10px;">Email: {{ \App\Models\Setting::get('email') }}</p>
+    </div>
+    <div style="display: table-cell; width: 25%; text-align: left; vertical-align: middle; color:#000;">
+        <img style="width: 80px; float: right; margin-top: 10px;" src="data:image/png;base64,{{ $qrcode }}"
+             alt="QR Code">
+    </div>
 </div>
 
 <!-- Main Content -->

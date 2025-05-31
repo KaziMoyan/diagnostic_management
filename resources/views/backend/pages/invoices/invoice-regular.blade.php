@@ -95,8 +95,7 @@
     </style>
 </head>
 <body>
-<button onclick="window.print()" class="btn btn-primary no-print" style="background-color: #00a5bb; color: white;">Print
-    Report
+<button onclick="window.print()" class="btn btn-primary no-print" style="background-color: #00a5bb; color: white;">🖨️ Print
 </button>
 
 <div class="header"

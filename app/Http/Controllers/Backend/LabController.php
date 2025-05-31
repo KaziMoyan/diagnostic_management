@@ -13,6 +13,8 @@ use App\Models\ReagentTrack;
 use App\Models\Setting;
 use App\Models\TestReport;
 use Carbon\Carbon;
+use Endroid\QrCode\QrCode;
+use Endroid\QrCode\Writer\PngWriter;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -310,6 +312,11 @@ class LabController extends Controller
         $data['pageHeader'] = $this->pageHeader;
         $data['invoice'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
             ->with('invoice')->find($id);
+        $qrCode = new QrCode($data['invoice']->id);
+
+        $writer = new PngWriter();
+        $result = $writer->write($qrCode);
+        $data['qrcode'] = base64_encode($result->getString());
         return view('backend.pages.labs.report-pdf', $data);
     }
 

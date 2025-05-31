@@ -6,6 +6,8 @@ use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\TestReport;
 use App\Models\TestReportDemo;
+use Endroid\QrCode\QrCode;
+use Endroid\QrCode\Writer\PngWriter;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -194,6 +196,11 @@ class TestReportController extends Controller
     {
         $data['pageHeader'] = $this->pageHeader;
         $data['invoice'] = TestReport::with('invoice')->find($id);
+        $qrCode = new QrCode($data['invoice']->id);
+
+        $writer = new PngWriter();
+        $result = $writer->write($qrCode);
+        $data['qrcode'] = base64_encode($result->getString());
         return view('backend.pages.invoices.report-pdf', $data);
     }
 }
