@@ -4,6 +4,7 @@ use App\Models\Invoice;
 use App\Models\InvoicePayment;
 use App\Models\SmsBalance;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert;
 
 function phoneNoRegex()
@@ -103,37 +104,52 @@ use App\Models\Cost;
 
 function currentBalanceMonth()
 {
-    $fromDate = request()->input('from_date');
-    $toDate = request()->input('to_date');
+    $fromDate = request()->from_date;
+    $toDate = request()->to_date;
 
     $branchId = auth()->user()->branch_id;
 
-    $query = InvoicePayment::with(['invoice.invoiceList'])
-        ->whereHas('invoice', function ($q) use ($branchId) {
-            $q->where('branch_id', $branchId);
-        });
+//    $query = InvoicePayment::with(['invoice.invoiceList'])
+//        ->whereHas('invoice', function ($q) use ($branchId) {
+//            $q->where('branch_id', $branchId);
+//        });
 
-    if ($fromDate && $toDate) {
-        $query->whereBetween('creation_date', [
-            Carbon::parse($fromDate)->startOfDay(),
-            Carbon::parse($toDate)->endOfDay()
-        ]);
-    } else {
+    $query = InvoicePayment::with(['invoice.invoiceList'])
+        ->whereHas('invoice', function ($q) {
+            $q->where('branch_id', auth()->user()->branch_id);
+        });
+    $nowDhaka = Carbon::now('Asia/Dhaka');
+//    if ($fromDate && $toDate) {
+//        $query->whereBetween('creation_date', [
+//            Carbon::parse($fromDate)->startOfDay(),
+//            Carbon::parse($toDate)->endOfDay()
+//        ]);
+//    }
+    if (\request()->filled('from_date') && \request()->filled('to_date')) {
+        $query->whereBetween('creation_date', [\request()->from_date, \request()->to_date]);
+    } elseif (\request()->filled('from_date')) {
+        $query->where('creation_date', '>=', \request()->from_date);
+    } elseif (\request()->filled('to_date')) {
+        $query->where('creation_date', '<=', \request()->to_date);
+    }
+
+    else {
         $now = Carbon::now('Asia/Dhaka');
         $query->whereMonth('creation_date', $now->month)
             ->whereYear('creation_date', $now->year);
     }
-
     $totalCollection = $query->sum('paid_amount');
 
     // Earn
     $earn = Earn::where('branch_id', $branchId);
-    if ($fromDate && $toDate) {
-        $earn->whereBetween('date', [
-            Carbon::parse($fromDate)->startOfDay(),
-            Carbon::parse($toDate)->endOfDay()
-        ]);
-    } else {
+    if (\request()->filled('from_date') && \request()->filled('to_date')) {
+        $earn->whereBetween('date', [\request()->from_date, \request()->to_date]);
+    } elseif (\request()->filled('from_date')) {
+        $earn->where('date', '>=', \request()->from_date);
+    } elseif (\request()->filled('to_date')) {
+        $earn->where('date', '<=', \request()->to_date);
+    }
+    else {
         $now = Carbon::now('Asia/Dhaka');
         $earn->whereMonth('date', $now->month)
             ->whereYear('date', $now->year);
@@ -142,11 +158,12 @@ function currentBalanceMonth()
 
     // Cost
     $cost = Cost::where('branch_id', $branchId);
-    if ($fromDate && $toDate) {
-        $cost->whereBetween('creation_date', [
-            Carbon::parse($fromDate)->startOfDay(),
-            Carbon::parse($toDate)->endOfDay()
-        ]);
+    if (\request()->filled('from_date') && \request()->filled('to_date')) {
+        $cost->whereBetween('creation_date', [\request()->from_date, \request()->to_date]);
+    } elseif (\request()->filled('from_date')) {
+        $cost->where('creation_date', '>=', \request()->from_date);
+    } elseif (\request()->filled('to_date')) {
+        $cost->where('creation_date', '<=', \request()->to_date);
     } else {
         $now = Carbon::now('Asia/Dhaka');
         $cost->whereMonth('creation_date', $now->month)
