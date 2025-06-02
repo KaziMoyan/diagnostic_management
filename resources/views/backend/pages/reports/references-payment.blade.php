@@ -117,7 +117,7 @@
                                                     <input type="hidden" class="refer_id" value="{{ $item->refer_id }}">
                                                     <input type="hidden" class="invoice_id" value="{{ $item->id }}">
                                                     <input type="hidden" class="amount"
-                                                           value="{{ $item->refer_fee_total }}">
+                                                           value="{{ $item->refer_fee_total-($item->costs->sum('amount')) }}">
                                                 @endif
                                             </td>
                                             <td @if(($item->total_amount - $item->paid_amount_sum_paid_amount)>0) class="text-danger" @endif>{{ $item->id }} | {{ $item->invoice_number }} (Due: {{ ($item->total_amount - $item->paid_amount_sum_paid_amount) }})
