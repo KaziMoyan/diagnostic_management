@@ -121,6 +121,13 @@ class InvoiceController extends Controller
                 if ($request->filled('admin_id')) {
                     $q->where('admin_id', $request->admin_id);
                 }
+                if ($request->filled('invoice_number')) {
+                    $q->where('invoice_number', $request->invoice_number);
+                }
+              // Invoice number Admin
+                if ($request->filled('dr_refer_id')) {
+                    $q->where('dr_refer_id', $request->dr_refer_id);
+                }
                 if ($request->has('due')) {
                     if ($request->due === 'yes') {
                         // Only show invoices with due amount
@@ -151,6 +158,7 @@ class InvoiceController extends Controller
                 $query->where('creation_date', '<=', $request->end_date);
             }
         }
+
 
         $totalPaidAmount = $query->sum('paid_amount');
 if ($request->filled('admin_id')) {
