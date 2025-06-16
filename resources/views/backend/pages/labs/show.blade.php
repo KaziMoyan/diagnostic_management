@@ -83,6 +83,7 @@
                                                         <a class="badge bg-danger" target="_blank"
                                                            href="{{ route('admin.lab.report.file-download',$item->id) }}"><i
                                                                 class="fas fa-download"></i></a>
+
                                                     @endif
                                                 @endif
                                                 @if($item->status==\App\Models\InvoiceList::$statusArray[2])
@@ -200,6 +201,12 @@
                                                 <a class="badge bg-danger" target="_blank"
                                                    href="{{ route('admin.preview-pdf-report',$item->id) }}"><i
                                                         class="fas fa-download"></i></a>
+                                                <a class="badge bg-info"
+                                                   href="{{ route('admin.test_reports.edit',$item->id) }}"><i
+                                                        class="fas fa-pen"></i></a>
+                                                <a class="badge bg-danger"
+                                                   href="{{ route('admin.preview-pdf-delete',$item->id) }}"><i
+                                                        class="fas fa-trash"></i></a>
                                             </td>
 
                                         </tr>

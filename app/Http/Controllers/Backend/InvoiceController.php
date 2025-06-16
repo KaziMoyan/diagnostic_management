@@ -526,6 +526,13 @@ if ($request->filled('admin_id')) {
             ->with('invoice')->find($id);
         return Pdf::loadView('backend.pages.invoices.report-pdf', $data)->stream('preview.pdf');
     }
+    public function reportPdfedit($id)
+    {
+        $data['pageHeader'] = $this->pageHeader;
+        $data['invoice'] = InvoiceList::where('branch_id', auth()->user()->branch_id)
+            ->with('invoice')->find($id);
+        return Pdf::loadView('backend.pages.invoices.report-pdf', $data)->stream('preview.pdf');
+    }
 
     public function reportfileDownload($id)
     {

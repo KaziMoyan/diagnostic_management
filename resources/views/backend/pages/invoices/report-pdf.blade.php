@@ -33,6 +33,8 @@
         .content {
             margin: 20px 20px 220px;
             /*margin: 220px 20px 220px;*/
+            font-size: 12px;
+            line-height: 0px;
         }
 
         table {
@@ -61,6 +63,8 @@
             .content {
                 margin: 20px 20px 200px;
                 /*margin: 220px 20px 200px;*/
+                font-size: 12px;
+                line-height: 0px;
             }
         }
     </style>
@@ -76,7 +80,7 @@
 
 <!-- Header -->
 <div class="header"
-     style="display: table; width: 99%; margin: 0 auto; border: 1px solid black; margin-top:5px; border-radius: 10px;;">
+     style="display: none; width: 99%; margin: 0 auto; border: 1px solid black; margin-top:5px; border-radius: 10px;;">
     <style>
         @media print {
             .no-print {
@@ -102,7 +106,7 @@
 </div>
 
 <!-- Main Content -->
-<div class="content">
+<div class="content" style="margin-top:200px;">
     <table class="table table-bordered">
         <tr>
             <th>ID No:</th>

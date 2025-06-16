@@ -135,6 +135,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('test_reports', TestReportController::class, ['names' => 'test_reports']);
     Route::resource('test_report_demos', TestReportDemoController::class, ['names' => 'test_report_demos']);
     Route::get('test-report-preview/{id}', [TestReportController::class, 'reportPdfPreview'])->name('preview-pdf-report');
+    Route::get('test-report-delete/{id}', [TestReportController::class, 'reportPdfdelete'])->name('preview-pdf-delete');
 
 
     //Route::get('purchases/{purchaseItemId}/edititem', [PurchaseController::class, 'editItem'])->name('admin.purchases.edititem');

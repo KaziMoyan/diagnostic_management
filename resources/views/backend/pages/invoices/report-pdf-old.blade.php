@@ -78,7 +78,7 @@
 </div>
 
 <!-- Main Content -->
-<div class="content">
+<divz class="content">
     <table class="table table-bordered">
         <tr>
             <th>ID No:</th>
@@ -121,7 +121,7 @@
             </th>
         </tr>
     </table>
-</div>
+</divz>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>

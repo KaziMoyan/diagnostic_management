@@ -145,16 +145,13 @@ class TestReportController extends Controller
     {
         $this->checkOwnPermission('test_reports.edit');
             $request->validate([
-                'name' => 'required|max:200',
-                'test_reports' => 'required',
+                'report' => 'required',
             ]);
             try {
-                if($row = TestReport::where('branch_id', auth()->user()->branch_id)
-                    ->find($id)){
-                    $row->name = $request->name;
-                    $row->test_reports = $request->test_reports;
+                if($row = TestReport::find($id)){
+                    $row->report = $request->report;
                     if ($row->save()) {
-                    return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> TestReport Created Successfully');
+                    return RedirectHelper::routeSuccessWithSubParam('admin.labs.show',$row->invoice_id, '<strong>Congratulations!!!</strong> TestReport Created Successfully');
 
                 } else {
                     return RedirectHelper::backWithInput();
@@ -202,5 +199,17 @@ class TestReportController extends Controller
         $result = $writer->write($qrCode);
         $data['qrcode'] = base64_encode($result->getString());
         return view('backend.pages.invoices.report-pdf', $data);
+    }
+    public function reportPdfdelete($id)
+    {
+        $deleteData = TestReport::find($id);
+
+        if (!is_null($deleteData)) {
+            if ($deleteData->delete()) {
+                return back();
+            } else {
+                return RedirectHelper::backWithInputFromException();
+            }
+        }
     }
 }

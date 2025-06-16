@@ -51,7 +51,7 @@ class AuthenticatedSessionController extends Controller
         } catch (\Exception $e) {
             // Log the error for debugging
 //            Log::error('Login attempt failed: ' . $e->getMessage());
-
+return $e;
             // Flash a generic error message to the user
             session()->flash('error', 'An error occurred while trying to log in. Please try again later.');
             return back();

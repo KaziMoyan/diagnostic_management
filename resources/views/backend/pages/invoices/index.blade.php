@@ -100,7 +100,7 @@
                                         class="bg-danger text-white p-1 "> Due : <span>{{ $total_due_amount }}</span></span>
                                 </div>
                                 </p>
-                                <table class="table table-striped">
+                                <table style="font-size: 13px;" class="table table-striped">
                                     <thead>
                                     <tr>
                                         <th>#</th>
@@ -108,12 +108,10 @@
                                         <th>DR</th>
                                         <th>Reefer By</th>
                                         <th>Inv By</th>
-                                        <th>Total</th>
-                                        <th>Discount</th>
+                                        <th>Total(Discount)</th>
                                         <th>Paid</th>
                                         <th>Due</th>
-                                        <th>LAB</th>
-                                        <th>Status</th>
+                                        <th>LAB||Status</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -121,22 +119,20 @@
                                     @forelse($datas as $item)
                                         <tr id="table-data{{ $item->id }}">
                                             <td>{{ $loop->index + 1 }}. {{ $item->invoice_number }}</td>
-                                            <td>{{ $item->patient_name ?? 'NA'}} [{{ $item->patient_no }}]</td>
+                                            <td>{{ $item->patient_name ?? 'NA'}} br [{{ $item->patient_no }}]</td>
                                             <td>{{ $item->reeferDr->name ?? 'NA' }}</td>
                                             <td>{{ $item->reeferBy->name ?? 'NA' }}
                                                 ({{ $item->refer_fee_total - ($item->costs->sum('amount')) }})
                                             </td>
                                             <td>{{ $item->admin->name ?? 'NA' }}</td>
-                                            <td>{{ $item->total_amount }}</td>
-                                            <td>{{ $item->discount_amount }}</td>
+                                            <td>{{ $item->total_amount }} -({{ $item->discount_amount }})</td>
                                             <td>{{ $item->paid_amount_sum_paid_amount ?? 0 }}</td>
                                             <td>{{ $item->total_amount - $item->paid_amount_sum_paid_amount }}</td>
 
                                             <td>
                                                 <strong
                                                     class="badge  {{ $item->isFullyProcessed() ? 'bg-success' : 'bg-warning' }}">{{ $item->isFullyProcessed() ? 'Complete' : 'Pending' }}</strong>
-                                            </td>
-                                            <td>
+                                                <hr>
                                                 <span
                                                     class="badge bg-{{ $item->status==\App\Models\Invoice::$deliveryStatusArray[0] ? 'danger' : 'success' }}">
                                                     {{ $item->status }}
@@ -163,6 +159,7 @@
                                                 <a target="_blank"
                                                    href="{{ route('admin.invoices.pdf-preview',$item->id) }}"
                                                    class="badge bg-danger"><i class="fas fa-file-pdf"></i></a>
+                                                    <br>
                                                 <a href="{{ route('admin.invoices.show',$item->id) }}"
                                                    class="badge bg-success"><i class="fas fa-eye"></i></a>
                                                 @if ( $userGuard->can('invoices.delete'))
