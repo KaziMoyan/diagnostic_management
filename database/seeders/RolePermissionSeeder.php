@@ -307,6 +307,7 @@ class RolePermissionSeeder extends Seeder
                 'group_name' => 'reports',
                 'permissions' => [
                     'reports.index',
+                    'reports.amounts',
                 ]
             ],
 
