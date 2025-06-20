@@ -717,6 +717,75 @@
 
 
 
+            {{--   NumberCategory's   --}}
+            @if ( $userGuard->can('number_categories.index') || $userGuard->can('number_categories.create') || $userGuard->can('number_categories.edit') || $userGuard->can('number_categories.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.number_categories.create') || Route::is('admin.number_categories.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarNumberCategory" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarNumberCategory">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text">NumberCategory</span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.number_categories.create') || Route::is('admin.number_categories.index') ? 'active' : 'collapse' }}"
+                        id="sidebarNumberCategory">
+                        <ul class="nav sub-navbar-nav">
+                            @if ($userGuard->can('number_categories.create'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.number_categories.create') }}">{{ __('language.create') }}</a>
+                                </li>
+                            @endif
+                            @if ($userGuard->can('number_categories.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.number_categories.index') }}">{{ __('language.list') }}</a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+
+
+
+            {{--   PhoneNumber's   --}}
+            @if ( $userGuard->can('phone_numbers.index') || $userGuard->can('phone_numbers.create') || $userGuard->can('phone_numbers.edit') || $userGuard->can('phone_numbers.delete'))
+                <li class="nav-item">
+                    <a class="nav-link menu-arrow {{ Route::is('admin.phone_numbers.create') || Route::is('admin.pone_numbers.index') ? 'active' : 'collapsed' }}"
+                       href="#sidebarPhoneNumber" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="sidebarPhoneNumber">
+                                   <span class="nav-icon">
+                                        <i class="fas fa-user-secret"></i>
+                                   </span>
+                        <span class="nav-text">PhoneNumber</span>
+                    </a>
+                    <div
+                        class="{{ Route::is('admin.phone_numbers.create') || Route::is('admin.phone_numbers.index') ? 'active' : 'collapse' }}"
+                        id="sidebarPhoneNumber">
+                        <ul class="nav sub-navbar-nav">
+                            @if ($userGuard->can('phone_numbers.create'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.phone_numbers.create') }}">{{ __('language.create') }}</a>
+                                </li>
+                            @endif
+                            @if ($userGuard->can('phone_numbers.index'))
+                                <li class="sub-nav-item">
+                                    <a class="sub-nav-link"
+                                       href="{{ route('admin.phone_numbers.index') }}">{{ __('language.list') }}</a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+            @endif
+
+
+
 
         </ul>
     </div>

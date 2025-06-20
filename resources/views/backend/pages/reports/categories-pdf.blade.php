@@ -34,6 +34,7 @@
                     <th>Category</th>
                     <th>Product Name</th>
                     <th>Amount</th>
+                    <th>Discount Amount</th>
                     <th>Creation Date</th>
                 </tr>
                 </thead>
@@ -48,13 +49,14 @@
                             <td></td> <!-- Empty cell for alignment -->
                             <td>{{ $invoiceList->product->name }}</td>
                             <td>{{ $invoiceList->price }}</td>
-                            <td>{{ \Carbon\Carbon::parse($invoiceList->created_at)->format('d F Y') }}
+                        <td>{{ $invoiceList->price - $invoiceList->discount_price }}</td>
+                        <td>{{ \Carbon\Carbon::parse($invoiceList->created_at)->format('d F Y') }}
                             </td>
                         </tr>
                     @endforeach
                     <tr>
                         <td colspan="2" style="text-align: right; font-weight: bold;">Total for {{ $categoryName }}:</td>
-                        <td style="font-weight: bold;">{{ $categoryData['total_price'] }}</td>
+                        <td style="font-weight: bold;">{{ $categoryData['total_price']- $categoryData['discount_price'] }}</td>
                         <td></td>
                     </tr>
                 @endforeach

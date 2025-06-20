@@ -16,6 +16,7 @@ class InvoiceList extends Model
         'admin_id',
         'product_id',
         'price',
+        'discount_price',
         'refer_fee',
         'test_report',
         'document',

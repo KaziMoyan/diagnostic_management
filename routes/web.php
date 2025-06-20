@@ -17,7 +17,9 @@ use App\Http\Controllers\Backend\InvoiceController;
 use App\Http\Controllers\Backend\InvoiceListController;
 use App\Http\Controllers\Backend\ItemController;
 use App\Http\Controllers\Backend\LabController;
+use App\Http\Controllers\Backend\NumberCategoryController;
 use App\Http\Controllers\Backend\PaymentController;
+use App\Http\Controllers\Backend\PhoneNumberController;
 use App\Http\Controllers\Backend\ProductController;
 use App\Http\Controllers\Backend\PurchaseController;
 use App\Http\Controllers\Backend\PurchaseItemController;
@@ -136,6 +138,10 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('test_report_demos', TestReportDemoController::class, ['names' => 'test_report_demos']);
     Route::get('test-report-preview/{id}', [TestReportController::class, 'reportPdfPreview'])->name('preview-pdf-report');
     Route::get('test-report-delete/{id}', [TestReportController::class, 'reportPdfdelete'])->name('preview-pdf-delete');
+    Route::resource('number-categories', NumberCategoryController::class, ['names' => 'number_categories']);
+    Route::resource('phone-numbers', PhoneNumberController::class, ['names' => 'phone_numbers']);
+    Route::post('phone-number-upload', [PhoneNumberController::class, 'phoneNumberUpload'])->name('phone_numbers-upload');
+    Route::post('phone-number-message', [PhoneNumberController::class, 'phoneNumberSend'])->name('phone_numbers-message');
 
 
     //Route::get('purchases/{purchaseItemId}/edititem', [PurchaseController::class, 'editItem'])->name('admin.purchases.edititem');

@@ -299,6 +299,7 @@ if ($request->filled('admin_id')) {
                 $duePaid->save();
 //                return $row;
                 // Save products
+                $totalProducts = count($request['products']);
                 foreach ($request['products'] as $product) {
                     InvoiceList::create([
                         'branch_id' => auth()->user()->branch_id,
@@ -306,6 +307,7 @@ if ($request->filled('admin_id')) {
 //                        'admin_id' => auth()->id(),
                         'product_id' => $product['product_id'],
                         'price' => $product['price'],
+                        'discount_price' => ($row->discount_amount/$totalProducts),
 //                        'refer_fee' => $product['ref_amount'],
                     ]);
                 }

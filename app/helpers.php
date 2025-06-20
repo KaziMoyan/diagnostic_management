@@ -273,6 +273,31 @@ function reAgents($invoiceListId) {
 }
 
 
+function formatPhoneNumber($phone)
+{
+    if (!$phone) return null;
 
+    // Remove all non-digit characters
+    $phone = preg_replace('/\D/', '', $phone);
+
+    // Remove leading 880 or 88
+    if (str_starts_with($phone, '880')) {
+        $phone = substr($phone, 3);
+    } elseif (str_starts_with($phone, '88')) {
+        $phone = substr($phone, 2);
+    }
+
+    // Add leading 0 if not present
+    if (!str_starts_with($phone, '0')) {
+        $phone = '0' . $phone;
+    }
+
+    // Validate BD mobile number: 11 digits, starts with 01[3-9]
+    if (!preg_match('/^01[3-9]\d{8}$/', $phone)) {
+        return null; // Invalid format
+    }
+
+    return $phone;
+}
 
 

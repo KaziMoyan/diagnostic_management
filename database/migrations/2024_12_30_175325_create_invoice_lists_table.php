@@ -20,6 +20,7 @@ return new class extends Migration
             $table->foreign('invoice_id')->references('id')->on('invoices');
             $table->unsignedBigInteger('product_id');
             $table->decimal('price', 15, 2)->nullable();
+            $table->decimal('discount_price', 15, 2)->nullable();
             $table->decimal('refer_fee', 15, 2)->nullable();
             $table->longText('test_report')->nullable();
             $table->string('document')->nullable();

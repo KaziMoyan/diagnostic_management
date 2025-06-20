@@ -38,6 +38,16 @@
                                                value="{{ request('end_date') }}">
                                     </div>
                                     <div class="col-md-2">
+                                        <label for="start_date">Doctor:</label>
+                                        <select class="form-control" name="dr_refer_id" id="select2">
+                                            <option value="">Choose</option>
+                                            @foreach($reffers as $item)
+                                                <option
+                                                    @selected(old('dr_refer_id', request('dr_refer_id')) == $item->id) value="{{ $item->id }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
                                         <label for="end_date">Export (PDF)</label>
                                         <select class="form-control" name="export" id="">
                                             <option value="">No</option>
@@ -63,13 +73,14 @@
                                             <th>Category</th>
                                             <th>Product Name</th>
                                             <th>Amount</th>
+                                            <th>After Discount</th>
                                             <th>Creation Date</th>
                                         </tr>
                                         </thead>
                                         <tbody>
                                         @foreach ($datas as $categoryName => $categoryData)
                                             <tr>
-                                                <td colspan="4" style="background-color: #f2f2f2; font-weight: bold;">
+                                                <td colspan="5" style="background-color: #f2f2f2; font-weight: bold;">
                                                     {{ $categoryName }} (Total Items: {{ $categoryData['total_count'] }})
                                                 </td>
                                             </tr>
@@ -78,13 +89,14 @@
                                                     <td></td> <!-- Empty cell for alignment -->
                                                     <td>{{ $invoiceList->product->name }}</td>
                                                     <td>{{ $invoiceList->price }}</td>
+                                                    <td>{{ $invoiceList->price - $invoiceList->discount_price }}</td>
                                                     <td>{{ \Carbon\Carbon::parse($invoiceList->created_at)->format('d F Y') }}
                                                         </td>
                                                 </tr>
                                             @endforeach
                                             <tr>
                                                 <td colspan="2" style="text-align: right; font-weight: bold;">Total for {{ $categoryName }}:</td>
-                                                <td style="font-weight: bold;">{{ $categoryData['total_price'] }}</td>
+                                                <td style="font-weight: bold;">{{ $categoryData['total_price']- $categoryData['discount_price'] }}</td>
                                                 <td></td>
                                             </tr>
                                         @endforeach
@@ -105,6 +117,19 @@
     <!-- main-panel ends -->
 @endsection
 
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
+
 @push('scripts')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            $('#select2').select2({
+                placeholder: "Select reagents",
+                allowClear: true
+            });
+        });
+    </script>
 
 @endpush

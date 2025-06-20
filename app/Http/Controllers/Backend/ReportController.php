@@ -318,6 +318,8 @@ class ReportController extends Controller
             'base_url' => url('admin/categories'),
 
         ];
+        $data['reffers'] = Reefer::where('branch_id', auth()->user()->branch_id)
+            ->where('type',Reefer::$typeArray[0])->get();
         $data['categories'] = Category::where('branch_id', auth()->user()->branch_id)
             ->get(['id', 'name']);
         $nowDhaka = Carbon::now('Asia/Dhaka');
@@ -328,7 +330,9 @@ class ReportController extends Controller
             $query->whereDate('created_at', $nowDhaka->toDateString());
         } else {
             if ($request->filled('start_date') && $request->filled('end_date')) {
-                $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
+                $start = Carbon::parse($request->start_date)->startOfDay();
+                $end = Carbon::parse($request->end_date)->endOfDay();
+                $query->whereBetween('created_at', [$start, $end]);
             } elseif ($request->filled('start_date')) {
                 $query->where('created_at', '>=', $request->start_date);
             } elseif ($request->filled('end_date')) {
@@ -340,6 +344,12 @@ class ReportController extends Controller
                 $q->where('id', $request->category_id);
             });
         }
+        if ($request->filled('dr_refer_id')) {
+            $query->whereHas('invoice', function ($q) use ($request) {
+                $q->where('dr_refer_id', $request->dr_refer_id);
+            });
+
+        }
 
         $invoiceLists = $query->where('branch_id', auth()->user()->branch_id)
             ->get();
@@ -350,6 +360,7 @@ class ReportController extends Controller
             return [
                 'invoices' => $groupedInvoices,
                 'total_price' => $groupedInvoices->sum('price'),
+                'discount_price' => $groupedInvoices->sum('discount_price'),
                 'total_count' => $groupedInvoices->count()
             ];
         });

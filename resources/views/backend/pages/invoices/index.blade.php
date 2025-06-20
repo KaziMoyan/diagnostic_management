@@ -123,7 +123,7 @@
                                         @forelse($datas as $item)
                                             <tr id="table-data{{ $item->id }}">
                                                 <td>{{ $loop->index + 1 }}. {{ $item->invoice_number }}</td>
-                                                <td>{{ $item->patient_name ?? 'NA'}} br [{{ $item->patient_no }}]
+                                                <td>{{ $item->patient_name ?? 'NA'}} <br> [{{ $item->patient_no }}]
                                                 </td>
                                                 <td>{{ $item->reeferDr->name ?? 'NA' }}</td>
                                                 <td>{{ $item->reeferBy->name ?? 'NA' }}

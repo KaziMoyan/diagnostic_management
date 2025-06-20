@@ -302,7 +302,7 @@ class RolePermissionSeeder extends Seeder
 
 
 
- //            labs
+ //            reports
             [
                 'group_name' => 'reports',
                 'permissions' => [
@@ -310,6 +310,28 @@ class RolePermissionSeeder extends Seeder
                     'reports.amounts',
                 ]
             ],
+
+            //            number_categories
+            [
+                'group_name' => 'number_categories',
+                'permissions' => [
+                    'number_categories.index',
+                    'number_categories.create',
+                    'number_categories.edit',
+                    'number_categories.delete',
+                ]
+            ],
+            //            phone_numbers
+            [
+                'group_name' => 'phone_numbers',
+                'permissions' => [
+                    'phone_numbers.index',
+                    'phone_numbers.create',
+                    'phone_numbers.edit',
+                    'phone_numbers.delete',
+                ]
+            ],
+
 
         ];
 

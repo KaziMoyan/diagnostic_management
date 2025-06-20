@@ -9,7 +9,7 @@ class CostCategory extends Model
 {
     use HasFactory;
     protected $table = 'cost_categories';
-    protected $fillable = ['name'];
+    protected $fillable = ['branch_id','name'];
     public function costs()
     {
         return $this->hasMany(Cost::class);
