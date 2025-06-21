@@ -6,103 +6,113 @@
 
 @endpush
 @section('admin-content')
-    <!-- partial -->
-    <div class="main-panel">
-        <div class="content-wrapper">
-            <div class="row">
+            <!-- partial -->
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row">
 
-                <div class="col-lg-12 grid-margin stretch-card">
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="card-title">{{ $pageHeader['title'] }}'s List</h4>
-                            <form method="post" action="{{ route('admin.phone_numbers-upload')  }}"  class="row" enctype="multipart/form-data">
-                          @csrf
-                            <div class="form-group col-md-6">
-                                <x-default.label required="true" for="number_category_id">Category</x-default.label>
-                                <select class="form-control" name="number_category_id" id="number_category_id">
-                                    <option value="">--Choose--</option>
-                                    @foreach($numberCategories as $item)
-                                        <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                    @endforeach
-                                </select>
-                                <x-default.input-error name="number_category_id"></x-default.input-error>
-                            </div>
-                                <div class="form-group col-md-6">
-                                    <x-default.label required="true" for="numbers">Phone Number</x-default.label>
-                                    <x-default.input name="numbers" class="form-control" id="numbers" type="file"></x-default.input>
-                                    <x-default.input-error name="numbers"></x-default.input-error>
-                                </div>
-                                <x-default.button class="float-end mt-2 btn-success">Upload</x-default.button>
+                        <div class="col-lg-12 grid-margin stretch-card">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h3>Import Phone No</h3>
+                                    <form method="post" action="{{ route('admin.phone_numbers-upload')  }}"  class="row" enctype="multipart/form-data" style="padding: 5px; border: 2px solid red;">
+                                  @csrf
+                                    <div class="form-group col-md-6">
+                                        <x-default.label required="true" for="number_category_id">Category</x-default.label>
+                                        <select class="form-control" name="number_category_id" id="number_category_id">
+                                            <option value="">--Choose--</option>
+                                            @foreach($numberCategories as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
+                                        <x-default.input-error name="number_category_id"></x-default.input-error>
+                                    </div>
+                                        <div class="form-group col-md-6">
+                                            <x-default.label required="true" for="numbers">Phone Number</x-default.label>
+                                            <x-default.input name="numbers" class="form-control" id="numbers" type="file"></x-default.input>
+                                            <x-default.input-error name="numbers"></x-default.input-error>
+                                        </div>
+                                        <x-default.button class="float-end mt-2 btn-success">Upload</x-default.button>
 
-                            </form>
-                            <p class="card-description">
-                                @include('backend.layouts.partials.message')
-                            </p>
-                            <div class="table-responsive">
-                                <table class="table table-striped">
-                                    <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Name</th>
-                                        <th>Number</th>
+                                    </form>
+                                    <p class="card-description">
+                                        @include('backend.layouts.partials.message')
+                                    </p>
+    <div class="card">
+        <h4 class="card-title">{{ $pageHeader['title'] }}'s List</h4>
+        <form action="" method="GET">
+            <div class="form-group">
+                <x-default.label required="true" for="number_category_id">Category</x-default.label>
+                <select class="form-control" name="number_category_id" id="number_category_id">
+                    <option value="">--Choose--</option>
+                    @foreach($numberCategories as $item)
+                        <option {{ request('number_category_id') == $item->id ? 'selected' : '' }} value="{{ $item->id }}">{{ $item->name }}</option>
+                    @endforeach
+                </select>
+                <x-default.button class="float-end mt-2 btn-success">Search</x-default.button>
 
-                                        <th>Action</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <form id="bulkSmsForm" method="POST" action="{{ route('admin.phone_numbers-message') }}">
-                                        @csrf
-                                        <table class="table table-bordered">
-                                            <thead>
-                                            <tr>
-                                                <th><input type="checkbox" id="selectAll"></th>
-                                                <th>#</th>
-                                                <th>Name</th>
-                                                <th>Number</th>
-                                                <th>Actions</th>
-                                            </tr>
-                                            </thead>
+            </div>
+        </form>
+    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+
                                             <tbody>
-                                            @forelse($datas as $item)
-                                                <tr id="table-data{{ $item->id }}">
-                                                    <td><input type="checkbox" class="row-checkbox" name="selected_ids[]" value="{{ $item->number }}"></td>
-                                                    <td>{{ $loop->iteration }}</td>
-                                                    <td>{{ $item->name }}</td>
-                                                    <td>{{ $item->number }}</td>
-                                                    <td>
-                                                        <a href="{{ route($pageHeader['edit_route'], $item->id) }}" class="badge bg-info"><i class="fas fa-pen"></i></a>
-                                                        <a class="badge bg-danger" href="javascript:void(0)" onclick="dataDelete({{ $item->id }}, '{{ $pageHeader['base_url'] }}')"><i class="fas fa-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                            @empty
-                                                <tr>
-                                                    <td colspan="5">No record found. <a href="{{ route($pageHeader['create_route']) }}" class="btn btn-info">Create</a></td>
-                                                </tr>
-                                            @endforelse
+                                            <form id="bulkSmsForm" method="POST" action="{{ route('admin.phone_numbers-message') }}">
+                                                @csrf
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                    <tr>
+                                                        <th><input type="checkbox" id="selectAll"></th>
+                                                        <th>#</th>
+                                                        <th>Category</th>
+                                                        <th>Name</th>
+                                                        <th>Number</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    @forelse($datas as $item)
+                                                        <tr id="table-data{{ $item->id }}">
+                                                            <td><input type="checkbox" class="row-checkbox" name="selected_ids[]" value="{{ $item->number }}"></td>
+                                                            <td>{{ $loop->iteration }}</td>
+                                                            <td>{{ $item->numberCategory->name }}</td>
+                                                            <td>{{ $item->name }}</td>
+                                                            <td>{{ $item->number }}</td>
+                                                            <td>
+                                                                <a href="{{ route($pageHeader['edit_route'], $item->id) }}" class="badge bg-info"><i class="fas fa-pen"></i></a>
+                                                                <a class="badge bg-danger" href="javascript:void(0)" onclick="dataDelete({{ $item->id }}, '{{ $pageHeader['base_url'] }}')"><i class="fas fa-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                    @empty
+                                                        <tr>
+                                                            <td colspan="5">No record found. <a href="{{ route($pageHeader['create_route']) }}" class="btn btn-info">Create</a></td>
+                                                        </tr>
+                                                    @endforelse
+                                                    </tbody>
+                                                </table>
+
+                                                <div class="mt-3">
+                                                    <textarea name="sms_message" class="form-control" placeholder="Write SMS message..."></textarea>
+                                                    <button type="submit" class="btn btn-success mt-2">Send SMS to Selected</button>
+                                                </div>
+                                            </form>
+
+
                                             </tbody>
                                         </table>
-
-                                        <div class="mt-3">
-                                            <textarea name="sms_message" class="form-control" placeholder="Write SMS message..."></textarea>
-                                            <button type="submit" class="btn btn-success mt-2">Send SMS to Selected</button>
+                                        <div class="d-flex justify-content-end">
+                                            {!! $datas->links() !!}
                                         </div>
-                                    </form>
-
-
-                                    </tbody>
-                                </table>
-                                <div class="d-flex justify-content-end">
-                                    {!! $datas->links() !!}
+                                    </div>
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
-
             </div>
-        </div>
-    </div>
-    <!-- main-panel ends -->
+            <!-- main-panel ends -->
 @endsection
 
 @push('scripts')

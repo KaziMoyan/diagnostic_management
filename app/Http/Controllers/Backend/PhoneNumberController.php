@@ -48,8 +48,14 @@ class PhoneNumberController extends Controller
     {
         $this->checkOwnPermission('phone_numbers.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = PhoneNumber::where('branch_id', auth()->user()->branch_id)
-            ->orderBy('id', 'DESC')->paginate(50);
+        $query = PhoneNumber::where('branch_id', auth()->user()->branch_id);
+
+if (request()->filled('number_category_id')) {
+    $query->where('number_category_id', request('number_category_id'));
+}
+
+$data['datas'] = $query->orderBy('id', 'DESC')->paginate(50);
+
         $data['numberCategories'] = NumberCategory::where('branch_id',auth()->user()->branch_id)->get();
 
         return view('backend.pages.phone_numbers.index', $data);
