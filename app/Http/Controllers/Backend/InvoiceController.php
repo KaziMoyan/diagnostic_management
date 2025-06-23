@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
+use App\Models\Cost;
 use App\Models\Invoice;
 use App\Models\InvoiceList;
 use App\Models\InvoicePayment;
@@ -494,16 +495,23 @@ if ($request->filled('admin_id')) {
     public function destroy($id)
     {
         $this->checkOwnPermission('invoices.delete');
-        $deleteData = Invoice::where('branch_id', auth()->user()->branch_id)
-            ->find($id);
-
-        if (!is_null($deleteData)) {
-            if ($deleteData->delete()) {
+        $invoice = Invoice::where('branch_id', auth()->user()->branch_id)->find($id);
+        if (!is_null($invoice)) {
+            try {
+                \DB::beginTransaction();
+                InvoiceList::where('invoice_id', $invoice->id)->delete();
+                InvoicePayment::where('invoice_id', $invoice->id)->delete();
+                Cost::where('invoice_id', $invoice->id)->delete();
+                $invoice->delete();
+                \DB::commit();
                 return response()->json(['status' => 200]);
-            } else {
-                return response()->json(['status' => 422]);
+            } catch (\Throwable $e) {
+                \DB::rollBack();
+                return response()->json(['status' => 422, 'error' => 'Delete failed.']);
             }
         }
+        return response()->json(['status' => 404, 'error' => 'Invoice not found.']);
+
     }
 
     public function pdfPreview($id)

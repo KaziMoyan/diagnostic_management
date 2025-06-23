@@ -19,6 +19,7 @@ return new class extends Migration
             $table->unsignedBigInteger('parent_id')->nullable();
             $table->unsignedBigInteger('dr_refer_id')->nullable();
             $table->unsignedBigInteger('refer_id')->nullable();
+            $table->string('patient_no')->nullable();
             $table->string('invoice_number')->nullable();
             $table->decimal('total_amount', 15, 2)->nullable();
             $table->decimal('discount_amount', 15, 2)->default(0.00);

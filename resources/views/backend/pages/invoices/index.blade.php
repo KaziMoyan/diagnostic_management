@@ -112,7 +112,8 @@
                                             <th>DR</th>
                                             <th>Reefer By</th>
                                             <th>Inv By</th>
-                                            <th>Total(Discount)</th>
+                                            <th>Total</th>
+                                            <th>Discount</th>
                                             <th>Paid</th>
                                             <th>Due</th>
                                             <th>LAB||Status</th>
@@ -130,7 +131,8 @@
                                                     ({{ $item->refer_fee_total - ($item->costs->sum('amount')) }})
                                                 </td>
                                                 <td>{{ $item->admin->name ?? 'NA' }}</td>
-                                                <td>{{ $item->total_amount }} -({{ $item->discount_amount }})</td>
+                                                <td>{{ $item->total_amount }}</td>
+                                                <td>{{ $item->discount_amount }}</td>
                                                 <td>{{ $item->paid_amount_sum_paid_amount ?? 0 }}</td>
                                                 <td>{{ $item->total_amount - $item->paid_amount_sum_paid_amount }}</td>
 
