@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('branch_id');
+            $table->unsignedBigInteger('purchase_id');
             $table->decimal('amount', 10, 2);
             $table->date('payment_date');
             $table->string('payment_method')->nullable();

@@ -132,6 +132,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('purchases', PurchaseController::class, ['names' => 'purchases']);
     Route::get('/purchases/items/data', [PurchaseController::class, 'items'])->name('items.purchases');
     Route::get('purchases/edit-item/{id}', [PurchaseController::class, 'editItem'])->name('purchases.edit-item');
+    Route::post('purchases/payment', [PurchaseController::class, 'purchasePayment'])->name('purchases.payment');
     Route::post('purchases/update-item/{id}', [PurchaseController::class, 'updateItem'])->name('purchases.update-item');
     Route::resource('purchase_items', PurchaseItemController::class, ['names' => 'purchase_items']);
     Route::resource('test_reports', TestReportController::class, ['names' => 'test_reports']);

@@ -6,6 +6,7 @@ use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Cost;
 use App\Models\Item;
+use App\Models\Payment;
 use App\Models\Purchase;
 use App\Models\PurchaseItem;
 use App\Models\Setting;
@@ -14,6 +15,8 @@ use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Redirect;
 
 class PurchaseController extends Controller
 {
@@ -52,8 +55,11 @@ class PurchaseController extends Controller
     {
         $this->checkOwnPermission('purchases.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = Purchase::where('branch_id', auth()->user()->branch_id)
-            ->orderBy('id', 'DESC')->paginate(10);
+        $data['datas'] = Purchase::withSum('purchasePaid', 'amount')
+            ->where('branch_id', auth()->user()->branch_id)
+            ->orderBy('id', 'DESC')
+            ->paginate(10);
+
         return view('backend.pages.purchases.index', $data);
     }
 
@@ -93,13 +99,21 @@ class PurchaseController extends Controller
         ];
         $request->validate($rules);
         try {
+            DB::beginTransaction();
             $purchase = Purchase::create([
                 'branch_id' => $branchId,
                 'supplier_id' => $request['supplier_id'],
                 'purchase_date' => $request['purchase_date'],
                 'total_cost' => $request['total_cost'],
-                'paid_amount' => $request['paid_amount'],
                 'due_amount' => $request['due_amount'],
+            ]);
+
+            Payment::create([
+                'branch_id' => $branchId,
+                'purchase_id' => $purchase->id,
+                'amount' => $request['paid_amount'],
+                'payment_date' => $request->date ?? Carbon::now('Asia/Dhaka')->format('Y-m-d'),
+                'payment_method' => $request['payment_method'],
             ]);
 
             foreach ($request['items'] as $item) {
@@ -120,21 +134,22 @@ class PurchaseController extends Controller
             $cost->cost_category_id = Setting::get('purchase_category');
             $cost->reason = 'Purchase';
             $cost->amount = $request['paid_amount'];
-            $cost->invoice_id =  null;
-            $cost->refer_id =  null;
-            $cost->account_details =  null;
+            $cost->invoice_id = null;
+            $cost->refer_id = null;
+            $cost->account_details = null;
             $cost->account_type = null;
-            $cost->payment_type = Cost::$paymentArray[0];
+            $cost->payment_type = $request['payment_method'];
             $cost->creation_date = $request->date ?? Carbon::now('Asia/Dhaka')->format('Y-m-d');
             $cost->save();
 
+            DB::commit();
+
             return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Purchase Created Successfully');
-
         } catch (QueryException $e) {
-            return $e;
-            return RedirectHelper::backWithInputFromException();
+            DB::rollBack();
+//            dd($e);
+            return RedirectHelper::backWithInputFromException($e);
         }
-
     }
 
     /**
@@ -147,7 +162,7 @@ class PurchaseController extends Controller
     {
         $this->checkOwnPermission('purchases.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['purchase'] = Purchase::with('supplier', 'purchaseItems','item')->findOrFail($id);
+        $data['purchase'] = Purchase::withSum('purchasePaid', 'amount')->with('supplier', 'purchaseItems', 'item')->findOrFail($id);
 
         return view('backend.pages.purchases.show', $data);
     }
@@ -164,7 +179,7 @@ class PurchaseController extends Controller
         $data['pageHeader'] = $this->pageHeader;
 
         // Retrieve the purchase and associated items
-       $data['purchase'] = Purchase::with('purchaseItems', 'supplier')
+        $data['purchase'] = Purchase::with('purchaseItems', 'supplier')
             ->where('branch_id', auth()->user()->branch_id)
             ->findOrFail($id);
 
@@ -189,7 +204,7 @@ class PurchaseController extends Controller
             'supplier_id' => 'required',
             'purchase_date' => 'required|date',
             'total_cost' => 'required|numeric|min:0',
-            'paid_amount' => 'required|numeric|min:0',
+//            'paid_amount' => 'required|numeric|min:0',
             'due_amount' => 'required|numeric|min:0',
             'items' => 'required|array|min:1',
         ];
@@ -204,7 +219,7 @@ class PurchaseController extends Controller
                 'supplier_id' => $request['supplier_id'],
                 'purchase_date' => $request['purchase_date'],
                 'total_cost' => $request['total_cost'],
-                'paid_amount' => $request['paid_amount'],
+//                'paid_amount' => $request['paid_amount'],
                 'due_amount' => $request['due_amount'],
             ]);
 
@@ -223,22 +238,46 @@ class PurchaseController extends Controller
                 );
             }
 
-            // Optionally update the cost (if needed)
-            $cost = Cost::where('purchase_id', $id)->first();
-            if ($cost) {
-                $cost->update([
-                    'amount' => $request['paid_amount'],
-                    'cost_category_id' => Setting::get('purchase_category'),
-                    'reason' => 'Purchase',
-                    'creation_date' => $request->date ?? Carbon::now('Asia/Dhaka')->format('Y-m-d'),
-                ]);
-            }
-
             return RedirectHelper::routeSuccess($this->index_route, '<strong>Success!</strong> Purchase Updated Successfully');
         } catch (QueryException $e) {
             return RedirectHelper::backWithInputFromException();
         }
     }
+
+    public function purchasePayment(Request $request)
+    {
+        $branchId = auth()->user()->branch_id;
+        $row = new Payment();
+        $row->branch_id = $branchId;
+        $row->purchase_id = $request->purchase_id;
+        $row->amount = $request->amount;
+        $row->payment_method = $request->payment_type;
+        $row->payment_date = $request->date ?? Carbon::now('Asia/Dhaka')->format('Y-m-d');
+        if($row->save()){
+            $cost = new Cost();
+            $cost->branch_id = $branchId;
+            $cost->cost_category_id = Setting::get('purchase_category');
+            $cost->reason = 'Purchase (' . $request->account_no ?? " " . ")";
+            $cost->amount = $request->amount;
+            $cost->invoice_id = null;
+            $cost->refer_id = null;
+            $cost->account_details = null;
+            $cost->account_type = null;
+            $cost->payment_type = $request->payment_type;
+            $cost->creation_date = $request->date ?? Carbon::now('Asia/Dhaka')->format('Y-m-d');
+            if($cost->save()) {
+
+                return RedirectHelper::routeSuccessWithSubParam('admin.purchases.show',$request->purchase_id, '<strong>Success!</strong> Purchase Store Successfully');
+
+            }
+        }else{
+            return RedirectHelper::backWithInputFromException();
+
+        }
+
+
+    }
+
     /**
      * Remove the specified resource from storage.
      *
@@ -263,6 +302,7 @@ class PurchaseController extends Controller
             return RedirectHelper::backWithInputFromException();
         }
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -272,38 +312,37 @@ class PurchaseController extends Controller
     {
         $this->checkOwnPermission('purchases.index');
         $data['pageHeader'] = $this->pageHeader;
-        $data['datas'] = PurchaseItem::with('item','purchase')->where('branch_id', auth()->user()->branch_id)
+        $data['datas'] = PurchaseItem::with('item', 'purchase')->where('branch_id', auth()->user()->branch_id)
             ->latest()->paginate(10);
         return view('backend.pages.purchases.items', $data);
     }
+
     public function editItem($id)
-   {
+    {
         $this->checkOwnPermission('purchases.edit');
-       $data['pageHeader'] = $this->pageHeader;
+        $data['pageHeader'] = $this->pageHeader;
         $data['edited'] = PurchaseItem::with('item', 'purchase')->findOrFail($id);
 
 
-        return view('backend.pages.purchases.edit-item',$data);
-   }
+        return view('backend.pages.purchases.edit-item', $data);
+    }
 
- public function updateItem(Request $request,$id)
-   {
-        if($row = PurchaseItem::find($id)){
+    public function updateItem(Request $request, $id)
+    {
+        if ($row = PurchaseItem::find($id)) {
             $row->quantity = $request->quantity;
             $row->quantity_spend = $request->quantity_spend;
             $row->save();
             return RedirectHelper::routeSuccess('admin.items.purchases', '<strong>Success!</strong> Purchase Deleted Successfully');
 
-        }else{
+        } else {
             return RedirectHelper::backWithInputFromException();
 
         }
 
 
-        return view('backend.pages.purchases.edit-item',$data);
-   }
-
-
+        return view('backend.pages.purchases.edit-item', $data);
+    }
 
 
 }

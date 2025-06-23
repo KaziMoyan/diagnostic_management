@@ -41,8 +41,8 @@
                                             <td>{{ $item->supplier->name }}</td>
                                             <td>{{ $item->purchase_date }}</td>
                                             <td>{{ $item->total_cost }}</td>
-                                            <td>{{ $item->paid_amount }}</td>
-                                            <td>{{ $item->due_amount }}</td>
+                                            <td>{{ $item->purchase_paid_sum_amount  }}</td>
+                                            <td>{{ $item->total_cost-$item->purchase_paid_sum_amount  }}</td>
                                             <td>
                                                 <a href="{{ route('admin.purchases.show', $item->id) }}"
                                                    class="badge bg-success"><i class="fas fa-eye"></i>

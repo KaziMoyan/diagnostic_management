@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Payment extends Model
 {
     use HasFactory;
-    protected $fillable = ['purchase_id', 'amount', 'payment_date', 'payment_method'];
+    protected $fillable = ['branch_id','purchase_id', 'amount', 'payment_date', 'payment_method'];
 
     public function purchase() {
         return $this->belongsTo(Purchase::class);

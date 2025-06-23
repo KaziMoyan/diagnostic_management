@@ -17,6 +17,8 @@ class Purchase extends Model
     }
     public function purchaseItems() {
         return $this->hasMany(PurchaseItem::class);
+    }    public function purchasePaid() {
+        return $this->hasMany(Payment::class);
     }
     public function item() {
         return $this->belongsTo(Item::class);

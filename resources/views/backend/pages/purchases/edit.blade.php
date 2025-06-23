@@ -76,7 +76,7 @@
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label>Paid Amount</label>
-                                            <input type="number" value="{{ old('purchase_date',$purchase->paid_amount) }}" id="paid_amount" class="form-control">
+                                            <input type="number" readonly value="{{ old('purchase_date',$purchase->totalPaidAmount->amount ?? 0) }}" id="paid_amount" class="form-control">
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label>Due Amount</label>

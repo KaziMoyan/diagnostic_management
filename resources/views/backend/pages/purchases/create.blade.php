@@ -79,6 +79,18 @@
                                             <label>Due Amount</label>
                                             <input type="number" id="due_amount" class="form-control">
                                         </div>
+                                        <div class="form-group col-md-4">
+                                            <label for="paymentMethod" class="form-label">Payment
+                                                Method</label>
+                                            <select class="form-select" name="payment_method"
+                                                    id="payment_method" required>
+                                                <option value="" disabled selected>Select a method
+                                                </option>
+                                                @foreach(\App\Models\Payment::$paymentStatusArray as $item)
+                                                    <option value="{{ $item }}">{{ $item }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
                                     </div>
 
                                     <button type="button" class="btn btn-success float-end mt-2" id="submit-form">Create</button>
@@ -146,6 +158,7 @@
                     total_cost: $("#total_cost").val(),
                     paid_amount: $("#paid_amount").val(),
                     due_amount: $("#due_amount").val(),
+                    payment_method: $("#payment_method").val(),
                 };
 
                 $.ajax({
