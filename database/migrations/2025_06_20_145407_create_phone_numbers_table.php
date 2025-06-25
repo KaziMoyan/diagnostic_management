@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('branch_id');
             $table->unsignedBigInteger('number_category_id');
             $table->string('name');
+            $table->text('address');
             $table->string('number');
             $table->timestamps();
         });

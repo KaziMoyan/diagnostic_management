@@ -12,6 +12,7 @@ class PhoneNumber extends Model
         'branch_id',
         'number_category_id',
         'name',
+        'address',
         'number',
     ];
     public function numberCategory()

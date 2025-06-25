@@ -47,6 +47,10 @@
                                         <x-default.label required="true" for="number">Phone Number</x-default.label>
                                         <x-default.input name="number" class="form-control" id="number" type="text"></x-default.input>
                                         <x-default.input-error name="number"></x-default.input-error>
+                                    </div><div class="form-group col-md-4">
+                                        <x-default.label required="false" for="address">Address</x-default.label>
+                                        <x-default.input name="address" class="form-control" id="address" type="text"></x-default.input>
+                                        <x-default.input-error name="address"></x-default.input-error>
                                     </div>
 
                                     <x-default.button class="float-end mt-2 btn-success">Create</x-default.button>

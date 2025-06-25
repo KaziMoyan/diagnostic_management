@@ -396,6 +396,7 @@ if ($request->filled('admin_id')) {
                         'reefer_fee' => $product->refer_fee,
                     ];
                 });
+            $data['reports'] = TestReport::where('invoice_id', $id)->get();
             return view('backend.pages.invoices.edit', $data);
         } else {
             return RedirectHelper::backWithInputFromException();

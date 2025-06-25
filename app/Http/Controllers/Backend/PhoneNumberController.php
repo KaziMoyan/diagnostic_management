@@ -87,6 +87,7 @@ $data['datas'] = $query->orderBy('id', 'DESC')->paginate(50);
         $rules = [
                 'number_category_id' => 'required',
                 'name' => 'nullable|string',
+                'address' => 'nullable|string|max:200',
                 'number' => 'required|string|size:11',
         ];
         $request->validate($rules);
@@ -103,6 +104,7 @@ $data['datas'] = $query->orderBy('id', 'DESC')->paginate(50);
             $row->branch_id = auth()->user()->branch_id;
             $row->number_category_id = $request->number_category_id;
             $row->name = $request->name;
+            $row->address = $request->address;
             $row->number = $request->number;
 
             if ($row->save()) {
@@ -162,6 +164,8 @@ $data['datas'] = $query->orderBy('id', 'DESC')->paginate(50);
         $this->checkOwnPermission('phone_numbers.edit');
         $request->validate([
             'name' => 'required|max:200',
+            'address' => 'nullable|string|max:200',
+
         ]);
         try {
             if ($row = PhoneNumber::where('branch_id', auth()->user()->branch_id)
@@ -169,6 +173,7 @@ $data['datas'] = $query->orderBy('id', 'DESC')->paginate(50);
                 $row->number_category_id = $request->number_category_id;
                 $row->name = $request->name;
                 $row->number = $request->number;
+                $row->address = $request->address;
                 if ($row->save()) {
                     return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> PhoneNumber Created Successfully');
 

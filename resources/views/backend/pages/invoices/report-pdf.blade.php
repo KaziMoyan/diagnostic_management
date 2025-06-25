@@ -34,7 +34,7 @@
             margin: 20px 20px 220px;
             /*margin: 220px 20px 220px;*/
             font-size: 12px;
-            line-height: 0px;
+            line-height: 3px;
         }
 
         table {
@@ -106,7 +106,7 @@
 </div>
 
 <!-- Main Content -->
-<div class="content" style="margin-top:200px;">
+<div class="content" style="margin-top:150px;">
     <table class="table table-bordered">
         <tr>
             <th>ID No:</th>

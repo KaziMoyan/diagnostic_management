@@ -67,6 +67,7 @@
                                                         <th>#</th>
                                                         <th>Category</th>
                                                         <th>Name</th>
+                                                        <th>Address</th>
                                                         <th>Number</th>
                                                         <th>Actions</th>
                                                     </tr>
@@ -78,6 +79,7 @@
                                                             <td>{{ $loop->iteration }}</td>
                                                             <td>{{ $item->numberCategory->name }}</td>
                                                             <td>{{ $item->name }}</td>
+                                                            <td>{{ $item->address }}</td>
                                                             <td>{{ $item->number }}</td>
                                                             <td>
                                                                 <a href="{{ route($pageHeader['edit_route'], $item->id) }}" class="badge bg-info"><i class="fas fa-pen"></i></a>
