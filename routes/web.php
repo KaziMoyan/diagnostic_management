@@ -157,6 +157,7 @@ Route::group(['as' => 'admin.', 'prefix' => 'admin', 'middleware' => 'auth:admin
     Route::resource('labs', LabController::class, ['names' => 'labs']);
     Route::get('/labs/status/{id}', [LabController::class, 'labTestStatus'])->name('lab.test.status');
     Route::post('labs/update-item/{invoiceItemId}', [LabController::class, 'updateItem'])->name('lab.update-item');
+    Route::get('labs/reagent-delete/{reagent_track_id}', [LabController::class, 'DeleteReagetntTrack'])->name('lab.delete-reagetnt-track');
 
     Route::resource('doctor-serials', DoctorSerialController::class, ['names' => 'doctor_serials']);
     Route::resource('doctor-rooms', DoctorRoomController::class, ['names' => 'doctor_rooms']);

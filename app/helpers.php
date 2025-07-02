@@ -266,7 +266,9 @@ function reAgents($invoiceListId) {
 
     foreach ($a as $data) {
         $name = $data->purchaseItem->item->name ?? "N/A";
-        $text .= "<span class='badge bg-success p-1 rounded m-1 d-inline-block'>" . $name . "</span>";
+        $text .= "<span class='badge bg-success p-1 rounded m-1 d-inline-block'>" . $name . "</span>
+<a class='badge bg-danger' href='/admin/labs/reagent-delete/".$data->id."'><i class='fas fa-trash'></i></a>
+";
     }
 
     return $text;

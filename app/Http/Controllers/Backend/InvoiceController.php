@@ -289,14 +289,16 @@ if ($request->filled('admin_id')) {
                 $row->patient_gender = $request['customerDetails']['patient_gender'];
                 $row->patient_blood_group = $request['customerDetails']['patient_blood_group'];
                 $row->patient_address = $request['customerDetails']['patient_address'];
-                $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
+                $row->creation_date = $request['customerDetails']['creation_date'];
+//                $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
                 $row->save();
                 $duePaid = new InvoicePayment();
                 $duePaid->paid_amount = $request['paymentDetails']['paid_amount'];
                 $duePaid->invoice_id = $row->id;
                 $duePaid->branch_id = auth()->user()->branch_id;
                 $duePaid->admin_id = auth()->id();
-                $duePaid->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
+                $duePaid->creation_date = $request['customerDetails']['creation_date'];
+//                $duePaid->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
                 $duePaid->save();
 //                return $row;
                 // Save products

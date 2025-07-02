@@ -131,7 +131,20 @@
                                         </select>
                                     </div>
 
-
+                                    <div class="form-group">
+                                        <label for="creation_date">Invoice Creation Date Active</label>
+                                        <select name="creation_date" id="creation_date" class="form-control">
+                                            <option value="">Choose</option>
+                                            <option
+                                                value="Yes" @selected(old('creation_date', $edited['creation_date'] ?? '') == 'Yes')>
+                                                Yes
+                                            </option>
+                                            <option
+                                                value="No" @selected(old('creation_date', $edited['creation_date'] ?? '') == 'No')>
+                                                No
+                                            </option>
+                                        </select>
+                                    </div>
                                     <div class="form-group">
                                         <label for="footer_invoice">Footer Invoice</label>
                                         <textarea name="footer_invoice" id="footer_invoice"

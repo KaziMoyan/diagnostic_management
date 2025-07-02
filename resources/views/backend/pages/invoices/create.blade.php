@@ -140,7 +140,7 @@
                                                 <input type="hidden" name="refer_id" id="refer_id">
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-2">
                                             <div class="form-group">
                                                 <div class="form-group">
                                                     <x-default.label required="true" for="delivery_at">Delivery At</x-default.label>
@@ -149,6 +149,17 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        @if(\App\Models\Setting::get('creation_date')=='Yes')
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <div class="form-group">
+                                                    <x-default.label required="true" for="creation_date">Posting Date</x-default.label>
+                                                    <x-default.input name="creation_date" class="form-control" id="creation_date" value="{{ date('Y-m-d') }}" type="date"> ></x-default.input>
+                                                    <x-default.input-error name="creation_date"></x-default.input-error>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @endif
                                     </div>
                                     <h4 class="card-title bg-info p-1 mt-3 mb-3">Test's</h4>
                                     <div class="row">
@@ -492,6 +503,7 @@
                     dr_refer_id: $("#dr_refer_id").val(),
                     dr_refer_name: $("#dr_refer_name").val(),
                     refer_id: $("#refer_id").val(),
+                    creation_date: $("#creation_date").val(),
                     delivery_at: $("#delivery_at").val(),
                     discount_by: $("#discount-by").val(),
                 };

@@ -339,4 +339,22 @@ class LabController extends Controller
 
     }
 
+    public function DeleteReagetntTrack($id)
+    {
+        $this->checkOwnPermission('labs.delete');
+       $deleteData = ReagentTrack::find($id);
+
+        if (!is_null($deleteData)) {
+            if ($deleteData->delete()) {
+                $row = PurchaseItem::find($deleteData->purchase_item_id);
+                $row->quantity_spend = $row->quantity_spend - 1;
+                $row->save();
+                return RedirectHelper::back('<strong>Congratulations!!!</strong> Reagent delete Successfully');
+            } else {
+                return RedirectHelper::backWithInput();
+            }
+        }
+    }
+
+
 }
