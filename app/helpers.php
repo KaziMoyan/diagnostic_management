@@ -232,7 +232,7 @@ function smsSent($branchId, $phoneNo, $message)
         $result = json_decode($response, true);
         $length = mb_strlen($message);
 
-        if ($length <= 70) {
+        if ($length <= 68) {
             $number = 1;
         } elseif ($length <= 140) {
             $number = 2;

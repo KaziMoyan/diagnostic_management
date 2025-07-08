@@ -130,13 +130,13 @@
 <table class="details">
     <tr>
         <th>Patient ID</th>
-        <td>{{ $invoice->patient_no }}</td>
+        <td><strong>{{ $invoice->patient_no }}</strong></td>
         <th>Date</th>
         <td>{{ \Carbon\Carbon::parse($invoice->created_at)->setTimezone('Asia/Dhaka')->format('d-m-Y h:i A') }}</td>
     </tr>
     <tr>
         <th>Bill No</th>
-        <td>{{ $invoice->invoice_number }}</td>
+        <td><strong>{{ $invoice->invoice_number }}</strong></td>
         <th>Discount By</th>
         <td>{{ $invoice->discount_by }}</td>
     </tr>
@@ -174,8 +174,8 @@
     <tbody>
     @foreach($invoice->invoiceList as $key=>$item)
         <tr>
-            <td style="text-align: left; width: 60px;">{{ $item->product->code }}</td>
-            <td>{{ $item->product->name }}</td>
+            <td style="text-align: left; width: 60px;"><strong>{{ $item->product->code }}</strong></td>
+            <td> <strong>{{ $item->product->name }}</strong></td>
             <td style="text-align: right; width: 70px;">{{ $item->price }}</td>
         </tr>
     @endforeach

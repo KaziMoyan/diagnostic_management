@@ -71,7 +71,7 @@
 
                     <!-- Category Total -->
                     <tr class="table-success">
-                        <td> {{ $item->reason ?? 'N/A'  }}</td>
+                        <td> {{ $item->reason ?? 'N/A'  }} {{ $item->invoice->invoice_number ?? '' }}</td>
                         <td> {{ $item->payment_type  }}</td>
                         <td> {{ $item->creation_date  }}</td>
                         {{--                        <td style="text-align:right;"><strong></strong></td>--}}

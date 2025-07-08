@@ -130,7 +130,40 @@
                                             @endforeach
                                         </select>
                                     </div>
-
+                                    <div class="form-group">
+                                        <label for="invoice_sms">Invoice SMS</label>
+                                        <select name="invoice_sms" id="invoice_sms" class="form-control">
+                                            <option value="">Choose</option>
+                                            <option
+                                                value="Yes" @selected(old('invoice_sms', $edited['invoice_sms'] ?? '') == 'Yes')>
+                                                Yes
+                                            </option>
+                                            <option
+                                                value="No" @selected(old('invoice_sms', $edited['invoice_sms'] ?? '') == 'No')>
+                                                No
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="invoice_customer_sms_format">
+                                            Customer Sms
+                                            <br>
+                                            {amount}
+                                        </label>
+                                        <textarea name="invoice_customer_sms_format"
+                                                  id="invoice_customer_sms_format" rows="7"
+                                                  class="form-control">{{ $edited['invoice_customer_sms_format'] ?? '' }}</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="invoice_doctor_sms_format">
+                                            Doctor / Ref sms
+                                            <br>
+                                            {amount}
+                                        </label>
+                                        <textarea name="invoice_doctor_sms_format"
+                                                  id="invoice_doctor_sms_format" rows="7"
+                                                  class="form-control">{{ $edited['invoice_doctor_sms_format'] ?? '' }}</textarea>
+                                    </div>
                                     <div class="form-group">
                                         <label for="creation_date">Invoice Creation Date Active</label>
                                         <select name="creation_date" id="creation_date" class="form-control">
@@ -196,6 +229,14 @@
                 height: 150,
             })
             $('#footer_test_report_right').summernote({
+                tabsize: 2,
+                height: 150,
+            })
+            $('#invoice_customer_sms_format').summernote({
+                tabsize: 2,
+                height: 150,
+            })
+            $('#invoice_doctor_sms_format').summernote({
                 tabsize: 2,
                 height: 150,
             })

@@ -182,7 +182,13 @@ class CostController extends Controller
                 $row->refer_id = $item['refer_id'] ?? null;
                 $row->payment_type = $request->payment_type ?? Cost::$paymentArray[0];
                 $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
-                $row->save();
+                if (!Cost::where('invoice_id', $item['invoice_id'])
+                        ->where('refer_id', $item['refer_id'])
+                        ->where('amount', $item['amount'])
+                        ->where('creation_date', Carbon::now('Asia/Dhaka')->format('Y-m-d'))
+                        ->count() > 0) {
+                    $row->save();
+                }
                 $totalAmount += $item['amount'];
             }
 

@@ -9,6 +9,7 @@ use App\Models\Invoice;
 use App\Models\InvoiceList;
 use App\Models\InvoicePayment;
 use App\Models\Reefer;
+use App\Models\Setting;
 use App\Models\TestReport;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
@@ -117,7 +118,7 @@ class InvoiceController extends Controller
 
 
         $query = InvoicePayment::with(['invoice.invoiceList'])
-            ->whereHas('invoice', function ($q) use($request){
+            ->whereHas('invoice', function ($q) use ($request) {
                 $q->where('branch_id', auth()->user()->branch_id);
                 if ($request->filled('admin_id')) {
                     $q->where('admin_id', $request->admin_id);
@@ -125,7 +126,7 @@ class InvoiceController extends Controller
                 if ($request->filled('invoice_number')) {
                     $q->where('invoice_number', $request->invoice_number);
                 }
-              // Invoice number Admin
+                // Invoice number Admin
                 if ($request->filled('dr_refer_id')) {
                     $q->where('dr_refer_id', $request->dr_refer_id);
                 }
@@ -162,12 +163,12 @@ class InvoiceController extends Controller
 
 
         $totalPaidAmount = $query->sum('paid_amount');
-if ($request->filled('admin_id')) {
-    $adminId = $request->admin_id;
-}else{
-    $adminId = auth()->id();
-}
-        $otherPaymentsQuery = InvoicePayment::where('branch_id',auth()->user()->branch_id);
+        if ($request->filled('admin_id')) {
+            $adminId = $request->admin_id;
+        } else {
+            $adminId = auth()->id();
+        }
+        $otherPaymentsQuery = InvoicePayment::where('branch_id', auth()->user()->branch_id);
         if (!$request->filled('start_date') && !$request->filled('end_date')) {
             $otherPaymentsQuery->whereDate('creation_date', $nowDhaka);
         } else {
@@ -192,7 +193,7 @@ if ($request->filled('admin_id')) {
         $data['my_collection'] = $receivedByCurrentAdmin;
         $data['other_collection'] = $receivedByOthers;
         $data['reffers'] = Reefer::where('branch_id', auth()->user()->branch_id)
-            ->where('type',Reefer::$typeArray[0])->get();
+            ->where('type', Reefer::$typeArray[0])->get();
         return view('backend.pages.invoices.index', $data);
     }
 
@@ -236,7 +237,6 @@ if ($request->filled('admin_id')) {
      */
     public function store(Request $request)
     {
-
 //         $data['products'] = $request->products ;
 //         $data['customerDetails'] = $request->customerDetails ;
 //         $data['refs'] = $request->refs ;
@@ -256,76 +256,119 @@ if ($request->filled('admin_id')) {
 //            'paymentDetails.final_amount' => 'required|numeric',
             ];
             $request->validate($rules);
-            if (Invoice::where('branch_id', auth()->user()->branch_id)->where('patient_no',self::getNextPatientNo())->exists()) {
-                return response()->json(['error' => 400]);
+            if (Invoice::where('branch_id', auth()->user()->branch_id)->where('patient_no', self::getNextPatientNo())->exists()) {
+                return response()->json(['error' => 401]);
             }
-            if (!Invoice::where('branch_id', auth()->user()->branch_id)->where('invoice_number', $request->invoice_number)->where('patient_no',self::getNextPatientNo())->exists()) {
-            $invoiceId = \DB::transaction(function () use ($rules, $request) {
-                $row = new Invoice();
-                $row->branch_id = auth()->user()->branch_id;
-                $row->patient_no = self::getNextPatientNo();
-                $row->dr_refer_id = $request['customerDetails']['dr_refer_id'];
-                $row->dr_name = $request['customerDetails']['dr_refer_name'];
-                $row->refer_id = $request['customerDetails']['refer_id'];
-                $row->admin_id = auth()->id();
-                $row->invoice_number = self::generateInvoiceNumber();
-                $row->discount_by = $request['customerDetails']['discount_by'];
-                $row->total_amount = $request['paymentDetails']['total_amount'];
-                $row->discount_amount = $request['paymentDetails']['discount_amount'];
-                if ($request['customerDetails']['refer_id'] != null) {
-                    $row->refer_fee_total =
-                        self::refferAmount($request['customerDetails']['refer_id'], ($request['paymentDetails']['total_amount'] + $request['paymentDetails']['discount_amount']), $request['paymentDetails']['discount_amount']);
-                } else {
-                    $row->refer_fee_total = 0.00;
-                }
-                $row->refer_fee_total_agent = $request->refer_fee_total_agent ?? 0.00;
+            if (!Invoice::where('branch_id', auth()->user()->branch_id)->where('invoice_number', $request->invoice_number)->where('patient_no', self::getNextPatientNo())->exists()) {
+                $invoiceId = \DB::transaction(function () use ($rules, $request) {
+                    $row = new Invoice();
+                    $row->branch_id = auth()->user()->branch_id;
+                    $row->patient_no = self::getNextPatientNo();
+                    $row->dr_refer_id = $request['customerDetails']['dr_refer_id'];
+                    $row->dr_name = $request['customerDetails']['dr_refer_name'];
+                    $row->refer_id = $request['customerDetails']['refer_id'];
+                    $row->admin_id = auth()->id();
+                    $row->invoice_number = self::generateInvoiceNumber();
+                    $row->discount_by = $request['customerDetails']['discount_by'];
+                    $row->total_amount = $request['paymentDetails']['total_amount'];
+                    $row->discount_amount = $request['paymentDetails']['discount_amount'];
+                    if ($request['customerDetails']['refer_id'] != null) {
+                        $row->refer_fee_total =
+                            self::refferAmount($request['customerDetails']['refer_id'], ($request['paymentDetails']['total_amount'] + $request['paymentDetails']['discount_amount']), $request['paymentDetails']['discount_amount']);
+                    } else {
+                        $row->refer_fee_total = 0.00;
+                    }
+                    $row->refer_fee_total_agent = $request->refer_fee_total_agent ?? 0.00;
 //                $row->discount_percent = $request->discount_percent;
-                $row->delivery_at = $request['customerDetails']['delivery_at'];
-                $row->payment_type = $request['paymentDetails']['payment_type'] ?? 'Cash';
-                $row->patient_name = $request['customerDetails']['patient_name'];
-                $row->patient_age_year = $request['customerDetails']['patient_age_year'];
-                $row->patient_phone = $request['customerDetails']['patient_phone'];
-                $row->patient_email = $request['customerDetails']['patient_email'] ?? null;
-                $row->patient_gender = $request['customerDetails']['patient_gender'];
-                $row->patient_blood_group = $request['customerDetails']['patient_blood_group'];
-                $row->patient_address = $request['customerDetails']['patient_address'];
-                $row->creation_date = $request['customerDetails']['creation_date'];
+                    $row->delivery_at = $request['customerDetails']['delivery_at'];
+                    $row->payment_type = $request['paymentDetails']['payment_type'] ?? 'Cash';
+                    $row->patient_name = $request['customerDetails']['patient_name'];
+                    $row->patient_age_year = $request['customerDetails']['patient_age_year'];
+                    $row->patient_phone = $request['customerDetails']['patient_phone'];
+                    $row->patient_email = $request['customerDetails']['patient_email'] ?? null;
+                    $row->patient_gender = $request['customerDetails']['patient_gender'];
+                    $row->patient_blood_group = $request['customerDetails']['patient_blood_group'];
+                    $row->patient_address = $request['customerDetails']['patient_address'];
+                    $row->creation_date = $request['customerDetails']['creation_date'] ?? Carbon::now('Asia/Dhaka')->format('Y-m-d');
 //                $row->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
-                $row->save();
-                $duePaid = new InvoicePayment();
-                $duePaid->paid_amount = $request['paymentDetails']['paid_amount'];
-                $duePaid->invoice_id = $row->id;
-                $duePaid->branch_id = auth()->user()->branch_id;
-                $duePaid->admin_id = auth()->id();
-                $duePaid->creation_date = $request['customerDetails']['creation_date'];
+                    $row->save();
+                    $duePaid = new InvoicePayment();
+                    $duePaid->paid_amount = $request['paymentDetails']['paid_amount'];
+                    $duePaid->invoice_id = $row->id;
+                    $duePaid->branch_id = auth()->user()->branch_id;
+                    $duePaid->admin_id = auth()->id();
+                    $duePaid->creation_date = $request['customerDetails']['creation_date'] ?? Carbon::now('Asia/Dhaka')->format('Y-m-d');
 //                $duePaid->creation_date = Carbon::now('Asia/Dhaka')->format('Y-m-d');
-                $duePaid->save();
+                    $duePaid->save();
 //                return $row;
-                // Save products
-                $totalProducts = count($request['products']);
-                foreach ($request['products'] as $product) {
-                    InvoiceList::create([
-                        'branch_id' => auth()->user()->branch_id,
-                        'invoice_id' => $row->id,
+                    // Save products
+                    $totalProducts = count($request['products']);
+                    foreach ($request['products'] as $product) {
+                        InvoiceList::create([
+                            'branch_id' => auth()->user()->branch_id,
+                            'invoice_id' => $row->id,
 //                        'admin_id' => auth()->id(),
-                        'product_id' => $product['product_id'],
-                        'price' => $product['price'],
-                        'discount_price' => ($row->discount_amount/$totalProducts),
+                            'product_id' => $product['product_id'],
+                            'price' => $product['price'],
+                            'discount_price' => ($row->discount_amount / $totalProducts),
 //                        'refer_fee' => $product['ref_amount'],
-                    ]);
-                }
+                        ]);
+                    }
 //                return response()->json(['invoice_id' => $row->id]);
-                return $row;
-            });
+                    return $row;
+                });
+                if (Setting::get('invoice_sms') == 'Yes') {
+                    $ref = Reefer::find($request['customerDetails']['refer_id']);
+                    $refDr = Reefer::find($request['customerDetails']['dr_refer_id']);
+                    $format = Setting::get('invoice_customer_sms_format');
+                    $formatDr = Setting::get('invoice_doctor_sms_format');
+                    $messagePatient = str_replace(
+                        [
+                            '{due_amount}',
+                            '{patient_name}',
+                            '{ref_name}',
+                            '{invoice_number}'
+                        ],
+                        [
+                            $invoiceId->total_amount - $invoiceId->paidAmount->sum('paid_amount'),
+                            $invoiceId->patient_name,
+                            $ref->name,
+                            $invoiceId->invoice_number
+                        ],
+                        $format
+                    );
+                    $messageDr = str_replace(
+                        [
+                            '{amount}',
+                            '{patient_name}',
+                            '{dr_name}',
+                            '{invoice_number}'
+                        ],
+                        [
+                            $request['paymentDetails']['total_amount'],
+                            $invoiceId->patient_name,
+                            $refDr->name,
+                            $invoiceId->invoice_number
+                        ],
+                        $formatDr
+                    );
+                    if (isset($request['customerDetails']['patient_phone']) &&
+                        preg_match('/^\d{11}$/', $request['customerDetails']['patient_phone'])) {
+                        smsSent(auth()->user()->branch_id, $request['customerDetails']['patient_phone'], $messagePatient);
+                    }
+                    if (preg_match('/^\d{11}$/', $ref->phone)) {
+                        smsSent(auth()->user()->branch_id,$ref->phone, $messageDr);
+                    }
+                }
 //            dd($invoiceId);
-            return response()->json(
-                [
-                    'invoice_id' => $invoiceId->id,
-                    'customer_name' => $invoiceId->patient_name,
-                ]
-            );
+                return response()->json(
+                    [
+                        'invoice_id' => $invoiceId->id,
+                        'customer_name' => $invoiceId->patient_name,
+                    ]
+                );
 
-            }else{
+            } else {
                 return response()->json(['error' => 400]);
             }
         } catch (QueryException $e) {
@@ -380,7 +423,7 @@ if ($request->filled('admin_id')) {
         if (!Invoice::withSum('paidAmount', 'paid_amount')->where('admin_id', auth()->id())->where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
             if (!auth()->user()->hasRole('Owner')) {
-            return RedirectHelper::routeError('admin.invoices.index',"<strong>Sorry!!! </strong> This is not Your Invoice !");
+                return RedirectHelper::routeError('admin.invoices.index', "<strong>Sorry!!! </strong> This is not Your Invoice !");
             }
 
         }
@@ -539,6 +582,7 @@ if ($request->filled('admin_id')) {
             ->with('invoice')->find($id);
         return Pdf::loadView('backend.pages.invoices.report-pdf', $data)->stream('preview.pdf');
     }
+
     public function reportPdfedit($id)
     {
         $data['pageHeader'] = $this->pageHeader;
@@ -605,8 +649,11 @@ if ($request->filled('admin_id')) {
 
     public function getNextPatientNo()
     {
-        $latestPatientNo = Invoice::where('branch_id', auth()->user()->branch_id)->max('patient_no');
-        return $latestPatientNo ? $latestPatientNo + 1 : 1;
+        $latestPatientNo = Invoice::where('branch_id', auth()->user()->branch_id)
+            ->get()
+            ->max(fn($row) => (int) $row->patient_no);
+        return $latestPatientNo + 1;
+
     }
 
 

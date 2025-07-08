@@ -26,4 +26,8 @@ class Cost extends Model
     {
         return $this->belongsTo(Reefer::class, 'refer_id', 'id');
     }
+    public function invoice()
+    {
+        return $this->belongsTo(Invoice::class);
+    }
 }
