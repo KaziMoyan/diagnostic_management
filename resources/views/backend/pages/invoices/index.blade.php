@@ -24,6 +24,7 @@
                             </p>
                             <form action="{{ route('admin.invoices.index') }}" method="GET" class="mb-4">
                                 <div class="row">
+                                    @if (!$userGuard->can('invoices.desk'))
                                     <div class="col-md-2">
                                         <label for="start_date">Start Date:</label>
                                         <input type="date" name="start_date" id="start_date" class="form-control"
@@ -34,6 +35,8 @@
                                         <input type="date" name="end_date" id="end_date" class="form-control"
                                                value="{{ request('end_date') }}">
                                     </div>
+
+                                    @endif
                                     <div class="col-md-3">
                                         <label for="start_date">Doctor:</label>
                                         <select class="form-control" name="dr_refer_id" id="select2">

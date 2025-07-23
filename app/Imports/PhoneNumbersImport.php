@@ -21,8 +21,10 @@ class PhoneNumbersImport implements ToCollection
         foreach ($rows as $index => $row) {
             if ($index === 0) continue; // Skip header row
 
-            $name = $row[0] ?? 'No Name';
-            $number = formatPhoneNumber($row[1]);
+            $name = $row[2] ?? 'No Name';
+            $number = formatPhoneNumber($row[3]);
+            $address1 = ($row[0]);
+            $address2 = ($row[1]);
             // Skip if number is invalid (e.g. null)
             if (!$number) {
                 continue;
@@ -36,6 +38,7 @@ class PhoneNumbersImport implements ToCollection
                     'branch_id' => Auth::user()->branch_id,
                     'number_category_id' => $this->categoryId,
                     'name' => $name,
+                    'address' => $address1.' '.$address2,
                     'number' => $number,
                 ]);
             }

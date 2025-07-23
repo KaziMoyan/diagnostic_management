@@ -220,6 +220,10 @@
                 tabsize: 2,
                 height: 150,
             })
+            $('#address').summernote({
+                tabsize: 2,
+                height: 150,
+            })
             $('#footer_test_report_left').summernote({
                 tabsize: 2,
                 height: 150,
