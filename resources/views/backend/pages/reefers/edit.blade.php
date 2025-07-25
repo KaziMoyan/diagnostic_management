@@ -23,7 +23,7 @@
                                     <div class="form-group col-md-6">
                                         <label for="name">Name <strong class="text-danger">*</strong></label>
                                         <input id="name" class="form-control "
-                                               name="name" type="text" value="{{ old('name',$edited->name) }}">
+                                               name="name" type="text" value="{{ old('name', $edited->name) }}">
                                         @error('name')
                                         <strong class="text-danger">{{ $errors->first('name') }}</strong>
                                         @enderror
@@ -44,20 +44,12 @@
                                         <input id="phone"
                                                class="form-control @error('phone') is-invalid @enderror"
                                                name="phone" type="number"
-                                               value="{{ old('phone',$edited->phone) }}">
+                                               value="{{ old('phone', $edited->phone) }}">
                                         @error('phone')
                                         <strong class="text-danger">{{ $errors->first('phone') }}</strong>
                                         @enderror
                                     </div>
-                                    <div class="form-group col-md-6">
-                                        <label for="designation">Description</label>
-                                        <input id="designation"
-                                               class="form-control"
-                                               name="designation" type="text" value="{{ old('designation',$edited->designation) }}">
-                                        @error('designation')
-                                        <strong class="text-danger">{{ $errors->first('designation') }}</strong>
-                                        @enderror
-                                    </div>
+
                                     <div class="form-group col-md-6">
                                         <label for="office_time">Time</label>
                                         <input id="office_time"
@@ -74,12 +66,19 @@
                                         <label for="percent">Percent</label>
                                         <input id="percent"
                                                class="form-control"
-                                               name="percent" type="number" value="{{ old('percent',$edited->percent) }}">
+                                               name="percent" type="number" value="{{ old('percent', $edited->percent) }}">
                                         @error('percent')
                                         <strong class="text-danger">{{ $errors->first('percent') }}</strong>
                                         @enderror
                                     </div>
-
+    <div class="form-group col-md-6">
+        <label for="designation">Designation</label>
+        <textarea id="designation" class="form-control"
+            name="designation">{{ old('designation', $edited->designation) }}</textarea>
+        @error('designation')
+            <strong class="text-danger">{{ $errors->first('designation') }}</strong>
+        @enderror
+    </div>
                                     <x-default.button class="float-end mt-2 btn-success">Update</x-default.button>
                                 </fieldset>
                             </form>
@@ -95,5 +94,10 @@
 @endsection
 
 @push('scripts')
-
+    <script>
+        $('#designation').summernote({
+            tabsize: 2,
+            height: 400,
+        })
+    </script>
 @endpush

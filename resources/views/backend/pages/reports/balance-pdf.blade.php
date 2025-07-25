@@ -19,7 +19,7 @@
             </div>
             <div style="display: table-cell; width: 60%; text-align: left; vertical-align: middle; color:#000;">
                 <h1 style="margin: 0; font-size: 24px;">{{ \App\Models\Setting::get('company_name') }}</h1>
-                <p style="margin: 0; font-size: 12px;">{{ \App\Models\Setting::get('address') }}</p>
+                <p style="margin: 0; font-size: 12px;">{!! \App\Models\Setting::get('address') !!}</p>
                 <p style="margin: 0; font-size: 12px;">Mobile: {{ \App\Models\Setting::get('phone_one') }}, {{ \App\Models\Setting::get('phone_two') }}</p>
                 <p style="margin: 0; font-size: 12px;">Email: {{ \App\Models\Setting::get('email') }}</p>
             </div>
