@@ -570,6 +570,15 @@ class InvoiceController extends Controller
         $writer = new PngWriter();
         $result = $writer->write($qrCode);
         $data['qrcode'] = base64_encode($result->getString());
+// Set Dhaka timezone
+        $nowDhaka = Carbon::now('Asia/Dhaka');
+
+        // Compare with 2 PM
+        if ($nowDhaka->lt($nowDhaka->copy()->setTime(14, 0))) {
+            $data['deliverytime'] = $nowDhaka->copy()->setTime(16, 0)->format('jS F Y h a');
+        } else {
+            $data['deliverytime'] = $nowDhaka->copy()->addDay()->setTime(10, 0)->format('jS F Y h a');
+        }
 
 //        return Pdf::loadView('backend.pages.invoices.invoice-pdf', $data)->stream($data['invoice']->patient_name.'.pdf');
         return view('backend.pages.invoices.invoice-regular', $data);

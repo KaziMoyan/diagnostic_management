@@ -193,7 +193,8 @@ class LabController extends Controller
             $data['reports'] = TestReport::where('invoice_id', $id)->get();
             $data['purchaseItems'] = PurchaseItem::where('branch_id', auth()->user()->branch_id)
                 ->whereColumn('quantity', '>', 'quantity_spend')
-                ->get();
+                ->get()->unique('item_id')
+                ->values();
             return view('backend.pages.labs.show', $data);
         } else {
             return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');

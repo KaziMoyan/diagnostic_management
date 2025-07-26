@@ -218,7 +218,8 @@
 <p style="font-size: 12px;">
     <strong style="text-align: left; float: left;">Posting By : {{ $invoice->admin->name ?? 'N/A' }}</strong>
     <span style="text-align: right; float:right;">Delivery At :
-        <span>{{ \Carbon\Carbon::parse($invoice->delivery_at)->format('d-m-Y 00.00') }}</span>
+{{--        <span>{{ \Carbon\Carbon::parse($invoice->delivery_at)->format('d-m-Y 00.00') }}</span>--}}
+  <span> {{ $deliverytime }}</span>
     </span>
 </p>
 <br>
