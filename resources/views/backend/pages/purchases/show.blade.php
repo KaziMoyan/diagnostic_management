@@ -33,6 +33,7 @@
                             <div class="modal-body">
                                 <div class="mb-3">
                                     <label for="referName" class="form-label">Refer Name</label>
+                                    <input type="text" value="{{ $purchase->supplier->name }}" name="supplier_name">
 
                                     <input type="hidden" class="form-control" name="purchase_id"
                                            id="purchase_id"

@@ -108,7 +108,7 @@ class PurchaseController extends Controller
                 'due_amount' => $request['due_amount'],
             ]);
 
-            Payment::create([
+            $payment = Payment::create([
                 'branch_id' => $branchId,
                 'purchase_id' => $purchase->id,
                 'amount' => $request['paid_amount'],
@@ -135,6 +135,7 @@ class PurchaseController extends Controller
             $cost->reason = 'Purchase';
             $cost->amount = $request['paid_amount'];
             $cost->invoice_id = null;
+            $cost->payment_id = $payment->id;
             $cost->refer_id = null;
             $cost->account_details = null;
             $cost->account_type = null;
@@ -257,9 +258,11 @@ class PurchaseController extends Controller
             $cost = new Cost();
             $cost->branch_id = $branchId;
             $cost->cost_category_id = Setting::get('purchase_category');
-            $cost->reason = 'Purchase (' . $request->account_no ?? " " . ")";
+            $cost->reason = 'Purchase (' . ($request->account_no ?? " ") . ')-' . $request->supplier_name;
+
             $cost->amount = $request->amount;
             $cost->invoice_id = null;
+            $cost->payment_id = $row->id;
             $cost->refer_id = null;
             $cost->account_details = null;
             $cost->account_type = null;

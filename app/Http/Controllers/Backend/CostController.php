@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Cost;
 use App\Models\CostCategory;
 use App\Models\Invoice;
+use App\Models\Payment;
 use App\Models\Reefer;
 use App\Models\Setting;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -296,19 +297,28 @@ class CostController extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public
-    function destroy($id)
+    public function destroy($id)
     {
         $this->checkOwnPermission('costs.delete');
+
         $deleteData = Cost::where('branch_id', auth()->user()->branch_id)
             ->find($id);
 
         if (!is_null($deleteData)) {
             if ($deleteData->delete()) {
+                if ($deleteData->payment_id) {
+                    $payment = Payment::find($deleteData->payment_id);
+                    if ($payment) {
+                        $payment->delete();
+                    }
+                }
                 return response()->json(['status' => 200]);
             } else {
                 return response()->json(['status' => 422]);
             }
         }
+
+        return response()->json(['status' => 404, 'message' => 'Cost not found']);
     }
+
 }
