@@ -110,7 +110,11 @@
                                     @foreach($datas as $item)
                                         <tr>
                                             <td>
+
                                                 @if($item->refer_fee_total - ($item->costs->sum('amount'))>0)
+                                                    @if(($item->total_amount - $item->paid_amount_sum_paid_amount)>0)
+                                                        <span>X</span>
+                                                    @else
                                                     <input type="checkbox" class="invoice-check"
                                                            value="{{ $item->id }}">
 
@@ -118,6 +122,8 @@
                                                     <input type="hidden" class="invoice_id" value="{{ $item->id }}">
                                                     <input type="hidden" class="amount"
                                                            value="{{ $item->refer_fee_total-($item->costs->sum('amount')) }}">
+
+                                                    @endif
                                                 @endif
                                             </td>
                                             <td @if(($item->total_amount - $item->paid_amount_sum_paid_amount)>0) class="text-danger" @endif>{{ $item->id }} | {{ $item->invoice_number }} (Due: {{ ($item->total_amount - $item->paid_amount_sum_paid_amount) }})
