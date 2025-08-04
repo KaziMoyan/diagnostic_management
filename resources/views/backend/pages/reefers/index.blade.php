@@ -45,7 +45,12 @@
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->phone }}</td>
                                             <td>{{ $item->designation }}</td>
-                                            <td>{{ $item->percent }} %</td>
+                                            <td>{{ $item->percent }} %
+                                                <hr>
+                                                @foreach($item->customParcent as $cus)
+                                                    <strong>{{ $cus->category->name }} <span class="badge bg-info">{{ $cus->percentage }} %</span></strong>
+                                                @endforeach
+                                            </td>
                                             <td><strong>{{ $item->type ?? 'N/a' }}</strong></td>
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"

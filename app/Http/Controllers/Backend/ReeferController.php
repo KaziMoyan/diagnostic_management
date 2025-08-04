@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Backend;
 
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Models\CustomPercent;
 use App\Models\Reefer;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\DB;
 
 class ReeferController extends Controller
 {
@@ -65,6 +68,7 @@ class ReeferController extends Controller
     {
         $this->checkOwnPermission('reefers.create');
         $data['pageHeader'] = $this->pageHeader;
+        $data['categories'] = Category::where('branch_id', auth()->user()->branch_id)->get();
         return view('backend.pages.reefers.create', $data);
     }
 
@@ -84,6 +88,7 @@ class ReeferController extends Controller
         ];
         $request->validate($rules);
         try {
+            DB::beginTransaction();
             $row = new Reefer();
             $row->branch_id = auth()->user()->branch_id;
             $row->name = $request->name;
@@ -92,14 +97,25 @@ class ReeferController extends Controller
             $row->percent = $request->percent;
             $row->type = $request->type;
             $row->office_time = $request->office_time;
-
-            if ($row->save()) {
-                return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Reefer Created Successfully');
-
-            } else {
-                return RedirectHelper::backWithInput();
+            $row->save();
+            if ($request->has('custom_percent')) {
+                foreach ($request->custom_percent as $categoryId => $percent) {
+                    if ($percent !== null) {
+                        CustomPercent::create([
+                            'branch_id' => auth()->user()->branch_id,
+                            'refer_id' => $row->id,
+                            'category_id' => $categoryId,
+                            'percentage' => $percent,
+                        ]);
+                    }
+                }
             }
+            DB::commit();
+            return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Reefer Created Successfully');
+
+
         } catch (QueryException $e) {
+            DB::rollBack();
             return $e;
             return RedirectHelper::backWithInputFromException();
         }
@@ -128,10 +144,11 @@ class ReeferController extends Controller
     {
         $this->checkOwnPermission('reefers.edit');
         $data['pageHeader'] = $this->pageHeader;
-        if($data['edited'] = Reefer::where('branch_id', auth()->user()->branch_id)
+        if ($data['edited'] = Reefer::where('branch_id', auth()->user()->branch_id)
             ->find($id)) {
-        return view('backend.pages.reefers.edit', $data);
-        }else{
+            $data['categories'] = Category::where('branch_id',auth()->user()->branch_id)->get();
+            return view('backend.pages.reefers.edit', $data);
+        } else {
             return RedirectHelper::backWithInputFromException();
         }
     }
@@ -147,34 +164,51 @@ class ReeferController extends Controller
     {
         $this->checkOwnPermission('reefers.edit');
 
-            $request->validate([
-                'name' => 'required|max:200',
-                'percent' => 'required',
-            ]);
-            try {
-                if($row = Reefer::where('branch_id', auth()->user()->branch_id)
-                    ->find($id)){
-                    $row->name = $request->name;
-                    $row->phone = $request->phone;
-                    $row->designation = $request->designation;
-                    $row->percent = $request->percent;
-                    $row->type = $request->type;
-                    $row->office_time = $request->office_time;
+        $request->validate([
+            'name' => 'required|max:200',
+            'percent' => 'required',
+        ]);
+        try {
+            DB::beginTransaction();
+            if ($row = Reefer::where('branch_id', auth()->user()->branch_id)
+                ->find($id)) {
+                $row->name = $request->name;
+                $row->phone = $request->phone;
+                $row->designation = $request->designation;
+                $row->percent = $request->percent;
+                $row->type = $request->type;
+                $row->office_time = $request->office_time;
 
-                if ($row->save()) {
-                    return RedirectHelper::routeSuccess($this->index_route, '<strong>Congratulations!!!</strong> Reefer Created Successfully');
-
-                } else {
-                    return RedirectHelper::backWithInput();
+               $row->save();
+                if ($request->has('custom_percent')) {
+                    foreach ($request->custom_percent as $categoryId => $percent) {
+                        if ($percent !== null) {
+                            CustomPercent::updateOrCreate(
+                                [
+                                    'branch_id' => auth()->user()->branch_id,
+                                    'refer_id' => $row->id,
+                                    'category_id' => $categoryId,
+                                ],
+                                [
+                                    'percentage' => $percent,
+                                ]
+                            );
+                        }
+                    }
                 }
-                }else{
-                    return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
 
-                }
-            } catch (QueryException $e) {
-                return $e;
-                return RedirectHelper::backWithInputFromException();
+                DB::commit();
+                return RedirectHelper::routeSuccess($this->index_route, '<strong>Sorry !!!</strong>Data not found');
+
+            } else {
+                return RedirectHelper::routeError($this->index_route, '<strong>Sorry !!!</strong>Data not found');
+
             }
+        } catch (QueryException $e) {
+            DB::rollBack();
+            return $e;
+            return RedirectHelper::backWithInputFromException();
+        }
     }
 
     /**
@@ -205,8 +239,8 @@ class ReeferController extends Controller
         $this->checkOwnPermission('reefers.index');
         $data['pageHeader'] = $this->pageHeader;
         $data['datas'] = Reefer::where('branch_id', auth()->user()->branch_id)
-            ->where('type',Reefer::$typeArray[1])->orderBy('id', 'DESC')->get();
-        return view('backend.pages.reefers.custom-sms',$data);
+            ->where('type', Reefer::$typeArray[1])->orderBy('id', 'DESC')->get();
+        return view('backend.pages.reefers.custom-sms', $data);
     }
 
     public function customSmsSend(Request $request)

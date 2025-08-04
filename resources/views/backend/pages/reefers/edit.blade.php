@@ -13,10 +13,11 @@
                 <div class="col-lg-12">
                     <div class="card">
                         <div class="card-body">
-                            <h4 class="card-title">Modify  <strong>{{ $edited->name }}'s</strong> Information</h4>
+                            <h4 class="card-title">Modify <strong>{{ $edited->name }}'s</strong> Information</h4>
                             @include('backend.layouts.partials.message')
 
-                            <form class="cmxform" method="post" action="{{ route($pageHeader['update_route'], $edited->id) }}">
+                            <form class="cmxform" method="post"
+                                  action="{{ route($pageHeader['update_route'], $edited->id) }}">
                                 @method('PUT')
                                 @csrf
                                 <fieldset class="row">
@@ -33,7 +34,8 @@
                                         <select class="form-control" name="type" id="type">
                                             <option value="">--Choose--</option>
                                             @foreach(\App\Models\Reefer::$typeArray as $item)
-                                                <option @selected(old('type', $edited->type) == $item) value="{{ $item }}">{{ $item }}</option>
+                                                <option
+                                                    @selected(old('type', $edited->type) == $item) value="{{ $item }}">{{ $item }}</option>
                                             @endforeach
                                         </select>
                                         <x-default.input-error name="type"></x-default.input-error>
@@ -66,19 +68,40 @@
                                         <label for="percent">Percent</label>
                                         <input id="percent"
                                                class="form-control"
-                                               name="percent" type="number" value="{{ old('percent', $edited->percent) }}">
+                                               name="percent" type="number"
+                                               value="{{ old('percent', $edited->percent) }}">
                                         @error('percent')
                                         <strong class="text-danger">{{ $errors->first('percent') }}</strong>
                                         @enderror
                                     </div>
-    <div class="form-group col-md-6">
-        <label for="designation">Designation</label>
-        <textarea id="designation" class="form-control"
-            name="designation">{{ old('designation', $edited->designation) }}</textarea>
-        @error('designation')
-            <strong class="text-danger">{{ $errors->first('designation') }}</strong>
-        @enderror
-    </div>
+                                    {{-- Custom Percent per Category --}}
+                                    <div class="form-group col-12">
+                                        <label>Category-specific Percentages</label>
+                                        <div class="row">
+                                            @foreach($categories as $category)
+                                                @php
+                                                    $custom = $edited->customParcent->firstWhere('category_id', $category->id) ?? null;
+                                                    $percentValue = old("custom_percent.{$category->id}", $custom->percentage ?? null);
+                                                @endphp
+                                                <div class="col-md-6 mb-2">
+                                                    <label>{{ $category->name }}</label>
+                                                    <input type="number"
+                                                           step="0.01" required
+                                                           name="custom_percent[{{ $category->id }}]"
+                                                           class="form-control"
+                                                           value="{{ $percentValue }}">
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-12">
+                                        <label for="designation">Designation</label>
+                                        <textarea id="designation" class="form-control"
+                                                  name="designation">{{ old('designation', $edited->designation) }}</textarea>
+                                        @error('designation')
+                                        <strong class="text-danger">{{ $errors->first('designation') }}</strong>
+                                        @enderror
+                                    </div>
                                     <x-default.button class="float-end mt-2 btn-success">Update</x-default.button>
                                 </fieldset>
                             </form>

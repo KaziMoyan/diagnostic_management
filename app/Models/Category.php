@@ -16,6 +16,12 @@ class Category extends Model
     {
         return $this->belongsTo(Branch::class, 'branch_id', 'id');
     }
+    public function customPercent()
+    {
+        return $this->hasOne(CustomPercent::class, 'category_id', 'id')
+            ->where('branch_id', auth()->user()->branch_id);
+    }
+
 
 
 }

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('branch_id');
             $table->unsignedBigInteger('category_id');
             $table->unsignedBigInteger('refer_id');
-            $table->bigInteger('percentage')->default(0);
+            $table->decimal('percentage')->default(0);
             $table->timestamps();
         });
     }

@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Backend;
 use App\Helper\RedirectHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Cost;
+use App\Models\CustomPercent;
 use App\Models\Invoice;
 use App\Models\InvoiceList;
 use App\Models\InvoicePayment;
+use App\Models\Product;
 use App\Models\Reefer;
 use App\Models\Setting;
 use App\Models\TestReport;
@@ -272,9 +274,15 @@ class InvoiceController extends Controller
                     $row->discount_by = $request['customerDetails']['discount_by'];
                     $row->total_amount = $request['paymentDetails']['total_amount'];
                     $row->discount_amount = $request['paymentDetails']['discount_amount'];
+                    $refer = Reefer::find($request['customerDetails']['refer_id']);
+                    if ($refer && $refer->customParcent->isNotEmpty()) {
+                        $refFeeTotal =  $this->refferAmountNew($request['customerDetails']['refer_id'], $request['products'], $request['paymentDetails']['discount_amount']);
+                    }else{
+                       $refFeeTotal = self::refferAmount($request['customerDetails']['refer_id'], ($request['paymentDetails']['total_amount'] + $request['paymentDetails']['discount_amount']), $request['paymentDetails']['discount_amount']);
+                    }
                     if ($request['customerDetails']['refer_id'] != null) {
-                        $row->refer_fee_total =
-                            self::refferAmount($request['customerDetails']['refer_id'], ($request['paymentDetails']['total_amount'] + $request['paymentDetails']['discount_amount']), $request['paymentDetails']['discount_amount']);
+                        $row->refer_fee_total =$refFeeTotal;
+
                     } else {
                         $row->refer_fee_total = 0.00;
                     }
@@ -357,7 +365,7 @@ class InvoiceController extends Controller
                         smsSent(auth()->user()->branch_id, $request['customerDetails']['patient_phone'], $messagePatient);
                     }
                     if (preg_match('/^\d{11}$/', $ref->phone)) {
-                        smsSent(auth()->user()->branch_id,$ref->phone, $messageDr);
+                        smsSent(auth()->user()->branch_id, $ref->phone, $messageDr);
                     }
                 }
 //            dd($invoiceId);
@@ -377,6 +385,24 @@ class InvoiceController extends Controller
             return response()->json(['error' => 400]);
 
         }
+
+    }
+
+    protected function refferAmountNew($referId, $products, $discount)
+    {
+        $amount = 0;
+        foreach ($products as $product) {
+            $productPrice = $product['price'];
+            $paecentage = $this->referOtherPercentage($referId, $product['product_id']);
+            $amount += ($paecentage * $productPrice) / 100;
+        }
+        return ($amount > 0) ? $amount - $discount : 0;
+    }
+
+    protected function referOtherPercentage($referId, $productId)
+    {
+        $categoryId = Product::find($productId)->category_id;
+        return (CustomPercent::where('refer_id', $referId)->where('category_id', $categoryId)->first())->percentage;
 
     }
 
@@ -478,8 +504,15 @@ class InvoiceController extends Controller
                 $row->invoice_number = $request['customerDetails']['invoice_number'];
                 $row->total_amount = $request['paymentDetails']['total_amount'];
                 $row->discount_amount = $request['paymentDetails']['discount_amount'];
+                $refer = Reefer::find($request['customerDetails']['refer_id']);
+                if ($refer && $refer->customParcent->isNotEmpty()) {
+                    $refFeeTotal =  $this->refferAmountNew($request['customerDetails']['refer_id'], $request['products'], $request['paymentDetails']['discount_amount']);
+                }else{
+                    $refFeeTotal = self::refferAmount($request['customerDetails']['refer_id'], ($request['paymentDetails']['total_amount'] + $request['paymentDetails']['discount_amount']), $request['paymentDetails']['discount_amount']);
+                }
                 if ($request['customerDetails']['refer_id'] != null) {
-                    $row->refer_fee_total = self::refferAmount($request['customerDetails']['refer_id'], ($request['paymentDetails']['total_amount'] + $request['paymentDetails']['discount_amount']), $request['paymentDetails']['discount_amount']);
+                    $row->refer_fee_total =$refFeeTotal;
+
                 } else {
                     $row->refer_fee_total = 0.00;
                 }
@@ -498,6 +531,7 @@ class InvoiceController extends Controller
                 $row->save();
 
                 // Save products
+                $totalProducts = count($request['products']);
                 foreach ($request['products'] as $product) {
                     InvoiceList::updateOrCreate(
                         [
@@ -507,7 +541,7 @@ class InvoiceController extends Controller
                         ],
                         [
                             'price' => $product['price'],
-                            'refer_fee' => 0.00,
+                            'discount_price' => ($row->discount_amount / $totalProducts),
                         ]
                     );
                 }
@@ -660,7 +694,7 @@ class InvoiceController extends Controller
     {
         $latestPatientNo = Invoice::where('branch_id', auth()->user()->branch_id)
             ->get()
-            ->max(fn($row) => (int) $row->patient_no);
+            ->max(fn($row) => (int)$row->patient_no);
         return $latestPatientNo + 1;
 
     }
