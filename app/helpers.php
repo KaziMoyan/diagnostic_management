@@ -75,7 +75,10 @@ function expairyAlertNotification()
     foreach ($rows as $row) {
         $remainingQuantity = $row->quantity - $row->quantity_spend;
         $expiryDate = \Carbon\Carbon::parse($row->expiry_date)->format('d-m-Y');
-        $usedPercentage = round(($row->quantity_spend / $row->quantity) * 100, 2);
+//        $usedPercentage = round(($row->quantity_spend / $row->quantity) * 100, 2);
+        $usedPercentage = $row->quantity > 0
+            ? round(($row->quantity_spend / $row->quantity) * 100, 2)
+            : 0;
 
         $text .= "<div style='background-color: #ffffff; border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); transition: background-color 0.3s ease;'>
                     <p style='font-size: 1rem; color: #333; margin: 5px 0;'><strong>Item:</strong> " . ($row->item->name ?? 'N/A') . "</p>

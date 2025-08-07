@@ -77,7 +77,7 @@
                                                         step="0.01"
                                                         name="custom_percent[{{ $item->id }}]"
                                                         type="number" required
-                                                        value="{{ old('custom_percent.' . $item->id) }}">
+                                                        value="{{ old('custom_percent.' . $item->id,0) }}">
                                                 </div>
                                             @endforeach
                                         </div>
