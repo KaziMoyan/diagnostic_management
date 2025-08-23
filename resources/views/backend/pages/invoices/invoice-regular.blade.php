@@ -56,7 +56,10 @@
 
         .header-center p {
             margin: 0;
-            font-size: 10px;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: left;
+            margin-left: 20px;
         }
 
         .header-right img {
