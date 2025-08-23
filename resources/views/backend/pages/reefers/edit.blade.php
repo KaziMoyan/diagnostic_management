@@ -76,24 +76,45 @@
                                     </div>
                                     {{-- Custom Percent per Category --}}
                                     <div class="form-group col-12">
-                                        <label>Category-specific Percentages</label>
-                                        <div class="row">
-                                            @foreach($categories as $category)
-                                                @php
-                                                    $custom = $edited->customParcent->firstWhere('category_id', $category->id) ?? null;
-                                                    $percentValue = old("custom_percent.{$category->id}", $custom->percentage ?? null);
-                                                @endphp
-                                                <div class="col-md-6 mb-2">
-                                                    <label>{{ $category->name }}</label>
-                                                    <input type="number"
-                                                           step="0.01" required
-                                                           name="custom_percent[{{ $category->id }}]"
-                                                           class="form-control"
-                                                           value="{{ $percentValue }}">
-                                                </div>
-                                            @endforeach
+                                        <div class="form-check mb-2">
+                                            @php
+                                                // Check if there is at least one custom percent set
+                                                $hasCustomPercent = $edited->customParcent->isNotEmpty();
+                                            @endphp
+
+                                            <input class="form-check-input"
+                                                   type="checkbox"
+                                                   id="enableCustomPercent"
+                                                {{ $hasCustomPercent ? 'checked' : '' }}>
+                                            <label class="form-check-label" for="enableCustomPercent">
+                                                Enable Custom Percent by Category
+                                            </label>
+                                        </div>
+
+                                        <div id="customPercentFields" style="{{ $hasCustomPercent ? '' : 'display: none;' }}">
+                                            <h5>Custom Percent by Category (optional)</h5>
+                                            <div class="row">
+                                                @foreach($categories as $category)
+                                                    @php
+                                                        $custom = $edited->customParcent->firstWhere('category_id', $category->id) ?? null;
+                                                        $percentValue = old("custom_percent.{$category->id}", $custom->percentage ?? null);
+                                                    @endphp
+                                                    <div class="col-md-6 mb-2">
+                                                        <label>{{ $category->name }}</label>
+                                                        <input type="number"
+                                                               step="0.01"
+                                                               name="custom_percent[{{ $category->id }}]"
+                                                               class="form-control"
+                                                               value="{{ $percentValue }}"
+                                                            {{ $hasCustomPercent ? 'required' : '' }}>
+                                                    </div>
+                                                @endforeach
+                                            </div>
                                         </div>
                                     </div>
+
+
+
                                     <div class="form-group col-md-12">
                                         <label for="designation">Designation</label>
                                         <textarea id="designation" class="form-control"
@@ -117,6 +138,21 @@
 @endsection
 
 @push('scripts')
+    <script>
+        $(document).ready(function () {
+            $('#enableCustomPercent').on('change', function () {
+                if ($(this).is(':checked')) {
+                    $('#customPercentFields').slideDown();
+                    $('#customPercentFields input').attr('required', true);
+                } else {
+                    $('#customPercentFields').slideUp();
+                    $('#customPercentFields input')
+                        .val('')               // clear value
+                        .attr('required', false);
+                }
+            });
+        });
+    </script>
     <script>
         $('#designation').summernote({
             tabsize: 2,

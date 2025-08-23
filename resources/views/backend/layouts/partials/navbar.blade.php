@@ -294,3 +294,15 @@
         });
     });
 </script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toggleBtn = document.getElementByClass("button-toggle-menu topbar-button");
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener("click", function () {
+                document.documentElement.classList.toggle("sidebar-enable");
+                console.log("Toggled sidebar-enable on <html>"); // debug
+            });
+        }
+    });
+</script>

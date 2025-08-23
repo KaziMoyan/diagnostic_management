@@ -66,6 +66,14 @@
                                     </div>
                                     {{-- Category-specific Percentages --}}
                                     <div class="col-md-12 mt-4">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="enableCustomPercent">
+                                            <label class="form-check-label" for="enableCustomPercent">
+                                                Enable Custom Percent by Category
+                                            </label>
+                                        </div>
+
+                                        <div id="customPercentFields" style="display: none;">
                                         <h5>Custom Percent by Category (optional)</h5>
                                         <div class="row">
                                             @foreach($categories as $item)
@@ -80,6 +88,7 @@
                                                         value="{{ old('custom_percent.' . $item->id,0) }}">
                                                 </div>
                                             @endforeach
+                                        </div>
                                         </div>
                                     </div>
                                     <div class="form-group col-md-12">
@@ -105,6 +114,21 @@
 @endsection
 
 @push('scripts')
+    <script>
+        $(document).ready(function () {
+            $('#enableCustomPercent').on('change', function () {
+                if ($(this).is(':checked')) {
+                    $('#customPercentFields').slideDown();
+                    $('#customPercentFields input').attr('required', true);
+                } else {
+                    $('#customPercentFields').slideUp();
+                    $('#customPercentFields input')
+                        .val('')               // clear value
+                        .attr('required', false);
+                }
+            });
+        });
+    </script>
     <script>
         $('#designation').summernote({
             tabsize: 2,

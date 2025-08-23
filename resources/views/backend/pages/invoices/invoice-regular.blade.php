@@ -28,25 +28,40 @@
         }
 
         .header {
-
-            margin-top: -25px;
-            text-align: center;
+            display: flex;
+            align-items: flex-start; /* keep items aligned at top */
+            justify-content: space-between;
+            border: 1px solid black;
             border-bottom: 2px solid black;
-            padding-bottom: 10px;
+            padding: 10px;
+            margin-top: 5px;
         }
 
-        .header img {
+        .header-left img {
             height: 80px;
         }
 
-        .header h1 {
-            margin: 0;
-            font-size: 20px;
+        .header-center {
+            text-align: center;
+            flex: 1;
+            margin: 0 10px;
         }
 
-        .header p {
+        .header-center h1 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center; /* force center */
+        }
+
+        .header-center p {
             margin: 0;
             font-size: 10px;
+        }
+
+        .header-right img {
+            width: 80px;
+            margin-top: 10px;
         }
 
         .title {
@@ -97,9 +112,6 @@
 <body>
 <button onclick="window.print()" class="btn btn-primary no-print" style="background-color: #00a5bb; color: white;">🖨️ Print
 </button>
-
-<div class="header"
-     style="display: table; width: 100%; border-bottom: 2px solid black; padding-bottom: 10px; border: 1px solid black; margin-top:5px;">
     <style>
         @media print {
             .no-print {
@@ -108,21 +120,22 @@
         }
 
     </style>
-    <div style="display: table-cell; width: 40%; vertical-align: middle;">
-        <img src="{{ asset('images/'.\App\Models\Setting::get('logo')) }}" alt="Logo" style="height: 80px;">
+
+<div class="header">
+    <div class="header-left">
+        <img src="{{ asset('images/'.\App\Models\Setting::get('logo')) }}" alt="Logo">
     </div>
-    <div style=" display: table-cell; width: 60%; text-align: left; vertical-align: middle; color:#000;">
-        <h1 style="margin: 0; font-size: 15px;">{{ \App\Models\Setting::get('company_name') }}</h1>
-        <p style="margin: 0; font-size: 10px;">{!! \App\Models\Setting::get('address') !!}</p>
-        <p style="margin: 0; font-size: 10px;">Mobile: {{ \App\Models\Setting::get('phone_one') }}
-            , {{ \App\Models\Setting::get('phone_two') }}</p>
-        <p style="margin: 0; font-size: 10px;">Email: {{ \App\Models\Setting::get('email') }}</p>
+    <div class="header-center">
+        <h1>{{ \App\Models\Setting::get('company_name') }}</h1>
+        <p style="margin-top: 10px;">{!! \App\Models\Setting::get('address') !!}</p>
+        <p>Mobile: {{ \App\Models\Setting::get('phone_one') }}, {{ \App\Models\Setting::get('phone_two') }}</p>
+        <p>Email: {{ \App\Models\Setting::get('email') }}</p>
     </div>
-    <div style="display: table-cell; width: 25%; text-align: left; vertical-align: middle; color:#000;">
-        <img style="width: 80px; float: right; margin-top: 20px;" src="data:image/png;base64,{{ $qrcode }}"
-             alt="QR Code">
+    <div class="header-right">
+        <img src="data:image/png;base64,{{ $qrcode }}" alt="QR Code">
     </div>
 </div>
+
 {{--<hr style="background-color: black; margin-top: 3px;">--}}
 
 
