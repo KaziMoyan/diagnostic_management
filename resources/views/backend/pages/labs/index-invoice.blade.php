@@ -52,9 +52,8 @@
                                 <table class="table table-striped">
                                     <thead>
                                     <tr>
-                                        <th># [Patient Id]</th>
-                                        <th>Name</th>
-                                        <th>DR</th>
+                                        <th># [Patient Id] ~ Name</th>
+                                        <th>Tests</th>
                                         <th>LAB</th>
                                         <th>Action</th>
                                     </tr>
@@ -62,9 +61,15 @@
                                     <tbody>
                                     @forelse($datas as $item)
                                         <tr id="table-data{{ $item->id }}">
-                                            <td>{{ $loop->index + 1 }}. {{ $item->invoice_number }} [{{ $item->patient_no }}]</td>
-                                            <td>{{ $item->patient_name ?? 'NA'}}</td>
-                                            <td>{{ $item->reeferDr->name ?? 'NA' }}</td>
+                                            <td>{{ $loop->index + 1 }}. {{ $item->invoice_number }} [{{ $item->patient_no }}]
+                                                <hr>
+                                                {{ $item->patient_name ?? 'NA'}}</td>
+                                            <td>
+                                                @foreach($item->tests as $product)
+                                                    <span class="bg-dark badge">{{ $product->product->name }} </span>
+                                                @endforeach
+                                            </td>
+
 
 
                                             <td>

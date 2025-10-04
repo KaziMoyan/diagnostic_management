@@ -13,6 +13,7 @@ use Carbon\Carbon;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\DB;
 
 class EmployeeController extends Controller
 {
@@ -279,5 +280,17 @@ class EmployeeController extends Controller
         }
 
 
+    }
+
+    public function salaryDelete($id)
+    {
+        DB::transaction(function () use ($id) {
+            $salary = EmployeeSalary::findOrFail($id);
+            $salary->delete();
+
+            Cost::where('cost_category_id', Setting::get('salary_category'))->delete();
+
+        });
+            return RedirectHelper::back('<strong>Congratulations!!!</strong> Salary <Deleted></Deleted> Successfully');
     }
 }

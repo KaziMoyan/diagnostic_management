@@ -76,7 +76,7 @@
                                                 <a href="{{ route('admin.employees.show',$item->id) }}"
                                                    class="badge bg-info"><i class="fas fa-eye"></i></a>
                                                 <a class="badge bg-danger" href="javascript:void(0)"
-                                                   onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')">Delete</a>
+                                                   onclick="dataDelete({{ $item->id }},'{{ $pageHeader['base_url'] }}')"><i class="fas fa-trash"></i></a>
                                             </td>
                                         </tr>
                                     @empty

@@ -149,6 +149,7 @@
                                         <th>Amount</th>
                                         <th>Payment Date</th>
                                         <th>Payment Type</th>
+                                        <td>Action</td>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -160,6 +161,13 @@
                                             <td>{{ $item->created_at }} </td>
                                             <td class="badge bg-success text-white">
                                                 {{ $item->payment_type }}
+                                            </td>
+                                            <td>
+                                                <a class="btn btn-danger"
+                                                   href="{{ route('admin.employees.salary.delete',$item->id) }}"
+                                                   onclick="return confirm('Are you sure you want to delete this salary record?')">
+                                                    Delete
+                                                </a>
                                             </td>
                                         </tr>
                                     @endforeach

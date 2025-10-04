@@ -60,6 +60,10 @@ class Invoice extends Model
     {
         return $this->hasMany(InvoiceList::class, 'invoice_id', 'id');
     }
+    public function tests()
+    {
+        return $this->hasMany(InvoiceList::class);
+    }
 
     public function isFullyProcessed()
     {

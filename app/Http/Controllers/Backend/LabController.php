@@ -105,7 +105,7 @@ class LabController extends Controller
         $this->checkOwnPermission('labs.index');
         $data['pageHeader'] = $this->pageHeader;
         $nowDhaka = Carbon::now('Asia/Dhaka')->toDateString();
-        $query = Invoice::withSum('paidAmount', 'paid_amount')
+        $query = Invoice::with('tests')->withSum('paidAmount', 'paid_amount')
             ->where('branch_id', auth()->user()->branch_id);
 
         // Date Filtering
