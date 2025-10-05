@@ -176,7 +176,7 @@ class CostController extends Controller
 //            if ($item->account_no) {
 //                $row->reason = "(Refer Paymen account-" . $item->account_no . ")";
 //            } else {
-                $row->reason = "Refer Paymen (".Invoice::find($item['invoice_id'])->invoice_number.")".Reefer::find($item['refer_id'])->name;
+                $row->reason = "Refer Paymen (".Invoice::find($item['invoice_id'])->invoice_number."-".Invoice::find($item['invoice_id'])->creation_date.")".Reefer::find($item['refer_id'])->name;
 //            }
                 $row->invoice_id = $item['invoice_id'];
                 $row->amount = $item['amount'];
