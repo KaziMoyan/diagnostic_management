@@ -98,7 +98,7 @@ class ReeferController extends Controller
             $row->type = $request->type;
             $row->office_time = $request->office_time;
             $row->save();
-            if ($request->has('custom_percent')) {
+            if ($request->has('custom_percent')=='yes') {
                 foreach ($request->custom_percent as $categoryId => $percent) {
                     if ($percent !== null) {
                         CustomPercent::create([
@@ -180,7 +180,7 @@ class ReeferController extends Controller
                 $row->office_time = $request->office_time;
 
                $row->save();
-                if ($request->has('custom_percent')) {
+                if ($request->has('custom_percent')=='yes') {
                     foreach ($request->custom_percent as $categoryId => $percent) {
                         if ($percent !== null) {
                             CustomPercent::updateOrCreate(

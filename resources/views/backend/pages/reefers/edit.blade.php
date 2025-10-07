@@ -83,7 +83,7 @@
                                             @endphp
 
                                             <input class="form-check-input"
-                                                   type="checkbox"
+                                                   type="checkbox" value="yes"
                                                    id="enableCustomPercent"
                                                 {{ $hasCustomPercent ? 'checked' : '' }}>
                                             <label class="form-check-label" for="enableCustomPercent">

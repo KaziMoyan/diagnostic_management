@@ -67,7 +67,7 @@
                                     {{-- Category-specific Percentages --}}
                                     <div class="col-md-12 mt-4">
                                         <div class="form-check mb-2">
-                                            <input class="form-check-input" type="checkbox" id="enableCustomPercent">
+                                            <input class="form-check-input" value="yes"   type="checkbox" id="enableCustomPercent">
                                             <label class="form-check-label" for="enableCustomPercent">
                                                 Enable Custom Percent by Category
                                             </label>

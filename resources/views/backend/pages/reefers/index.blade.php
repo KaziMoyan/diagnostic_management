@@ -44,7 +44,7 @@
                                             <td>{{ $loop->index + 1 }}</td>
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->phone }}</td>
-                                            <td>{{ $item->designation }}</td>
+                                            <td>{!! $item->designation !!}</td>
                                             <td>{{ $item->percent }} %
                                                 <hr>
                                                 @foreach($item->customParcent as $cus)
