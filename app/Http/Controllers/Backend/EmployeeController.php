@@ -53,14 +53,15 @@ class EmployeeController extends Controller
         $this->checkOwnPermission('employees.index');
         $data['pageHeader'] = $this->pageHeader;
         $currentMonth = Carbon::now()->format('F');
+        $previousMonth = Carbon::now()->subMonth()->format('F');
         $currentYear = Carbon::now()->format('Y');
         $employees = Employee::with('employeeSalaries')->where('branch_id', auth()->user()->branch_id)
             ->orderBy('id', 'DESC')->paginate(20);
 
-        $employees->getCollection()->transform(function ($employee) use ($currentMonth, $currentYear) {
+        $employees->getCollection()->transform(function ($employee) use ($previousMonth, $currentYear) {
             // Check if any salary record matches the current month and year
-            $employee->salary_paid = $employee->employeeSalaries->contains(function ($salary) use ($currentMonth, $currentYear) {
-                return $salary->month == $currentMonth && $salary->year == $currentYear;
+            $employee->salary_paid = $employee->employeeSalaries->contains(function ($salary) use ($previousMonth, $currentYear) {
+                return $salary->month == $previousMonth && $salary->year == $currentYear;
             });
             return $employee;
         });

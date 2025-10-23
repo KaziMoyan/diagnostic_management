@@ -28,7 +28,7 @@
                                         <div class="modal-content">
                                             <!-- Modal Header -->
                                             <div class="modal-header">
-                                                <h5 class="modal-title" id="referPaymentModalLabel">Add Salary</h5>
+                                                <h5 class="modal-title" id="referPaymentModalLabel">Add Salary <strong class="text-danger">{{ $singleData->name }}</strong></h5>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                         aria-label="Close"></button>
                                             </div>
@@ -45,7 +45,7 @@
                                                             <option value="" disabled selected>Select what was the month</option>
                                                             @foreach(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as $month)
                                                                 <option value="{{ $month }}"
-                                                                        @if($month == ucfirst(date("F"))) selected @endif>{{ $month }}</option>
+                                                                        @if($month == ucfirst(Carbon\Carbon::now()->subMonth()->format('F'))) selected @endif>{{ $month }}</option>
                                                             @endforeach
 
                                                         </select>
@@ -149,6 +149,7 @@
                                         <th>Amount</th>
                                         <th>Payment Date</th>
                                         <th>Payment Type</th>
+                                        <td>Note</td>
                                         <td>Action</td>
                                     </tr>
                                     </thead>
@@ -161,6 +162,9 @@
                                             <td>{{ $item->created_at }} </td>
                                             <td class="badge bg-success text-white">
                                                 {{ $item->payment_type }}
+                                            </td>
+                                            <td>
+                                                {{ $item->note }}
                                             </td>
                                             <td>
                                                 <a class="btn btn-danger"

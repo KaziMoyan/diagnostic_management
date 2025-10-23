@@ -27,7 +27,7 @@
                                         <option value="" disabled selected>Select what was the month</option>
                                         @foreach(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as $month)
                                             <option value="{{ $month }}"
-                                                    @if($month == ucfirst(date("F"))) selected @endif>{{ $month }}</option>
+                                                    @if($month == ucfirst(Carbon\Carbon::now()->subMonth()->format('F'))) selected @endif>{{ $month }}</option>
                                         @endforeach
 
                                     </select>
@@ -57,6 +57,7 @@
                                         <th>Phone</th>
                                         <th>Designation</th>
                                         <th>Salary</th>
+                                        <th>Date</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -67,9 +68,12 @@
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->phone }}</td>
                                             <td>{{ $item->designation }}</td>
-                                            <td>{{ $item->salary }} <span
-                                                    class="badge bg-{{ $item->salary_paid == true ? 'info' : 'danger' }}">{{ $item->salary_paid == true ? 'Paid' : 'Due' }}</span>
+                                            <td>{{ $item->salary }}
+                                                <span class="badge bg-{{ $item->salary_paid == true ? 'info' : 'danger' }}">
+                                                    {{ $item->salary_paid == true ? 'Paid' : 'Due' }}
+                                                </span>
                                             </td>
+                                            <td>{{ $item->created_at }}</td>
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
                                                    class="badge bg-success"><i class="fas fa-pencil"></i></a>
