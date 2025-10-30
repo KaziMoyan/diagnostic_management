@@ -298,42 +298,45 @@ class CostController extends Controller
      * @return \Illuminate\Http\Response
      */
 
-        public function destroy($id)
-        {
-            $this->checkOwnPermission('costs.delete');
+       public function destroy($id)
+    {
+        $this->checkOwnPermission('costs.delete');
 
-            $deleteData = Cost::where('branch_id', auth()->user()->branch_id)
-                ->find($id);
+        $deleteData = Cost::where('branch_id', auth()->user()->branch_id)->find($id);
 
-            if (!$deleteData) {
-                return response()->json(['status' => 404, 'message' => 'Cost not found']);
-            }
-
-            
-            if ($deleteData->employee) {
-                $employee = $deleteData->employee;
-                $employee->total_costs = max(0, $employee->total_costs - $deleteData->amount);
-                $employee->save();
-            }
-
-            
-            if ($deleteData->payment_id) {
-                $payment = Payment::find($deleteData->payment_id);
-                if ($payment) {
-                    $payment->delete();
-                }
-            }
-
-            
-            if ($deleteData->delete()) {
-                return response()->json([
-                    'status' => 200,
-                    'message' => 'Cost deleted and employee total updated successfully!',
-                ]);
-            }
-
-            return response()->json(['status' => 422, 'message' => 'Unable to delete cost']);
+        if (!$deleteData) {
+            return response()->json(['status' => 404, 'message' => 'Cost not found']);
         }
+        
+        if (!empty($deleteData->salary_id)) {
+            $salary = \App\Models\EmployeeSalary::where('id', $deleteData->salary_id)->first();
+            if ($salary) {
+                $salary->delete();
+            }
+        }
+        
+        if ($deleteData->employee) {
+            $employee = $deleteData->employee;
+            $employee->total_costs = max(0, $employee->total_costs - $deleteData->amount);
+            $employee->save();
+        }
+        
+        if ($deleteData->payment_id) {
+            $payment = \App\Models\Payment::find($deleteData->payment_id);
+            if ($payment) {
+                $payment->delete();
+            }
+        }
+
+        if ($deleteData->delete()) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Cost and related salary deleted successfully!',
+            ]);
+        }
+        return response()->json(['status' => 422, 'message' => 'Unable to delete cost']);
+    }
+
 
 
 

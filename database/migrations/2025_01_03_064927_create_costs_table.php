@@ -18,7 +18,8 @@ return new class extends Migration
             $table->unsignedBigInteger('invoice_id')->nullable();
             $table->unsignedBigInteger('cost_category_id')->nullable();
             $table->unsignedBigInteger('refer_id')->nullable();
-            $table->unsignedBigInteger('employee_id')->nullable();
+            $table->unsignedBigInteger('employee_id')->nullable();//added when work on employe delete 
+            $table->string('salary_id', 19)->nullable();
 
             $table->string('reason')->nullable();
             $table->decimal('amount', 15, 2);
@@ -39,9 +40,7 @@ return new class extends Migration
     // }
     public function down(): void
             {
-                Schema::table('costs', function (Blueprint $table) {
-                    $table->dropColumn('employee_id');
-                });
+                Schema::dropIfExists('costs');
             }
 
 
