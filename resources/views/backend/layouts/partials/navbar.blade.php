@@ -21,6 +21,11 @@
 
                 </form> --}}
 
+                <h6 class="dropdown-header" style="color: #053569; font-weight: 600;">
+                    {{ auth()->user()->name }}
+                </h6>
+
+
 
                 @if ( $userGuard->can('invoices.index') || $userGuard->can('invoices.create') || $userGuard->can('invoices.edit') || $userGuard->can('invoices.delete'))
                     <a href="{{ route('admin.invoices.create') }}" class="btn btn-info"> Invoice Creation </a>
