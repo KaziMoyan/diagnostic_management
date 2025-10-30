@@ -297,28 +297,45 @@ class CostController extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
-    {
-        $this->checkOwnPermission('costs.delete');
 
-        $deleteData = Cost::where('branch_id', auth()->user()->branch_id)
-            ->find($id);
+        public function destroy($id)
+        {
+            $this->checkOwnPermission('costs.delete');
 
-        if (!is_null($deleteData)) {
-            if ($deleteData->delete()) {
-                if ($deleteData->payment_id) {
-                    $payment = Payment::find($deleteData->payment_id);
-                    if ($payment) {
-                        $payment->delete();
-                    }
-                }
-                return response()->json(['status' => 200]);
-            } else {
-                return response()->json(['status' => 422]);
+            $deleteData = Cost::where('branch_id', auth()->user()->branch_id)
+                ->find($id);
+
+            if (!$deleteData) {
+                return response()->json(['status' => 404, 'message' => 'Cost not found']);
             }
+
+            
+            if ($deleteData->employee) {
+                $employee = $deleteData->employee;
+                $employee->total_costs = max(0, $employee->total_costs - $deleteData->amount);
+                $employee->save();
+            }
+
+            
+            if ($deleteData->payment_id) {
+                $payment = Payment::find($deleteData->payment_id);
+                if ($payment) {
+                    $payment->delete();
+                }
+            }
+
+            
+            if ($deleteData->delete()) {
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'Cost deleted and employee total updated successfully!',
+                ]);
+            }
+
+            return response()->json(['status' => 422, 'message' => 'Unable to delete cost']);
         }
 
-        return response()->json(['status' => 404, 'message' => 'Cost not found']);
-    }
+
+
 
 }

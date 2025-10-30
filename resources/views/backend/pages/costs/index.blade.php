@@ -109,5 +109,45 @@
 @endsection
 
 @push('scripts')
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+function dataDelete(id, base_url) {
+    if (confirm("Are you sure you want to delete this cost?")) {
+        $.ajax({
+            url: base_url + '/' + id,
+            type: 'DELETE',
+            data: {_token: '{{ csrf_token() }}'},
+            success: function (response) {
+                $('#table-data' + id).remove();
+                alert('Deleted successfully');
+
+                // ✅ if response contains employee_id, update their after cost
+                if (response.employee_id) {
+                    updateEmployeeAfterCost(response.employee_id);
+                }
+            },
+            error: function () {
+                alert('Error deleting cost');
+            }
+        });
+    }
+}
+
+function updateEmployeeAfterCost(employeeId) {
+    $.ajax({
+        url: '/admin/employees/' + employeeId + '/after-cost',
+        type: 'GET',
+        success: function (data) {
+            // Update the “After Costs” text
+            $('#employee-' + employeeId).text(data.after_cost.toFixed(2));
+        },
+        error: function() {
+            console.error('Could not update after cost');
+        }
+    });
+}
+</script>
+
+
 
 @endpush

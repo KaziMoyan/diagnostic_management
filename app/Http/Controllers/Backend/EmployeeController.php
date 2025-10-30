@@ -294,4 +294,46 @@ class EmployeeController extends Controller
         });
             return RedirectHelper::back('<strong>Congratulations!!!</strong> Salary <Deleted></Deleted> Successfully');
     }
+    public function getNetSalary($id)
+    {
+        $employee = \App\Models\Employee::findOrFail($id);
+        return response()->json([
+            'net_salary' => number_format($employee->net_salary, 2),
+        ]);
+    }
+
+    public function getTotalCosts()
+    {
+        
+        $employees = Employee::where('branch_id', auth()->user()->branch_id)
+            ->select('id', 'name')
+            ->withSum('costs', 'amount') 
+            ->get();
+
+       
+        return response()->json([
+            'status' => 200,
+            'data' => $employees->map(function ($employee) {
+                return [
+                    'id' => $employee->id,
+                    'name' => $employee->name,
+                    'total_costs' => $employee->costs_sum_amount ?? 0
+                ];
+            })
+        ]);
+    }
+
+    public function getAfterCost($id)
+    {
+        $employee = Employee::with('employeeSalaries')->findOrFail($id);
+
+        $totalCost = $employee->employeeSalaries->sum('salary');
+        $afterCost = $employee->salary - $totalCost;
+
+        return response()->json([
+            'after_cost' => $afterCost,
+        ]);
+    }
+
+
 }

@@ -22,6 +22,9 @@ return new class extends Migration
             $table->string('status')->default('Active');
             $table->string('rfid')->nullable();
             $table->timestamps();
+           
+
+            // $table->decimal('total_costs', 15, 2)->default(0)->after('salary');// new add 
         });
     }
 
@@ -31,5 +34,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('employees');
+        //  Schema::table('employees', function (Blueprint $table) {
+        //     $table->dropColumn('total_costs');
+        // });
     }
 };

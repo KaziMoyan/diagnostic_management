@@ -57,6 +57,7 @@
                                         <th>Phone</th>
                                         <th>Designation</th>
                                         <th>Salary</th>
+                                        <th>Amount Costs</th>
                                         <th>Date</th>
                                         <th>Action</th>
                                     </tr>
@@ -68,12 +69,69 @@
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->phone }}</td>
                                             <td>{{ $item->designation }}</td>
-                                            <td>{{ $item->salary }}
+                                            {{-- <td>{{ $item->salary }}
                                                 <span class="badge bg-{{ $item->salary_paid == true ? 'info' : 'danger' }}">
                                                     {{ $item->salary_paid == true ? 'Paid' : 'Due' }}
                                                 </span>
                                             </td>
-                                            <td>{{ $item->created_at }}</td>
+                                            <td>{{ $item->created_at }}</td> --}}
+
+
+                                            {{-- <td>
+                                                {{ $item->salary }}
+                                                <span class="badge bg-{{ $item->salary_paid == true ? 'info' : 'danger' }}">
+                                                    {{ $item->salary_paid == true ? 'Paid' : 'Due' }}
+                                                </span>
+                                            </td> --}}
+                                            {{-- <td>
+                                                <strong>Base:</strong> {{ number_format($item->salary, 2) }} <br>
+                                                    <strong>After Costs:</strong>
+                                                <span class="text-danger net-salary" id="employee-{{ $item->id }}">
+                                                    {{ number_format($item->net_salary, 2) }}
+                                                    
+                                                </span>
+
+
+                                            </td> --}}
+
+                                            @php
+                                                $totalCost = $item->employeeSalaries->sum('salary'); // total cost amount
+                                                $afterCost = $item->salary - $totalCost; // final amount
+                                            @endphp
+
+                                            <td>
+                                                <strong>Base:</strong> {{ number_format($item->salary, 2) }} <br>
+                                                <strong>Amount Costs:</strong> {{ number_format($totalCost, 2) }} <br>
+                                                <strong>After Costs:</strong>
+                                                <span class="text-danger net-salary" id="employee-{{ $item->id }}">
+                                                    {{ number_format($afterCost, 2) }}
+                                                </span>
+                                            </td>
+
+
+
+
+
+                                           
+
+
+
+
+                                            {{-- <td>{{ number_format($item->total_costs, 2) }}</td> --}}
+
+                                            {{-- <td id="employee-total-{{ $item->id }}">{{ number_format($item->total_costs, 2) }}</td> --}}
+                                            
+                                            <td>
+                                                @foreach($item->employeeSalaries as $salary)
+                                                    {{ $salary->salary }} TK <br>
+                                                @endforeach
+                                            </td>
+
+
+
+                                            <td>{{ $item->created_at->format('Y-m-d') }}</td>
+
+
                                             <td>
                                                 <a href="{{ route($pageHeader['edit_route'],$item->id) }}"
                                                    class="badge bg-success"><i class="fas fa-pencil"></i></a>
